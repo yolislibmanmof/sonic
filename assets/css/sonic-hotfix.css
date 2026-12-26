@@ -1,0 +1,241 @@
+/* ============================================================
+   SONIC HOTFIX v2 — 2026.11.16 — presisi sesuai source asli
+   Dimuat SETELAH bundle/modular. Memakai token SONIC (light/dark aman).
+   ============================================================ */
+
+/* ===== 1. NAVBAR — nama perpustakaan tampil penuh (kalahkan platform) ===== */
+.sonic-navbar .sonic-brand{max-width:none;flex:0 1 auto}
+.sonic-navbar .sonic-brand-text{overflow:visible}
+.sonic-navbar .sonic-brand-text h1{font-size:1.35rem;max-width:340px;letter-spacing:2px}
+.sonic-navbar .sonic-brand-text h2{
+  display:block;white-space:normal;overflow:visible;text-overflow:clip;
+  max-width:300px;font-size:.72rem;line-height:1.3;margin-top:3px;text-wrap:balance;
+}
+@media (max-width:1360px){
+  .sonic-navbar .sonic-brand-text h1{font-size:1.15rem;max-width:240px}
+  .sonic-navbar .sonic-brand-text h2{max-width:230px;font-size:.68rem}
+}
+@media (max-width:1200px){
+  .sonic-navbar .sonic-brand{max-width:none}
+  .sonic-navbar .sonic-brand-text h1{max-width:200px}
+  .sonic-navbar .sonic-brand-text h2{max-width:190px;font-size:.66rem}
+}
+@media (max-width:900px){
+  .sonic-navbar .sonic-brand-text h1{font-size:1.2rem;max-width:52vw}
+  .sonic-navbar .sonic-brand-text h2{max-width:52vw;font-size:.7rem}
+}
+
+/* ===== 2. SEARCH — presisi vertikal mutlak (tinggi kunci, input block) ===== */
+.sonic-input-wrap{height:64px}
+.sonic-input-wrap .sonic-search-input{display:block;height:100%;padding-top:0;padding-bottom:0;font-size:1.05rem}
+#sonic-keywords{padding-left:3.4rem;padding-right:4.4rem}
+.sonic-voice-on #sonic-keywords{padding-right:7rem}
+.sonic-input-icon{left:1.4rem;top:50%;transform:translateY(-50%)}
+.sonic-search-go{top:50%;right:.65rem;transform:translateY(-50%);width:46px;height:46px}
+.sonic-search-go:hover{transform:translateY(-50%) scale(1.07)}
+.sonic-voice-btn{top:50%;right:3.6rem;transform:translateY(-50%);width:40px;height:40px}
+@media (max-width:600px){
+  .sonic-input-wrap{height:56px}
+  .sonic-search-go{width:42px;height:42px}
+  .sonic-voice-btn{width:36px;height:36px;right:3.35rem}
+  .sonic-voice-on #sonic-keywords{padding-right:6.6rem}
+}
+
+/* ===== 3. SLIDER — mode UTUH / SINEMA + progress + klaster kontrol ===== */
+.sonic-slider:focus-visible{outline:2px solid var(--sonic-neon);outline-offset:-2px}
+.sonic-slider[data-h="sinema"]{height:auto;aspect-ratio:2.4/1;min-height:420px;max-height:calc(100vh - 80px)}
+@media (max-width:768px){.sonic-slider[data-h="sinema"]{aspect-ratio:16/10;min-height:340px}}
+
+.sonic-fit-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;
+  filter:blur(34px) brightness(.42) saturate(1.35);transform:scale(1.06);pointer-events:none}
+.sonic-fit-fg{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none}
+.sonic-slider[data-fit="utuh"] .sonic-slide-video{background:transparent}
+.sonic-slider[data-fit="utuh"] .sonic-slide-video video{object-fit:contain}
+
+.sonic-hotfix-progress{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(255,255,255,.08)}
+.sonic-hotfix-progress i{display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--sonic-neon),var(--sonic-electric),var(--sonic-plasma));
+  box-shadow:0 0 12px var(--sonic-neon)}
+
+.sonic-hotfix-ctl{position:absolute;right:26px;bottom:22px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sonic-slider .sonic-slider-sound ~ .sonic-hotfix-ctl{bottom:80px}
+.sonic-hotfix-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--glass-border);
+  background:rgba(255,255,255,.55);color:var(--sonic-neon);cursor:pointer;backdrop-filter:blur(6px);
+  transition:.3s;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.sonic-hotfix-btn:hover{background:var(--sonic-neon);color:#eef3f6;box-shadow:0 0 20px rgba(44,131,160,.6)}
+.sonic-hotfix-btn[aria-pressed="true"]{border-color:var(--sonic-plasma);color:var(--sonic-plasma);box-shadow:0 0 16px rgba(255,150,0,.45)}
+.sonic-hotfix-btn[aria-pressed="true"]:hover{background:var(--sonic-plasma);color:#fff}
+.sonic-hotfix-count{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:.62rem;letter-spacing:.14em;color:var(--sonic-text);
+  background:rgba(255,255,255,.55);border:1px solid var(--glass-border);border-radius:999px;padding:.3rem .6rem;backdrop-filter:blur(6px)}
+@media (max-width:900px){
+  .sonic-hotfix-ctl{right:14px;bottom:16px;gap:8px}
+  .sonic-slider .sonic-slider-sound ~ .sonic-hotfix-ctl{bottom:66px}
+  .sonic-hotfix-btn{width:40px;height:40px;font-size:.85rem}
+  .sonic-hotfix-count{display:none}
+}
+
+/* ===== 4. Diagnosa visual: ?shf-debug=1 ===== */
+html.shf-debug .sonic-navbar{outline:2px dashed var(--sonic-neon);outline-offset:-2px}
+html.shf-debug .sonic-input-wrap{outline:2px dashed var(--sonic-plasma);outline-offset:2px}
+html.shf-debug .sonic-slider{outline:2px dashed #ffd166;outline-offset:-2px}
+
+/* ===== 5. KONTROL SLIDER LIPAT — default sembunyi, klik ikon untuk buka ===== */
+.sonic-hotfix-ctl [hidden], .sonic-hotfix-progress[hidden]{display:none!important}
+.sonic-hotfix-stack{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s ease}
+.sonic-hotfix-stack-in{display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden;min-height:0}
+.sonic-hotfix-stack-in > *{transition:opacity .25s ease,transform .25s ease}
+.sonic-hotfix-toggle[aria-expanded="true"]{border-color:var(--sonic-plasma);color:var(--sonic-plasma);box-shadow:0 0 16px rgba(255,150,0,.45)}
+.sonic-slider[data-ctl="closed"] .sonic-hotfix-ctl{bottom:22px;gap:0}
+.sonic-slider[data-ctl="closed"] .sonic-hotfix-stack{grid-template-rows:0fr}
+.sonic-slider[data-ctl="closed"] .sonic-hotfix-stack-in > *{opacity:0;transform:translateY(6px) scale(.7)}
+.sonic-slider[data-ctl="closed"] .sonic-slider-sound{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.6)}
+@media (max-width:900px){
+  .sonic-slider[data-ctl="closed"] .sonic-hotfix-ctl{bottom:16px}
+  .sonic-hotfix-stack-in{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sonic-hotfix-stack,.sonic-hotfix-stack-in > *,.sonic-slider-sound{transition:none}
+}
+
+/* ===== 6. BARIS CHIP RAPI — Pindai ISBN sejajar dengan chip lingkup ===== */
+.sonic-quick-tags{align-items:center;row-gap:.6rem}
+.sonic-quick-tags .sonic-scan-chip{
+  position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  transform:none!important;margin:0!important;flex:0 0 auto!important;
+  width:42px!important;height:40px!important;border-radius:999px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid var(--glass-border)!important;background:rgba(44,131,160,.08)!important;
+  color:var(--sonic-neon)!important;cursor:pointer;transition:.25s;
+}
+.sonic-quick-tags .sonic-scan-chip:hover{background:rgba(44,131,160,.2)!important;box-shadow:0 0 14px rgba(44,131,160,.4);transform:translateY(-1px)!important}
+.sonic-quick-tags .sonic-scan-chip:focus-visible{outline:2px solid var(--sonic-neon);outline-offset:2px}
+@media (max-width:600px){.sonic-quick-tags .sonic-scan-chip{width:38px!important;height:38px!important}}
+
+/* ===== 7. DETAIL BIBLIO — parity DEFAULT + Eksemplar grid (SONIC FIX) ===== */
+/* 7a. Informasi Detail: dua kolom label|nilai seperti DEFAULT */
+#tab-details .sonic-detail-dl{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);column-gap:1.4rem;align-items:baseline}
+#tab-details .sonic-detail-dl dt{margin:0;padding:.6rem 0;border-bottom:1px solid var(--glass-border);font-size:.8rem}
+#tab-details .sonic-detail-dl dd{margin:0;padding:.6rem 0;border-bottom:1px solid var(--glass-border);font-size:.95rem;min-width:0;overflow-wrap:anywhere}
+#tab-details .sonic-detail-dl dt:last-of-type,#tab-details .sonic-detail-dl dd:last-child{border-bottom:none}
+#tab-details .sonic-subjects a{display:inline-flex;align-items:center;margin:.15rem .35rem .15rem 0;padding:.2rem .6rem;background:rgba(44,131,160,.1);border:1px solid var(--glass-border);border-radius:8px;color:var(--sonic-neon);text-decoration:none;font-size:.85rem}
+#tab-details .sonic-subjects a:hover{background:rgba(44,131,160,.2)}
+@media (max-width:640px){
+  #tab-details .sonic-detail-dl{grid-template-columns:1fr}
+  #tab-details .sonic-detail-dl dt{border-bottom:none;padding-bottom:0}
+  #tab-details .sonic-detail-dl dd{padding-top:.15rem}
+}
+
+/* 7b. EKSEMPLAR v2 — netralkan span grid core (col-7/2/3) → flex 3 kolom stabil */
+.sonic-avail-clean > div{display:flex;flex-direction:column;gap:.6rem}
+.sonic-avail-clean > div > div{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  grid-template-columns:none!important;
+  border:1px solid var(--glass-border);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.25)
+}
+.sonic-avail-clean > div > div > div{
+  grid-column:auto!important;grid-row:auto!important;width:auto!important;min-width:0;
+  flex:0 0 auto;padding:.8rem 1rem;border:0;border-right:1px solid var(--glass-border)
+}
+.sonic-avail-clean > div > div > div:nth-child(1){flex:1 1 40%!important;display:block}
+.sonic-avail-clean > div > div > div:nth-child(2){flex:1 1 35%!important;overflow-wrap:anywhere;word-break:break-word;font-size:.9rem}
+.sonic-avail-clean > div > div > div:nth-child(3){flex:0 0 25%!important;border-right:none}
+.sonic-avail-clean > div > div > div:first-child span{display:block;font-weight:700;color:var(--sonic-text)}
+.sonic-avail-clean > div > div > div:first-child small{display:block;color:var(--sonic-muted);font-size:.78rem;margin-top:.15rem}
+.sonic-avail-clean .availability-item{font-weight:700;font-size:.85rem}
+.sonic-avail-clean .item-available{color:var(--sonic-success)}
+.sonic-avail-clean .item-onloan{color:var(--sonic-danger)}
+.sonic-avail-clean .item-notforloan{color:#ffd700}
+@media (max-width:640px){
+  .sonic-avail-clean > div > div{flex-direction:column!important}
+  .sonic-avail-clean > div > div > div{flex:1 1 auto!important;width:100%!important;border-right:none;border-bottom:1px solid var(--glass-border);padding:.6rem .8rem}
+  .sonic-avail-clean > div > div > div:last-child{border-bottom:none}
+}
+
+/* ===== LIGHT MODE: glyph di atas ubin gradien neon→electric wajib terang ===== */
+html[data-theme="light"] .sonic-stat-icon,
+html[data-theme="light"] .sonic-search-btn,
+html[data-theme="light"] .sonic-logo-glow,
+html[data-theme="light"] .sonic-search-go,
+html[data-theme="light"] .sonic-totop{color:#fff}
+html[data-theme="light"] .sonic-social-btn:hover{color:#fff}
+html[data-theme="light"] .sonic-stat-number{text-shadow:none}
+
+/* ===== UKJP UNIFORM v2 — begin ===== */
+/* NAVBAR kampus: teal solid #015b66, teks putih, aksen oranye */
+.sonic-navbar{background:#015b66!important;border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+.sonic-navbar.scrolled{background:#014b54!important;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.sonic-navbar .sonic-nav a{color:#fff;font-family:'TeX Gyre Adventor','Poppins',sans-serif;text-transform:uppercase;font-size:.82rem;letter-spacing:.06em}
+.sonic-navbar .sonic-nav a i{color:#fff}
+.sonic-navbar .sonic-nav a:hover,.sonic-navbar .sonic-nav li.active>a,.sonic-navbar .sonic-nav-group.active>a{color:#fff;background:#ff9600}
+.sonic-navbar .sonic-nav a::after{background:#ff9600}
+.sonic-navbar .sonic-brand-text h1{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.sonic-navbar .sonic-brand-text h2{color:rgba(255,255,255,.75)}
+.sonic-navbar .sonic-brand-badge{background:linear-gradient(135deg,#2c83a0,#015b66);color:#fff;box-shadow:none}
+.sonic-navbar .sonic-user-btn{background:#ff9600!important;color:#fff!important;box-shadow:0 4px 14px rgba(255,150,0,.35)}
+.sonic-navbar .sonic-badge-count{background:#fff;color:#015b66;box-shadow:none}
+.sonic-navbar .sonic-burger{color:#fff;border-color:rgba(255,255,255,.4)}
+.sonic-navbar .sonic-a11y-btn,.sonic-navbar .sonic-nav-protected button{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.35);color:#fff}
+.sonic-navbar .sonic-a11y-btn:hover{background:#ff9600;border-color:#ff9600;color:#fff}
+.sonic-navbar .sonic-nav .dropdown-menu,.sonic-navbar .sonic-group-menu{background:#fff;border:0;border-top:4px solid #ff9600;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.sonic-navbar .sonic-nav .dropdown-item,.sonic-navbar .sonic-group-menu .dropdown-item,.sonic-navbar .sonic-nav-more .dropdown-menu a{color:#24353b}
+.sonic-navbar .sonic-nav .dropdown-item i,.sonic-navbar .sonic-group-menu .dropdown-item i{color:#2c83a0}
+.sonic-navbar .sonic-nav .dropdown-item:hover,.sonic-navbar .sonic-group-menu .dropdown-item:hover,.sonic-navbar .sonic-nav-more .dropdown-menu a:hover{background:#ff9600;color:#fff}
+.sonic-navbar .sonic-nav .dropdown-item:hover i,.sonic-navbar .sonic-group-menu .dropdown-item:hover i{color:#fff}
+.sonic-navbar .sonic-nav .dropdown-header{color:#7a7a7a}
+@media(max-width:900px){.sonic-navbar .sonic-nav{background:#015b66}}
+/* HERO: scrim teal, welcome putih solid (tidak belang) */
+.sonic-slider-overlay{background:linear-gradient(180deg,rgba(1,91,102,.55) 0%,rgba(1,91,102,.30) 40%,rgba(1,91,102,.12) 72%,var(--sonic-bg) 100%)!important}
+.sonic-welcome-word{background:none!important;-webkit-text-fill-color:#fff;color:#fff!important;filter:none;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.sonic-hud{border-color:rgba(255,255,255,.7);filter:drop-shadow(0 0 6px rgba(1,91,102,.6))}
+.sonic-slider-arrow,.sonic-slider-sound{background:rgba(255,255,255,.9);color:#015b66;border-color:rgba(255,255,255,.6)}
+.sonic-slider-arrow:hover,.sonic-slider-sound:hover{background:#ff9600;color:#fff;box-shadow:0 0 18px rgba(255,150,0,.5)}
+.sonic-slide-badge{background:rgba(1,91,102,.65);border-color:rgba(255,255,255,.5);color:#fff}
+.sonic-hero-title .glow{background:none;-webkit-text-fill-color:var(--sonic-neon);color:var(--sonic-neon);animation:none}
+.sonic-search-input{background:var(--sonic-bg-2)}
+.sonic-search-card{box-shadow:0 18px 44px rgba(1,91,102,.14)}
+.sonic-search-go,.sonic-stat-icon,.sonic-footer .sonic-search-btn,.sonic-logo-glow,.sonic-totop{color:#fff!important}
+/* FOOTER kampus: teal solid #015b66, teks putih, aksen oranye */
+.sonic-footer{background:#015b66!important;border-top:0}
+.sonic-footer-grid-bg{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.sonic-footer-top{background:var(--sonic-bg);border-bottom:1px solid rgba(0,0,0,.06)}
+.sonic-footer-top .sonic-stat-card{background:var(--sonic-bg-2);border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 18px rgba(1,91,102,.08)}
+.sonic-footer-top .sonic-stat-card:hover{border-color:#2c83a0;box-shadow:0 10px 26px rgba(44,131,160,.18)}
+.sonic-footer-top .sonic-stat-number{color:#015b66;text-shadow:none}
+html[data-theme="dark"] .sonic-footer-top .sonic-stat-number{color:var(--sonic-neon)}
+.sonic-footer-title,.sonic-footer-heading,.sonic-contact-title{color:#fff!important}
+.sonic-footer-heading i,.sonic-contact-title i{color:#ff9600;filter:none}
+.sonic-footer-desc,.sonic-contact-text{color:rgba(255,255,255,.78)}
+.sonic-footer-links a{color:rgba(255,255,255,.85)}
+.sonic-footer-links a:hover{color:#ff9600}
+.sonic-footer-links a i{color:#ff9600}
+.sonic-social-btn{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff}
+.sonic-social-btn:hover{background:#ff9600;border-color:#ff9600;color:#fff!important;box-shadow:0 8px 18px rgba(255,150,0,.35)}
+.sonic-footer .sonic-search-box{background:#fff;border-color:#fff}
+.sonic-footer .sonic-search-box i{color:#7a7a7a}
+.sonic-footer .sonic-search-box input{color:#24353b}
+.sonic-footer .sonic-search-box input::placeholder{color:#9aa5ab}
+.sonic-footer .sonic-search-btn{background:#2c83a0}
+.sonic-footer-contact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.sonic-contact-btn{color:rgba(255,255,255,.85)}
+.sonic-contact-btn:hover{color:#ff9600}
+.sonic-action-primary{background:#ff9600!important;border:1px solid #ff9600!important;color:#fff!important;box-shadow:0 6px 18px rgba(255,150,0,.3)}
+.sonic-action-primary:hover{background:#e08600!important;border-color:#e08600!important;color:#fff!important}
+.sonic-action-outline{border:1px solid rgba(255,255,255,.45);color:#fff}
+.sonic-action-outline:hover{border-color:#ff9600;color:#ff9600;background:transparent}
+.sonic-footer-bottom{border-top:1px solid rgba(255,255,255,.16)}
+.sonic-footer-copyright p{color:rgba(255,255,255,.75)}
+.sonic-footer .sonic-highlight,.sonic-footer .sonic-link{color:#fff;font-weight:700}
+.sonic-footer .sonic-author,.sonic-footer .sonic-brand-lockup,.sonic-footer .sonic-author-credit a{color:#ff9600}
+.sonic-footer .sonic-author-sep,.sonic-footer .sonic-author-credit{color:rgba(255,255,255,.6)}
+.sonic-footer code{color:#fff;background:rgba(255,255,255,.12)}
+.sonic-badge{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#fff}
+.sonic-badge i{color:#ff9600}
+.sonic-totop{background:linear-gradient(135deg,#2c83a0,#015b66);border-color:rgba(255,255,255,.25);box-shadow:0 8px 22px rgba(1,91,102,.35)}
+.sonic-footer-widgets .sonic-ask-panel,.sonic-footer-widgets .sonic-scholar-dock{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="dark"] .sonic-footer-widgets .sonic-ask-panel,html[data-theme="dark"] .sonic-footer-widgets .sonic-scholar-dock{background:var(--sonic-bg-2)}
+/* FONT seragam kampus */
+body,button,input,select,textarea{font-family:'Roboto',-apple-system,system-ui,sans-serif}
+h1,h2,h3,h4,h5,h6,.sonic-hero-title,.sonic-welcome-text,.sonic-brand-text h1,.sonic-footer-title,.sonic-footer-heading,.sonic-stat-number,.sonic-contact-title,.sonic-section-title,.sonic-detail-title{font-family:'TeX Gyre Adventor','Poppins',sans-serif}
+.sonic-footer-heading,.sonic-section-title{text-transform:uppercase;letter-spacing:1.2px}
+.sonic-skip-link,.sonic-stats-list.visitors .rank{color:#fff}
+/* ===== UKJP UNIFORM v2 — end ===== */

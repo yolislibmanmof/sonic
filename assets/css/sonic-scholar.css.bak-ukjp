@@ -1,0 +1,71 @@
+/* SONIC SCHOLAR PACK — BATCH 11 (additif; memakai token sonic-base.css) */
+.sonic-scholar-dock{position:fixed;left:16px;bottom:16px;z-index:9990;display:flex;gap:8px;padding:8px;border-radius:999px;background:var(--sonic-surface);border:1px solid var(--glass-border);backdrop-filter:blur(var(--glass-blur));box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.sonic-scholar-dock-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(0,240,255,.08);color:var(--sonic-neon);font-size:1.05rem;cursor:pointer;transition:.18s}
+.sonic-scholar-dock-btn:hover{background:rgba(0,240,255,.2);box-shadow:0 0 16px rgba(0,240,255,.4);transform:translateY(-2px)}
+.sonic-schelf-badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--sonic-plasma);color:#fff;font-size:.68rem;font-weight:800;display:grid;place-items:center;font-family:'Rajdhani',sans-serif}
+.sonic-scan-inline{width:38px;height:38px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(0,240,255,.08);color:var(--sonic-neon);cursor:pointer;flex:none}
+.sonic-scan-inline:hover{background:rgba(0,240,255,.2)}
+/* rak */
+.sonic-schelf-tools{display:flex;gap:.6rem;margin-bottom:.8rem}
+.sonic-schelf-q{flex:1;background:rgba(0,240,255,.05);border:1px solid var(--glass-border);border-radius:10px;color:var(--sonic-text);padding:.55rem .8rem;font:inherit;outline:none}
+.sonic-schelf-q:focus{border-color:var(--sonic-neon)}
+.sonic-schelf-bulk,.sonic-schelf-undo{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.5rem .7rem;margin-bottom:.6rem;border-radius:10px;background:rgba(255,0,170,.08);border:1px solid rgba(255,0,170,.3);color:var(--sonic-text);font-size:.85rem}
+.sonic-schelf-undo{background:rgba(0,255,136,.07);border-color:rgba(0,255,136,.3)}
+.sonic-schelf-list{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:.45rem;scrollbar-width:thin;scrollbar-color:var(--sonic-neon) transparent}
+.sonic-schelf-list::-webkit-scrollbar{width:8px}.sonic-schelf-list::-webkit-scrollbar-thumb{background:var(--glass-border);border-radius:99px}
+.sonic-schelf-row{display:grid;grid-template-columns:20px 44px 1fr auto;gap:.7rem;align-items:start;padding:.55rem;border-radius:12px;border:1px solid transparent}
+.sonic-schelf-row:hover{background:rgba(0,240,255,.05);border-color:var(--glass-border)}
+.sonic-schelf-row input[type=checkbox]{margin-top:6px;accent-color:var(--sonic-neon)}
+.sonic-schelf-cover{width:44px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--glass-border)}
+.sonic-schelf-title{color:var(--sonic-text);font-weight:600;font-size:.9rem;text-decoration:none}
+.sonic-schelf-title:hover{color:var(--sonic-neon)}
+.sonic-schelf-meta{color:var(--sonic-muted);font-size:.76rem;margin-top:2px}
+.sonic-schelf-note{color:var(--sonic-neon);font-size:.76rem;font-style:italic;margin-top:3px}
+.sonic-schelf-note-inp{width:100%;background:rgba(0,240,255,.05);border:1px solid var(--glass-border);border-radius:8px;color:var(--sonic-text);padding:.35rem .55rem;font-size:.78rem}
+.sonic-schelf-acts{display:flex;flex-direction:column;gap:4px}
+.sonic-schelf-empty{color:var(--sonic-muted);font-style:italic;padding:1.2rem;text-align:center}
+.sonic-schelf-foot{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--glass-border)}
+/* bandingkan */
+.sonic-cmp-add{position:relative;margin-bottom:.9rem}
+.sonic-cmp-q{width:100%;background:rgba(0,240,255,.05);border:1px solid var(--glass-border);border-radius:10px;color:var(--sonic-text);padding:.55rem .8rem;font:inherit;outline:none}
+.sonic-cmp-sug{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.sonic-cmp-sug-item{text-align:left;background:rgba(0,240,255,.06);border:1px solid var(--glass-border);border-radius:9px;color:var(--sonic-text);padding:.45rem .7rem;cursor:pointer;font-size:.85rem}
+.sonic-cmp-sug-item:hover{border-color:var(--sonic-neon)}
+.sonic-cmp-sug-item small{color:var(--sonic-muted)}
+.sonic-cmp-scroll{overflow-x:auto}
+.sonic-cmp-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.sonic-cmp-table th,.sonic-cmp-table td{border:1px solid var(--glass-border);padding:.5rem .6rem;vertical-align:top;color:var(--sonic-text);min-width:150px}
+.sonic-cmp-lbl{color:var(--sonic-neon);font-weight:700;white-space:nowrap;min-width:110px!important}
+.sonic-cmp-cover{width:90px;height:124px;object-fit:cover;border-radius:8px}
+/* tts */
+.sonic-tts-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.sonic-tts-status{color:var(--sonic-muted);font-size:.78rem}
+.sonic-tts-rate{width:auto;padding:.3rem .5rem}
+/* scan */
+.sonic-scan-wrap{display:flex;flex-direction:column;gap:.8rem}
+.sonic-scan-reader{width:100%;max-width:420px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--glass-border);background:#000;min-height:60px}
+.sonic-scan-status{color:var(--sonic-muted);font-size:.82rem;text-align:center}
+.sonic-scan-manual{display:flex;gap:.6rem}
+.sonic-scan-manual input{flex:1}
+/* tema terang mengikuti platform */
+html[data-theme="light"] .sonic-scholar-dock{background:rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+html[data-theme="light"] .sonic-schelf-row:hover,html[data-theme="light"] .sonic-cmp-sug-item{background:rgba(0,150,199,.07)}
+@media (max-width:720px){.sonic-scholar-dock{left:10px;bottom:10px}.sonic-schelf-row{grid-template-columns:18px 38px 1fr}.sonic-schelf-acts{flex-direction:row;grid-column:1/-1}}
+@media print{.sonic-scholar-dock{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sonic-scholar-dock-btn{transition:none}}
+
+/* ===== BATCH 11 FIX-UI v2 — posisi dock DETERMINISTIK (CSS, tidak bergantung JS/bundle) ===== */
+.sonic-scholar-dock{
+  bottom:86px !important;
+  transition:bottom .2s ease, opacity .2s ease;
+}
+/* Widget Tanya Pustakawan mati / tidak ada di DOM → dock turun ke dasar */
+body:not(:has(#sonicAskFab)) .sonic-scholar-dock{ bottom:16px !important; }
+/* Panel pustakawan terbuka → dock mengalah (fade + nonaktif) */
+body:has(#sonicAskFab[aria-expanded="true"]) .sonic-scholar-dock{
+  opacity:0 !important; pointer-events:none !important;
+}
+@media (max-width:720px){
+  .sonic-scholar-dock{ bottom:80px !important; left:10px; }
+  body:not(:has(#sonicAskFab)) .sonic-scholar-dock{ bottom:10px !important; }
+}
