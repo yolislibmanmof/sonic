@@ -111,8 +111,10 @@ try {
                            WHERE r.biblio_id=? AND r.status='approved' ORDER BY r.created_at DESC LIMIT 20");
     $stmt->bind_param('i', $biblio_id); $stmt->execute();
     $q = $stmt->get_result();
+    $anon = (int)($sysconf['template']['sonic_anonymize_people'] ?? 0) === 1;
     while ($row = $q->fetch_assoc()) {
         $own = ($mid !== '' && (string)$row['member_id'] === $mid);
+        if ($anon && !$own) { $row['member_name'] = trim(mb_substr((string)($row['member_name'] ?? ''), 0, 1)) . '***'; }
         unset($row['member_id']); // jangan bocorkan ID anggota ke publik
         $row['review_id'] = (int)$row['review_id'];
         $row['own'] = $own;

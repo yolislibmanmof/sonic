@@ -18,7 +18,7 @@ $_sonic_is_id = (stripos($_sonic_lang, 'id') === 0);
 <div class="sonic-adv-modal" id="exampleModal">
     <div class="sonic-adv-box sonic-topic-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
-            <h3 class="sonic-section-title">📚 <?= __('All Topics') ?></h3>
+            <h3 class="sonic-section-title"><i class="fas fa-book" aria-hidden="true"></i> <?= __('All Topics') ?></h3>
             <button type="button" class="sonic-terminal-close" onclick="document.getElementById('exampleModal').classList.remove('active')">&times;</button>
         </div>
         <div class="sonic-dewey-grid">

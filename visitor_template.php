@@ -109,7 +109,7 @@ $sonic_stat_cards = [
             <span class="sonic-terminal-title">visitor_log.exe</span>
         </div>
         <div class="sonic-terminal-body">
-            <h3 style="color:var(--sonic-neon);text-align:center;margin-bottom:1.2rem;">⚡ <?= _('Library Visitor Log') ?></h3>
+            <h3 style="color:var(--sonic-neon);text-align:center;margin-bottom:1.2rem;"><i class="fas fa-bolt" aria-hidden="true"></i> <?= _('Library Visitor Log') ?></h3>
             <form id="sonicVisitorForm" method="post" action="<?= htmlspecialchars($sonic_action) ?>">
                 <input type="hidden" name="counter" value="1">
                 <input type="hidden" name="<?= htmlspecialchars($sonic_csrf_name) ?>" id="sonicVisitorToken" value="<?= htmlspecialchars($sonic_csrf_token) ?>">
@@ -121,7 +121,7 @@ $sonic_stat_cards = [
                     <label><?= _('Institution') ?></label>
                     <input type="text" name="institution" id="sonicInstitution" autocomplete="off">
                 </div>
-                <button type="submit" class="sonic-btn" style="width:100%;justify-content:center;">⚡ <?= _('Check In') ?></button>
+                <button type="submit" class="sonic-btn" style="width:100%;justify-content:center;"><i class="fas fa-bolt" aria-hidden="true"></i> <?= _('Check In') ?></button>
             </form>
 
             <?php if ($sonic_qr_lib_ok): ?>

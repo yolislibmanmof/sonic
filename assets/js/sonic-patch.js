@@ -646,7 +646,7 @@
   }
 
   function init() {
-    [detectTheme, replaceEmoji, mountRakButton, enhanceMap, guardContrast, fixStats, fixAvailability, mountDetailActions, shortcuts, observers].forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.info('[sonic]', e && e.message); } });
+    [detectTheme, replaceEmoji, mountRakButton, enhanceMap, guardContrast, fixStats, fixAvailability, mountDetailActions, shortcuts, observers].forEach(function (fn) { try { fn(); } catch (e) { if (window.console && window.SONIC_DEBUG) console.info('[sonic]', e && e.message); } });
     setTimeout(guardContrast, 700); setTimeout(detectTheme, 900);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -388,7 +388,7 @@ if (!defined('SONIC_PATCH_STANDALONE') && isset($_GET['sonic_ajax'])) {
     } elseif ($act === 'pack') {
         $root = dirname(__DIR__);
         $files = ['parts/sonic_patch.php', 'parts/sonic_map.config.php', 'assets/css/sonic-patch.css', 'assets/js/sonic-patch.js', 'tools/sonic_map_test.php'];
-        $out = ['root' => $root, 'files' => [], 'css_probe' => sonic_asset_probe('assets/css/sonic-patch.css'), 'js_probe' => sonic_asset_probe('assets/js/sonic-patch.js')];
+        $out = ['files' => [], 'css_probe' => sonic_asset_probe('assets/css/sonic-patch.css'), 'js_probe' => sonic_asset_probe('assets/js/sonic-patch.js')];
         foreach ($files as $f) $out['files'][$f] = is_file($root . '/' . $f);
     }
     echo json_encode($out);
@@ -481,7 +481,7 @@ function sonic_patch_html($buf) {
     $cssHref = $cssRel ? $base . $cssRel . '?v=' . SONIC_PATCH : $ajax . 'css';
     $jsHref = $jsRel ? $base . $jsRel . '?v=' . SONIC_PATCH : $ajax . 'js';
     $css = '<link rel="stylesheet" href="' . htmlspecialchars($cssHref, ENT_QUOTES) . '">';
-    $sw = '<script>(function(){try{var v="' . SONIC_PATCH . '",k="sonic_sw_v";if(localStorage.getItem(k)===v)return;localStorage.setItem(k,v);var done=function(){location.reload();};if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}).then(function(){return caches.keys();}).then(function(ks){return Promise.all(ks.map(function(c){return caches.delete(c);}));}).then(done,done);}else{done();}}catch(e){}})();</script>';
+    $sw = ''; // B9: SW-killer dihapus — PWA root-scope dikelola sonic-pwa.js + sw.php
     $js = '<script>window.SONIC_PATCH=' . $json . ';</script>' . $sw . '<script defer src="' . htmlspecialchars($jsHref, ENT_QUOTES) . '"></script>';
 
     if (stripos($buf, '</head>') !== false) $buf = preg_replace_callback('~</head>~i', function () use ($css) { return $css . '</head>'; }, $buf, 1);

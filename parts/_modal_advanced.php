@@ -6,7 +6,7 @@
     <div class="sonic-adv-box">
         <form action="index.php" method="get">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                <h3 class="sonic-section-title">⚡ <?= __('Advanced Search') ?></h3>
+                <h3 class="sonic-section-title"><i class="fas fa-bolt" aria-hidden="true"></i> <?= __('Advanced Search') ?></h3>
                 <button type="button" class="sonic-terminal-close" data-dismiss="modal" onclick="document.getElementById('adv-modal').classList.remove('active')">&times;</button>
             </div>
 
@@ -47,7 +47,7 @@
 
             <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
                 <button type="button" class="sonic-btn-outline" onclick="document.getElementById('adv-modal').classList.remove('active')"><?= __('Cancel') ?></button>
-                <button type="submit" name="search" value="search" class="sonic-btn">⚡ <?= __('Find Collection') ?></button>
+                <button type="submit" name="search" value="search" class="sonic-btn"><i class="fas fa-bolt" aria-hidden="true"></i> <?= __('Find Collection') ?></button>
             </div>
         </form>
     </div>

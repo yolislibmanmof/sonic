@@ -1,30 +1,43 @@
 <?php
 /**
- * APA Style citation (SONIC Terminal — BATCH 4)
- * Fix: escaping penuh (anti-XSS), path rename-safe, guard $authors,
- *      nama 1 kata aman, "et al." benar, tahun n.d. bila kosong.
- * Catatan APA 7: tempat terbit tidak dicantumkan (hanya penerbit).
+ * APA 7th Edition — SONIC B9 (upgrade penuh dari APA sederhana).
+ * Aturan APA 7 (reference list):
+ *  - Hingga 20 penulis: tulis semua, "&" sebelum penulis terakhir.
+ *  - 21+ penulis: 19 pertama, elipsis (. . .), lalu penulis terakhir.
+ *  - Nama dibalik "Last, F. M."; nama satu kata ditulis apa adanya.
+ *  - Tahun "(n.d.)" bila kosong; judul italic; edisi dalam kurung (tidak italic);
+ *    tempat terbit TIDAK dicantumkan (hanya penerbit).
+ * Semua keluaran di-escape (anti-XSS). UI terminal SONIC dipertahankan.
  */
 $sonic_e = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES); };
 $sonic_src = (isset($authors) && is_array($authors)) ? $authors : [];
-$sonic_total = count($sonic_src);
-$sonic_list = [];
-foreach ($sonic_src as $sonic_order => $sonic_data) {
-    $sonic_name = trim(is_array($sonic_data) ? ($sonic_data['author_name'] ?? '') : (string)$sonic_data);
-    if ($sonic_name === '') continue;
-    if ($sonic_order > 0 && $sonic_total > 2) continue; // APA: pengarang pertama + et al.
-    $sonic_parts = preg_split('/\s+/', $sonic_name, -1, PREG_SPLIT_NO_EMPTY);
-    if (count($sonic_parts) === 1) { $sonic_list[] = $sonic_parts[0]; continue; }
-    $sonic_first = $sonic_parts[0];
-    $sonic_init = fn($n) => ucfirst(mb_substr($n, 0, 1)) . '.';
-    if (str_ends_with($sonic_first, ',')) {
-        $sonic_list[] = $sonic_first . ' ' . implode(' ', array_map($sonic_init, array_slice($sonic_parts, 1)));
-    } else {
-        $sonic_last = array_pop($sonic_parts);
-        $sonic_list[] = $sonic_last . ', ' . implode(' ', array_map($sonic_init, $sonic_parts));
-    }
+$sonic_names = [];
+foreach ($sonic_src as $sonic_data) {
+    $n = trim(is_array($sonic_data) ? ($sonic_data['author_name'] ?? '') : (string)$sonic_data);
+    if ($n !== '') $sonic_names[] = preg_replace('/\s+/', ' ', $n);
 }
-$authors_string = implode(', ', $sonic_list) . ($sonic_total > 2 ? ' et al.' : '');
+$sonic_fmt = function ($n) {
+    if (strpos($n, ',') !== false) {
+        [$last, $rest] = array_map('trim', explode(',', $n, 2));
+    } else {
+        $p = preg_split('/\s+/', $n, -1, PREG_SPLIT_NO_EMPTY);
+        if (count($p) === 1) return $p[0];
+        $last = array_pop($p);
+        $rest = implode(' ', $p);
+    }
+    $inits = [];
+    foreach (preg_split('/[\s.]+/', $rest, -1, PREG_SPLIT_NO_EMPTY) as $w) {
+        $inits[] = mb_strtoupper(mb_substr($w, 0, 1)) . '.';
+    }
+    return $last . ($inits ? ', ' . implode(' ', $inits) : '');
+};
+$sonic_list = array_map($sonic_fmt, $sonic_names);
+$sonic_n = count($sonic_list);
+if ($sonic_n === 0)      $authors_string = '';
+elseif ($sonic_n === 1)  $authors_string = $sonic_list[0];
+elseif ($sonic_n === 2)  $authors_string = $sonic_list[0] . ', & ' . $sonic_list[1];
+elseif ($sonic_n <= 20)  $authors_string = implode(', ', array_slice($sonic_list, 0, $sonic_n - 1)) . ', & ' . $sonic_list[$sonic_n - 1];
+else                     $authors_string = implode(', ', array_slice($sonic_list, 0, 19)) . ', . . . ' . $sonic_list[$sonic_n - 1];
 $sonic_year = trim((string)($publish_year ?? ''));
 $sonic_year_disp = $sonic_year !== '' ? $sonic_year : 'n.d.';
 $sonic_css = SWB . ($GLOBALS['sysconf']['template']['dir'] ?? 'template') . '/' . basename(dirname(__DIR__)) . '/assets/css/';
@@ -32,10 +45,10 @@ $sonic_css = SWB . ($GLOBALS['sysconf']['template']['dir'] ?? 'template') . '/' 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Citation - APA</title>
+    <title>Citation - APA 7</title>
     <link rel="stylesheet" href="<?= $sonic_css ?>sonic-base.css">
     <link rel="stylesheet" href="<?= $sonic_css ?>sonic-modal.css">
-    <style>body { padding: 2rem; }</style>
+    <style>body { padding: 2rem; } p.citation { padding-left: 2em; text-indent: -2em; line-height: 1.8; }</style>
 </head>
 <body class="sonic-theme">
 <div class="sonic-terminal" style="max-width: 700px; margin: 0 auto;">
@@ -46,7 +59,7 @@ $sonic_css = SWB . ($GLOBALS['sysconf']['template']['dir'] ?? 'template') . '/' 
         <span class="sonic-terminal-title">apa_citation.exe</span>
     </div>
     <div class="sonic-terminal-body">
-        <h3>APA Style Citation</h3>
+        <h3>APA Style Citation (7th ed.)</h3>
         <p class="citation">
             <?php if ($authors_string !== ''): ?><span class="authors"><?= $sonic_e($authors_string) ?></span> <?php endif; ?>
             <span class="year">(<?= $sonic_e($sonic_year_disp) ?>).</span>

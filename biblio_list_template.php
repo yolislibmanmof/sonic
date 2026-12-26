@@ -119,7 +119,7 @@ function biblio_list_format($dbs, $biblio_detail, $n, $settings = array(), &$ret
         $output .= '<p class="sonic-list-notes">'.$notes.'</p>';
         if ($i > 0 && $expand) {
             $output .= '<div id="expand-'.$biblio_id.'" class="collapse py-2">'.$custom_field.'</div>';
-            $output .= '<a class="sonic-mini-btn" data-toggle="collapse" href="#expand-'.$biblio_id.'">⬇️ '.__('Show more').'</a>';
+            $output .= '<a class="sonic-mini-btn" data-toggle="collapse" href="#expand-'.$biblio_id.'"><i class="fas fa-chevron-down" aria-hidden="true"></i> '.__('Show more').'</a>';
         }
         $output .= '</div>';
 
@@ -128,10 +128,10 @@ function biblio_list_format($dbs, $biblio_detail, $n, $settings = array(), &$ret
         $output .= '<div style="color: var(--sonic-muted); font-size: 0.7rem; text-transform: uppercase;">'.__('Availability').'</div>';
         $output .= '<div style="font-size: 1.5rem; font-weight: 900; color: '.($availability > 0 ? 'var(--sonic-success)' : 'var(--sonic-danger)').';">'.$availability.'</div>';
         $output .= '</div>';
-        $output .= '<a class="sonic-mini-btn add-to-chart-button" data-biblio="'.$biblio_id.'" href="#" style="justify-content: center; padding: 0.5rem;">➕ '.__('Add to basket').'</a>';
-        $output .= '<a class="sonic-mini-btn sonic-marc-trigger" href="'.$detail_url.'&MARC=true" style="justify-content: center;">💾 MARC</a>';
-        $output .= '<a class="sonic-mini-btn openPopUp citationLink" href="'.$cite_url.'" style="justify-content: center;">📋 '.__('Cite').'</a>';
-        $output .= '<a class="sonic-mini-btn" href="'.$detail_url.'" style="justify-content: center; background: var(--sonic-neon); color: #000; border-color: var(--sonic-neon);">⚡ '.__('View Detail').'</a>';
+        $output .= '<a class="sonic-mini-btn add-to-chart-button" data-biblio="'.$biblio_id.'" href="#" style="justify-content: center; padding: 0.5rem;"><i class="fas fa-plus" aria-hidden="true"></i> '.__('Add to basket').'</a>';
+        $output .= '<a class="sonic-mini-btn sonic-marc-trigger" href="'.$detail_url.'&MARC=true" style="justify-content: center;"><i class="fas fa-file-download" aria-hidden="true"></i> MARC</a>';
+        $output .= '<a class="sonic-mini-btn openPopUp citationLink" href="'.$cite_url.'" style="justify-content: center;"><i class="fas fa-quote-right" aria-hidden="true"></i> '.__('Cite').'</a>';
+        $output .= '<a class="sonic-mini-btn" href="'.$detail_url.'" style="justify-content: center; background: var(--sonic-neon); color: #000; border-color: var(--sonic-neon);"><i class="fas fa-bolt" aria-hidden="true"></i> '.__('View Detail').'</a>';
         $output .= '</div>';
         $output .= '</div>';
     else:
@@ -142,7 +142,7 @@ function biblio_list_format($dbs, $biblio_detail, $n, $settings = array(), &$ret
         $output .= '</div>';
         $output .= '<h4 class="sonic-book-title">'.htmlspecialchars(addEllipsis(stripslashes($title), 60), ENT_QUOTES).'</h4>';
         $output .= '<p class="sonic-book-year"><i class="far fa-calendar-alt"></i>'.htmlspecialchars($biblio_detail['publish_year'] ?? '—').' &middot; '.htmlspecialchars($call_number !== '' ? $call_number : '—').'</p>';
-        $output .= '<div class="sonic-book-actions"><span class="sonic-mini-btn" style="pointer-events: none;">⚡ '.__('View').'</span></div>';
+        $output .= '<div class="sonic-book-actions"><span class="sonic-mini-btn" style="pointer-events: none;"><i class="fas fa-bolt" aria-hidden="true"></i> '.__('View').'</span></div>';
         $output .= '</a>';
     endif;
 
@@ -185,9 +185,9 @@ function createButton(int $biblio_id, string $title) {
     // PENTING: tanpa data-toggle="modal" agar tidak bentrok Bootstrap (pakai handler jQuery SONIC).
     return <<<HTML
     <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0;">
-        <a href="{$commentUrlCondition}" class="sonic-mini-btn">💬 {$comment}</a>
-        <a href="javascript:void(0)" data-id="{$biblio_id}" data-label-on="{$label_on}" data-label-off="{$label_off}" class="sonic-mini-btn bookMarkBook {$setBookmarked}">🔖 <span id="label-{$biblio_id}">{$bookmark}</span></a>
-        <a href="javascript:void(0)" data-id="{$biblio_id}" data-title="{$title_attr}" data-target="#mediaSocialModal" class="sonic-mini-btn">📤 {$share}</a>
+        <a href="{$commentUrlCondition}" class="sonic-mini-btn"><i class="fas fa-comment" aria-hidden="true"></i> {$comment}</a>
+        <a href="javascript:void(0)" data-id="{$biblio_id}" data-label-on="{$label_on}" data-label-off="{$label_off}" class="sonic-mini-btn bookMarkBook {$setBookmarked}"><i class="fas fa-bookmark" aria-hidden="true"></i> <span id="label-{$biblio_id}">{$bookmark}</span></a>
+        <a href="javascript:void(0)" data-id="{$biblio_id}" data-title="{$title_attr}" data-target="#mediaSocialModal" class="sonic-mini-btn"><i class="fas fa-share-alt" aria-hidden="true"></i> {$share}</a>
     </div>
     HTML;
 }

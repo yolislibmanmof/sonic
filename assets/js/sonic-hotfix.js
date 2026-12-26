@@ -203,7 +203,7 @@
         navbar: !!$('.sonic-navbar'), search: !!$('.sonic-input-wrap')
       }; }
     };
-    console.info('[SONIC Hotfix v2] aktif — diagnosa: SONIC_HOTFIX.report() • visual: ?shf-debug=1');
+    if (window.SONIC_DEBUG) console.info('[SONIC Hotfix v2] aktif — diagnosa: SONIC_HOTFIX.report() • visual: ?shf-debug=1');
   }
 
   /* Rapikan baris chip: tombol Pindai ISBN (disuntik sonic-scholar.js) jadi chip sejajar */

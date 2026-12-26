@@ -115,7 +115,7 @@
         btn.addEventListener('click', function (e) {
             if (!btn.classList.contains('active')) return;
             burst.style.left = e.clientX + 'px'; burst.style.top = e.clientY + 'px';
-            for (var i = 0; i < 12; i++) { var h = document.createElement('div'); h.className = 'heart-particle'; h.textContent = '❤️'; var ang = (i / 12) * Math.PI * 2, dist = 60 + Math.random() * 40; h.style.setProperty('--tx', Math.cos(ang) * dist + 'px'); h.style.setProperty('--ty', Math.sin(ang) * dist + 'px'); burst.appendChild(h); setTimeout(function (n) { return function () { if (n.parentNode) n.parentNode.removeChild(n); }; }(h), 1000); }
+            for (var i = 0; i < 12; i++) { var h = document.createElement('div'); h.className = 'heart-particle'; h.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12c-2 4.1-9.5 9-9.5 9z"/></svg>'; var ang = (i / 12) * Math.PI * 2, dist = 60 + Math.random() * 40; h.style.setProperty('--tx', Math.cos(ang) * dist + 'px'); h.style.setProperty('--ty', Math.sin(ang) * dist + 'px'); burst.appendChild(h); setTimeout(function (n) { return function () { if (n.parentNode) n.parentNode.removeChild(n); }; }(h), 1000); }
         });
     }
     function initSpotlight() {
@@ -329,7 +329,7 @@
                 updateHud();
                 if (!r[0] && !r[1] && st.num > 0) {
                     status('Render halaman gagal (kemungkinan CSP blob). Coba mode Standar atau muat ulang.', false);
-                    try { console.warn('[sonic-flip] render kosong — cek CSP img-src blob:'); } catch (e) {}
+                    try { if (window.SONIC_DEBUG) console.warn('[sonic-flip] render kosong — cek CSP img-src blob:'); } catch (e) {}
                 } else status('');
             });
         }
@@ -456,7 +456,7 @@
                 status(''); renderSpread(); prefetch();
             }).catch(function (err) {
                 st.loading = false;
-                try { console.error('[sonic-flip]', err); } catch (e) {}
+                try { if (window.SONIC_DEBUG) console.error('[sonic-flip]', err); } catch (e) {}
                 status('Gagal memuat mode flip: ' + esc(err && err.message ? err.message : String(err)) +
                     ' <button type="button" class="sonic-mini-btn" data-flip="retry"><i class="fas fa-redo"></i> Coba lagi</button>' +
                     ' <button type="button" class="sonic-mini-btn" data-flip="std"><i class="fas fa-file-pdf"></i> Standar</button>', true);

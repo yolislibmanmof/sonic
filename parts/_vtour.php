@@ -111,7 +111,7 @@ html.svt-lock,html.svt-lock body{overflow:hidden}
     </div>
     <?php if ($vtEmbed === ''): ?>
     <div class="svt-list" id="svtList"></div>
-    <div class="svt-pop" id="svtPop"><button id="svtPopX" aria-label="Tutup">✕</button><h4 id="svtPopT"></h4><p id="svtPopB"></p></div>
+    <div class="svt-pop" id="svtPop"><button id="svtPopX" aria-label="Tutup"><i class="fas fa-times" aria-hidden="true"></i> </button><h4 id="svtPopT"></h4><p id="svtPopB"></p></div>
     <div class="svt-load" id="svtLoad">Memuat panorama…</div>
     <div class="svt-hint">Seret untuk melihat · scroll/pinch untuk zoom · klik titik untuk pindah ruang</div>
     <?php endif; ?>

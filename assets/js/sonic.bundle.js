@@ -1,4 +1,4 @@
-/* SONIC bundle — generated 2026-12-21T04:08:26+00:00 */
+/* SONIC bundle — generated 2026-12-26T02:33:12+00:00 */
 
 ;/* --- app_jquery.js --- */
 /**
@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('active'); });
     });
 
-    console.log('%c⚡ SONIC OPAC v2 ⚡', 'color:#2c83a0;font-size:28px;font-weight:900;text-shadow:0 0 20px #2c83a0;');
+    if (window.SONIC_DEBUG) console.log('%cSONIC OPAC v2', 'color:#2c83a0;font-size:28px;font-weight:900;text-shadow:0 0 20px #2c83a0;');
 });
 
 /* ===== SMART NAVBAR OVERFLOW (Priority+) — navbar selalu rapi satu baris ===== */
@@ -1555,7 +1555,7 @@ jQuery(function($) {
         }
     });
     
-    console.log('%c SONIC Info Deck Enhanced', 'color: #2c83a0; font-size: 14px; font-weight: bold;');
+    if (window.SONIC_DEBUG) console.log('%c SONIC Info Deck Enhanced', 'color: #2c83a0; font-size: 14px; font-weight: bold;');
 });
 
 ;/* --- sonic-particles.js --- */
@@ -1929,7 +1929,7 @@ jQuery(function($) {
         btn.addEventListener('click', function (e) {
             if (!btn.classList.contains('active')) return;
             burst.style.left = e.clientX + 'px'; burst.style.top = e.clientY + 'px';
-            for (var i = 0; i < 12; i++) { var h = document.createElement('div'); h.className = 'heart-particle'; h.textContent = '❤️'; var ang = (i / 12) * Math.PI * 2, dist = 60 + Math.random() * 40; h.style.setProperty('--tx', Math.cos(ang) * dist + 'px'); h.style.setProperty('--ty', Math.sin(ang) * dist + 'px'); burst.appendChild(h); setTimeout(function (n) { return function () { if (n.parentNode) n.parentNode.removeChild(n); }; }(h), 1000); }
+            for (var i = 0; i < 12; i++) { var h = document.createElement('div'); h.className = 'heart-particle'; h.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23 8.5 21.5 12c-2 4.1-9.5 9-9.5 9z"/></svg>'; var ang = (i / 12) * Math.PI * 2, dist = 60 + Math.random() * 40; h.style.setProperty('--tx', Math.cos(ang) * dist + 'px'); h.style.setProperty('--ty', Math.sin(ang) * dist + 'px'); burst.appendChild(h); setTimeout(function (n) { return function () { if (n.parentNode) n.parentNode.removeChild(n); }; }(h), 1000); }
         });
     }
     function initSpotlight() {
@@ -2143,7 +2143,7 @@ jQuery(function($) {
                 updateHud();
                 if (!r[0] && !r[1] && st.num > 0) {
                     status('Render halaman gagal (kemungkinan CSP blob). Coba mode Standar atau muat ulang.', false);
-                    try { console.warn('[sonic-flip] render kosong — cek CSP img-src blob:'); } catch (e) {}
+                    try { if (window.SONIC_DEBUG) console.warn('[sonic-flip] render kosong — cek CSP img-src blob:'); } catch (e) {}
                 } else status('');
             });
         }
@@ -2270,7 +2270,7 @@ jQuery(function($) {
                 status(''); renderSpread(); prefetch();
             }).catch(function (err) {
                 st.loading = false;
-                try { console.error('[sonic-flip]', err); } catch (e) {}
+                try { if (window.SONIC_DEBUG) console.error('[sonic-flip]', err); } catch (e) {}
                 status('Gagal memuat mode flip: ' + esc(err && err.message ? err.message : String(err)) +
                     ' <button type="button" class="sonic-mini-btn" data-flip="retry"><i class="fas fa-redo"></i> Coba lagi</button>' +
                     ' <button type="button" class="sonic-mini-btn" data-flip="std"><i class="fas fa-file-pdf"></i> Standar</button>', true);
@@ -3337,38 +3337,49 @@ jQuery(function($) {
 })();
 
 ;/* --- sonic-pwa.js --- */
-/** SONIC PWA (BATCH 10) — register SW + install prompt + banner offline. Additif. */
+/** SONIC PWA (B9) — register SW root-scope via sw.php + install prompt +
+ *  banner offline + share_target routing. Additif, tanpa dependensi. */
 (function () {
     'use strict';
     var CFG = window.SONIC_CFG || {};
     if (CFG.platform && CFG.platform.pwa === false) return;
-    function base() { if (CFG.base) return CFG.base; var l = document.querySelector('link[href*="sonic-base.css"]'); return l ? l.href.replace(/assets\/css\/sonic-base\.css.*$/, '') : 'template/sonic/'; }
-
-    /* Register service worker (scope assets/). Gagal = diam (http non-localhost). */
+    var IS_ID = (CFG.lang || 'id') === 'id';
+    function base() { return CFG.base || 'template/sonic/'; }
+    function root() { return base().replace(/template\/[^/]+\/$/, ''); }
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-            navigator.serviceWorker.register(base() + 'assets/sw.js').catch(function () {});
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+                regs.forEach(function (r) {
+                    var u = (r.active && r.active.scriptURL) || '';
+                    if (/assets\/sw\.js$/.test(u)) r.unregister();
+                });
+            }).catch(function () {});
+            navigator.serviceWorker.register(base() + 'sw.php', { scope: root() }).catch(function () {});
         });
     }
-
-    /* Banner offline / online */
+    try {
+        var q = new URLSearchParams(location.search);
+        var shared = q.get('url') || q.get('text') || q.get('title');
+        if (shared && !q.get('search') && !q.get('p') && /index\.php$/.test(location.pathname)) {
+            location.replace(root() + 'index.php?search=search&keywords=' + encodeURIComponent(shared.slice(0, 120)));
+            return;
+        }
+    } catch (e) {}
     var bar = document.createElement('div');
     bar.className = 'sonic-netbar'; bar.hidden = true;
-    bar.innerHTML = '<i class="fas fa-wifi"></i> <span></span>';
+    bar.innerHTML = '<i class="fas fa-wifi" aria-hidden="true"></i> <span></span>';
     document.body.appendChild(bar);
     function net() {
         var on = navigator.onLine;
         bar.hidden = on;
         bar.classList.toggle('off', !on);
-        bar.querySelector('span').textContent = on ? '' : 'Anda offline — beberapa fitur terbatas';
+        bar.querySelector('span').textContent = on ? '' : (IS_ID ? 'Anda offline — beberapa fitur terbatas' : 'You are offline — some features are limited');
     }
     window.addEventListener('online', net); window.addEventListener('offline', net); net();
-
-    /* Install prompt */
     var deferred = null;
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'sonic-install'; btn.hidden = true;
-    btn.innerHTML = '<i class="fas fa-download"></i> Pasang Aplikasi';
+    btn.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i> ' + (IS_ID ? 'Pasang Aplikasi' : 'Install App');
     document.body.appendChild(btn);
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
     btn.addEventListener('click', function () {
@@ -3410,8 +3421,8 @@ jQuery(function($) {
     function copyText(t) { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t); return new Promise(function (res, rej) { var ta = el('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); res(); } catch (e) { rej(e); } ta.remove(); }); }
 
     var L = IS_ID
-        ? { shelf: 'Rak Saya', add: '＋ Rak', saved: '✓ Di Rak', cmp: 'Bandingkan', scan: 'Pindai ISBN', tts: 'Bacakan', ph: 'Saring rak…', empty: 'Rak masih kosong. Buka detail buku lalu klik "＋ Rak", atau tambah dari hasil pencarian di panel Bandingkan.', note: 'Catatan pribadi…', del: 'Hapus', undo: 'Urungkan', deleted: 'Dihapus dari rak', clear: 'Kosongkan', clearQ: 'Kosongkan seluruh Rak Saya?', sel: 'dipilih', exp: 'Ekspor', print: 'Cetak', share: 'Bagikan Rak', link: 'Salin Tautan Rak', imported: ' koleksi diimpor ke rak', importQ: 'Impor koleksi dari tautan ini ke Rak Saya?', tooLong: 'Rak terlalu besar untuk tautan — gunakan Ekspor RIS/CSV.', scanTitle: 'Pindai ISBN Buku', scanHint: 'Arahkan barcode ISBN (EAN-13) ke kamera. Kamera butuh HTTPS/localhost.', scanManual: 'Atau ketik ISBN manual…', scanFail: 'Kamera/lib tidak tersedia. Gunakan input manual di bawah.', scanHttps: 'Kamera hanya aktif di HTTPS/localhost. Gunakan input manual.', scanOk: 'ISBN terbaca: ', cmpTitle: 'Bandingkan Buku', cmpAdd: 'Tambah buku: ketik judul…', cmpFull: 'Maksimal 3 buku. Hapus salah satu dulu.', cmpEmpty: 'Belum ada buku pembanding. Klik "Bandingkan" di halaman detail, atau cari di bawah.', rating: 'Rating', avail: 'Tersedia', open: 'Buka', remove: 'Hapus', reading: 'Membacakan…', paused: 'Jeda', ttsFail: 'Gagal membacakan teks.' }
-        : { shelf: 'My Shelf', add: '＋ Shelf', saved: '✓ Saved', cmp: 'Compare', scan: 'Scan ISBN', tts: 'Read aloud', ph: 'Filter shelf…', empty: 'Shelf is empty. Open a book detail and click "＋ Shelf".', note: 'Personal note…', del: 'Remove', undo: 'Undo', deleted: 'Removed from shelf', clear: 'Clear all', clearQ: 'Clear the whole shelf?', sel: 'selected', exp: 'Export', print: 'Print', share: 'Share Shelf', link: 'Copy Shelf Link', imported: ' items imported', importQ: 'Import these items into your shelf?', tooLong: 'Shelf too large for a link — use RIS/CSV export.', scanTitle: 'Scan Book ISBN', scanHint: 'Point the ISBN barcode (EAN-13) at the camera. Camera needs HTTPS/localhost.', scanManual: 'Or type ISBN manually…', scanFail: 'Camera/lib unavailable. Use manual input below.', scanHttps: 'Camera only works on HTTPS/localhost. Use manual input.', scanOk: 'ISBN read: ', cmpTitle: 'Compare Books', cmpAdd: 'Add book: type a title…', cmpFull: 'Maximum 3 books. Remove one first.', cmpEmpty: 'No books to compare yet. Click "Compare" on a detail page, or search below.', rating: 'Rating', avail: 'Available', open: 'Open', remove: 'Remove', reading: 'Reading…', paused: 'Paused', ttsFail: 'Failed to read text.' };
+        ? { shelf: 'Rak Saya', add: 'Rak', saved: 'Di Rak', cmp: 'Bandingkan', scan: 'Pindai ISBN', tts: 'Bacakan', ph: 'Saring rak…', empty: 'Rak masih kosong. Buka detail buku lalu klik "Rak", atau tambah dari hasil pencarian di panel Bandingkan.', note: 'Catatan pribadi…', del: 'Hapus', undo: 'Urungkan', deleted: 'Dihapus dari rak', clear: 'Kosongkan', clearQ: 'Kosongkan seluruh Rak Saya?', sel: 'dipilih', exp: 'Ekspor', print: 'Cetak', share: 'Bagikan Rak', link: 'Salin Tautan Rak', imported: ' koleksi diimpor ke rak', importQ: 'Impor koleksi dari tautan ini ke Rak Saya?', tooLong: 'Rak terlalu besar untuk tautan — gunakan Ekspor RIS/CSV.', scanTitle: 'Pindai ISBN Buku', scanHint: 'Arahkan barcode ISBN (EAN-13) ke kamera. Kamera butuh HTTPS/localhost.', scanManual: 'Atau ketik ISBN manual…', scanFail: 'Kamera/lib tidak tersedia. Gunakan input manual di bawah.', scanHttps: 'Kamera hanya aktif di HTTPS/localhost. Gunakan input manual.', scanOk: 'ISBN terbaca: ', cmpTitle: 'Bandingkan Buku', cmpAdd: 'Tambah buku: ketik judul…', cmpFull: 'Maksimal 3 buku. Hapus salah satu dulu.', cmpEmpty: 'Belum ada buku pembanding. Klik "Bandingkan" di halaman detail, atau cari di bawah.', rating: 'Rating', avail: 'Tersedia', open: 'Buka', remove: 'Hapus', reading: 'Membacakan…', paused: 'Jeda', ttsFail: 'Gagal membacakan teks.' }
+        : { shelf: 'My Shelf', add: 'Shelf', saved: 'Saved', cmp: 'Compare', scan: 'Scan ISBN', tts: 'Read aloud', ph: 'Filter shelf…', empty: 'Shelf is empty. Open a book detail and click "Shelf".', note: 'Personal note…', del: 'Remove', undo: 'Undo', deleted: 'Removed from shelf', clear: 'Clear all', clearQ: 'Clear the whole shelf?', sel: 'selected', exp: 'Export', print: 'Print', share: 'Share Shelf', link: 'Copy Shelf Link', imported: ' items imported', importQ: 'Import these items into your shelf?', tooLong: 'Shelf too large for a link — use RIS/CSV export.', scanTitle: 'Scan Book ISBN', scanHint: 'Point the ISBN barcode (EAN-13) at the camera. Camera needs HTTPS/localhost.', scanManual: 'Or type ISBN manually…', scanFail: 'Camera/lib unavailable. Use manual input below.', scanHttps: 'Camera only works on HTTPS/localhost. Use manual input.', scanOk: 'ISBN read: ', cmpTitle: 'Compare Books', cmpAdd: 'Add book: type a title…', cmpFull: 'Maximum 3 books. Remove one first.', cmpEmpty: 'No books to compare yet. Click "Compare" on a detail page, or search below.', rating: 'Rating', avail: 'Available', open: 'Open', remove: 'Remove', reading: 'Reading…', paused: 'Paused', ttsFail: 'Failed to read text.' };
 
     /* ===== modal pola terminal SONIC ===== */
     function modal(id, title, onClose) {
@@ -3422,7 +3433,7 @@ jQuery(function($) {
             document.body.appendChild(m);
             m.addEventListener('click', function (e) { if (e.target === m || e.target.hasAttribute('data-close')) close(); });
         }
-        m.querySelector('.sonic-terminal-title').textContent = title;
+        m.querySelector('.sonic-terminal-title').innerHTML = title;
         var body = m.querySelector('.sonic-terminal-body'); body.innerHTML = '';
         function close() { m.classList.remove('active'); if (onClose) try { onClose(); } catch (e) {} }
         m.classList.add('active');
@@ -3457,7 +3468,7 @@ jQuery(function($) {
     }
     function shelfToggle(m) {
         if (shelfHas(m.id)) { var a = shelfRead(), idx = -1, item = null; a.some(function (x, k) { if (String(x.id) === String(m.id)) { idx = k; item = x; return true; } return false; }); a.splice(idx, 1); shelfWrite(a); lastUndo = { item: item, index: idx }; toast(L.deleted, 'info'); return false; }
-        var r = shelfAdd(m); if (r === 'added') toast(IS_ID ? 'Tersimpan ke Rak Saya 📚' : 'Saved to My Shelf 📚'); return r === 'added';
+        var r = shelfAdd(m); if (r === 'added') toast(IS_ID ? '<i class="fas fa-book" aria-hidden="true"></i> Tersimpan ke Rak Saya' : '<i class="fas fa-book" aria-hidden="true"></i> Saved to My Shelf'); return r === 'added';
     }
     var lastUndo = null;
     function paintBadge() { var b = $('.sonic-schelf-badge'); if (!b) return; var n = shelfRead().length; b.textContent = n > 99 ? '99+' : n; b.hidden = !n; }
@@ -3469,20 +3480,20 @@ jQuery(function($) {
     function bibFor(items) { return items.map(function (m) { var A = auArr(m).map(parseName); var key = ((A[0] ? A[0].last : 'anon').toLowerCase().replace(/[^a-z0-9]/g, '') || 'anon') + (m.year || '') + String(m.title || '').split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, ''); var f = [['title', m.title], ['author', A.map(function (a) { return a.raw; }).join(' and ')], ['year', m.year], ['publisher', m.publisher], ['address', m.place], ['edition', m.edition], ['isbn', m.isbn], ['note', m.call ? 'Call number: ' + m.call : '']]; return '@book{' + key + ',\n' + f.filter(function (x) { return x[1]; }).map(function (x) { return '  ' + x[0] + ' = {' + x[1] + '}'; }).join(',\n') + '\n}'; }).join('\n\n'); }
     function csvFor(items) { return ['id,title,authors,year,publisher,isbn,call_number,url,note'].concat(items.map(function (m) { return [m.id, m.title, auArr(m).join('; '), m.year, m.publisher, m.isbn, m.call, m.url || detailUrl(m.id), m.note || ''].map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); })).join('\r\n'); }
     function apaLine(m) { var A = auArr(m).map(parseName); var f = A.map(function (a) { return a.last + (a.first ? ', ' + ini(a.first) : ''); }); var au = f.length ? (f.length === 1 ? f[0] : f.slice(0, -1).join(', ') + ', & ' + f.slice(-1)) : ''; return (au ? au + ' (' + (m.year || 'n.d.') + '). ' : '') + m.title + (m.edition ? ' (' + m.edition + ')' : '') + '. ' + (m.publisher || ''); }
-    function printItems(items) { var w = window.open('', '_blank'); if (!w) { toast('Popup diblokir — izinkan popup untuk mencetak.', 'error'); return; } var rows = items.map(function (m, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(m.title) + '</b><br><small>' + esc(auArr(m).join('; ')) + (m.year ? ' · ' + esc(m.year) : '') + (m.call ? ' · ' + esc(m.call) : '') + '</small><br><span class="apa">' + esc(apaLine(m)) + '</span>' + (m.note ? '<br><em>Catatan: ' + esc(m.note) + '</em>' : '') + '</td><td>' + esc(m.isbn || '') + '</td></tr>'; }).join(''); w.document.write('<!doctype html><html><head><title>Rak Saya — SONIC OPAC</title><style>body{font-family:Georgia,serif;padding:28px;color:#111}h1{font-size:19px}table{width:100%;border-collapse:collapse;font-size:12.5px}td{border-bottom:1px solid #ccc;padding:8px 6px;vertical-align:top}small{color:#555}.apa{color:#222}</style></head><body><h1>📚 Rak Saya — Daftar Pustaka</h1><p>' + new Date().toLocaleString(IS_ID ? 'id-ID' : 'en-US') + ' · ' + items.length + ' judul · format APA</p><table>' + rows + '</table></body></html>'); w.document.close(); setTimeout(function () { w.print(); }, 350); }
-    function exportShelf(kind, items) { if (!items.length) { toast(L.empty, 'warning'); return; } if (kind === 'ris') download('rak-saya.ris', risFor(items), 'application/x-research-info-systems'); else if (kind === 'bib') download('rak-saya.bib', bibFor(items), 'application/x-bibtex'); else if (kind === 'csv') download('rak-saya.csv', '\ufeff' + csvFor(items), 'text/csv'); else if (kind === 'print') { printItems(items); return; } toast(L.exp + ' ' + kind.toUpperCase() + ' ✓ (' + items.length + ')'); }
+    function printItems(items) { var w = window.open('', '_blank'); if (!w) { toast('Popup diblokir — izinkan popup untuk mencetak.', 'error'); return; } var rows = items.map(function (m, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(m.title) + '</b><br><small>' + esc(auArr(m).join('; ')) + (m.year ? ' · ' + esc(m.year) : '') + (m.call ? ' · ' + esc(m.call) : '') + '</small><br><span class="apa">' + esc(apaLine(m)) + '</span>' + (m.note ? '<br><em>Catatan: ' + esc(m.note) + '</em>' : '') + '</td><td>' + esc(m.isbn || '') + '</td></tr>'; }).join(''); w.document.write('<!doctype html><html><head><title>Rak Saya — SONIC OPAC</title><style>body{font-family:Georgia,serif;padding:28px;color:#111}h1{font-size:19px}table{width:100%;border-collapse:collapse;font-size:12.5px}td{border-bottom:1px solid #ccc;padding:8px 6px;vertical-align:top}small{color:#555}.apa{color:#222}</style></head><body><h1>Rak Saya — Daftar Pustaka</h1><p>' + new Date().toLocaleString(IS_ID ? 'id-ID' : 'en-US') + ' · ' + items.length + ' judul · format APA</p><table>' + rows + '</table></body></html>'); w.document.close(); setTimeout(function () { w.print(); }, 350); }
+    function exportShelf(kind, items) { if (!items.length) { toast(L.empty, 'warning'); return; } if (kind === 'ris') download('rak-saya.ris', risFor(items), 'application/x-research-info-systems'); else if (kind === 'bib') download('rak-saya.bib', bibFor(items), 'application/x-bibtex'); else if (kind === 'csv') download('rak-saya.csv', '\ufeff' + csvFor(items), 'text/csv'); else if (kind === 'print') { printItems(items); return; } toast(L.exp + ' ' + kind.toUpperCase() + ' <i class="fas fa-check" aria-hidden="true"></i> (' + items.length + ')'); }
 
     /* ===== tautan berbagi rak ===== */
     function b64enc(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
     function b64dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
-    function shareShelf() { var items = shelfRead().map(function (m) { return { id: m.id, title: m.title, authors: auArr(m), year: m.year, publisher: m.publisher, isbn: m.isbn, call: m.call, cover: m.cover, note: m.note }; }); var url = location.href.split('#')[0] + '#schelf=' + b64enc(JSON.stringify(items)); if (url.length > 8000) { toast(L.tooLong, 'warning'); return; } copyText(url).then(function () { toast(L.link + ' ✓'); }).catch(function () { prompt(L.link, url); }); }
-    function importFromHash() { var m = location.hash.match(/#schelf=([A-Za-z0-9\-_]+)/); if (!m) return; var items; try { items = JSON.parse(b64dec(m[1])); } catch (e) { return; } if (!Array.isArray(items) || !items.length) return; var M = modal('sonicImportModal', L.share); M.body.innerHTML = '<p style="color:var(--sonic-text)">' + esc(L.importQ) + ' (' + items.length + ')</p><div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem"><button type="button" class="sonic-btn-outline" data-no>✕</button><button type="button" class="sonic-btn" data-yes>⚡ ' + esc(L.exp === 'Ekspor' ? 'Impor' : 'Import') + '</button></div>'; $('[data-no]', M.body).onclick = M.close; $('[data-yes]', M.body).onclick = function () { var n = 0; items.forEach(function (it) { if (it && it.id && shelfAdd(it) === 'added') n++; }); M.close(); toast(n + L.imported); try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {} }; }
+    function shareShelf() { var items = shelfRead().map(function (m) { return { id: m.id, title: m.title, authors: auArr(m), year: m.year, publisher: m.publisher, isbn: m.isbn, call: m.call, cover: m.cover, note: m.note }; }); var url = location.href.split('#')[0] + '#schelf=' + b64enc(JSON.stringify(items)); if (url.length > 8000) { toast(L.tooLong, 'warning'); return; } copyText(url).then(function () { toast(L.link + ' <i class="fas fa-check" aria-hidden="true"></i> '); }).catch(function () { prompt(L.link, url); }); }
+    function importFromHash() { var m = location.hash.match(/#schelf=([A-Za-z0-9\-_]+)/); if (!m) return; var items; try { items = JSON.parse(b64dec(m[1])); } catch (e) { return; } if (!Array.isArray(items) || !items.length) return; var M = modal('sonicImportModal', L.share); M.body.innerHTML = '<p style="color:var(--sonic-text)">' + esc(L.importQ) + ' (' + items.length + ')</p><div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem"><button type="button" class="sonic-btn-outline" data-no><i class="fas fa-times" aria-hidden="true"></i> </button><button type="button" class="sonic-btn" data-yes><i class="fas fa-file-import" aria-hidden="true"></i>  ' + esc(L.exp === 'Ekspor' ? 'Impor' : 'Import') + '</button></div>'; $('[data-no]', M.body).onclick = M.close; $('[data-yes]', M.body).onclick = function () { var n = 0; items.forEach(function (it) { if (it && it.id && shelfAdd(it) === 'added') n++; }); M.close(); toast(n + L.imported); try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {} }; }
 
     /* ===== UI Rak Saya ===== */
     var shelfSel = {};
     function openShelf() {
         if (S.shelf === false) return;
-        var M = modal('sonicSchelfModal', '📚 ' + L.shelf);
+        var M = modal('sonicSchelfModal', '<i class="fas fa-book" aria-hidden="true"></i> ' + L.shelf);
         var view = lsGet(VIEW_KEY, { q: '', sort: 'added' });
         M.body.innerHTML =
             '<div class="sonic-schelf-tools"><input type="text" class="sonic-schelf-q" placeholder="' + esc(L.ph) + '" value="' + esc(view.q) + '"><select class="sonic-schelf-sort sonic-facet-select"><option value="added">' + (IS_ID ? 'Terbaru disimpan' : 'Recently added') + '</option><option value="title">' + (IS_ID ? 'Judul A–Z' : 'Title A–Z') + '</option><option value="author">' + (IS_ID ? 'Pengarang A–Z' : 'Author A–Z') + '</option><option value="year">' + (IS_ID ? 'Tahun terbaru' : 'Newest year') + '</option></select></div>' +
@@ -3495,9 +3506,9 @@ jQuery(function($) {
             var items = filtered();
             Object.keys(shelfSel).forEach(function (id) { if (!shelfHas(id)) delete shelfSel[id]; });
             var n = Object.keys(shelfSel).length;
-            bulk.hidden = !n; bulk.innerHTML = n ? '<b>' + n + ' ' + esc(L.sel) + '</b><button type="button" class="sonic-mini-btn" data-bexp><i class="fas fa-file-export"></i> RIS</button><button type="button" class="sonic-mini-btn" data-bdel><i class="fas fa-trash-alt"></i> ' + esc(L.del) + '</button><button type="button" class="sonic-mini-btn" data-bnone>✕</button>' : '';
+            bulk.hidden = !n; bulk.innerHTML = n ? '<b>' + n + ' ' + esc(L.sel) + '</b><button type="button" class="sonic-mini-btn" data-bexp><i class="fas fa-file-export"></i> RIS</button><button type="button" class="sonic-mini-btn" data-bdel><i class="fas fa-trash-alt"></i> ' + esc(L.del) + '</button><button type="button" class="sonic-mini-btn" data-bnone><i class="fas fa-times" aria-hidden="true"></i> </button>' : '';
             if (!items.length) { list.innerHTML = '<p class="sonic-schelf-empty">' + esc(L.empty) + '</p>'; return; }
-            list.innerHTML = items.map(function (m) { return '<div class="sonic-schelf-row" data-id="' + esc(m.id) + '"><input type="checkbox" data-sel "' + esc(m.id) + '" ' + (shelfSel[m.id] ? 'checked' : '') + '>' + coverImg(m) + '<div class="sonic-schelf-info"><a class="sonic-schelf-title" href="' + esc(m.url || detailUrl(m.id)) + '">' + esc(m.title) + '</a><div class="sonic-schelf-meta">' + esc(auArr(m).join('; ')) + (m.year ? ' · ' + esc(m.year) : '') + (m.call ? ' · ' + esc(m.call) : '') + '</div><div class="sonic-schelf-note">' + (m.note ? '✎ ' + esc(m.note) : '') + '</div></div><div class="sonic-schelf-acts"><button type="button" class="sonic-mini-btn" data-note title="' + esc(L.note) + '"><i class="fas fa-pen"></i></button><button type="button" class="sonic-mini-btn" data-cmp title="' + esc(L.cmp) + '"><i class="fas fa-balance-scale"></i></button><button type="button" class="sonic-mini-btn" data-del title="' + esc(L.del) + '"><i class="fas fa-trash-alt"></i></button></div></div>'; }).join('');
+            list.innerHTML = items.map(function (m) { return '<div class="sonic-schelf-row" data-id="' + esc(m.id) + '"><input type="checkbox" data-sel "' + esc(m.id) + '" ' + (shelfSel[m.id] ? 'checked' : '') + '>' + coverImg(m) + '<div class="sonic-schelf-info"><a class="sonic-schelf-title" href="' + esc(m.url || detailUrl(m.id)) + '">' + esc(m.title) + '</a><div class="sonic-schelf-meta">' + esc(auArr(m).join('; ')) + (m.year ? ' · ' + esc(m.year) : '') + (m.call ? ' · ' + esc(m.call) : '') + '</div><div class="sonic-schelf-note">' + (m.note ? '<i class="fas fa-pen" aria-hidden="true"></i> ' + esc(m.note) : '') + '</div></div><div class="sonic-schelf-acts"><button type="button" class="sonic-mini-btn" data-note title="' + esc(L.note) + '"><i class="fas fa-pen"></i></button><button type="button" class="sonic-mini-btn" data-cmp title="' + esc(L.cmp) + '"><i class="fas fa-balance-scale"></i></button><button type="button" class="sonic-mini-btn" data-del title="' + esc(L.del) + '"><i class="fas fa-trash-alt"></i></button></div></div>'; }).join('');
         }
         function showUndo() { if (!lastUndo || !lastUndo.item) { undoBar.hidden = true; return; } undoBar.hidden = false; undoBar.innerHTML = esc(L.deleted) + ': <b>' + esc(lastUndo.item.title) + '</b> <button type="button" class="sonic-mini-btn" data-undo><i class="fas fa-undo"></i> ' + esc(L.undo) + '</button>'; clearTimeout(showUndo.t); showUndo.t = setTimeout(function () { undoBar.hidden = true; lastUndo = null; }, 6000); }
         q.addEventListener('input', debounce(function () { view.q = q.value; lsSet(VIEW_KEY, view); render(); }, 150));
@@ -3523,10 +3534,10 @@ jQuery(function($) {
     /* ===== Bandingkan ===== */
     function cmpRead() { var a = lsGet(CMP_KEY, []); return Array.isArray(a) ? a : []; }
     function cmpWrite(a) { lsSet(CMP_KEY, a.slice(0, MAX_CMP)); }
-    function cmpToggle(m) { if (S.compare === false) return; var a = cmpRead(); var i = -1; a.some(function (x, k) { if (String(x.id) === String(m.id)) { i = k; return true; } return false; }); if (i >= 0) { a.splice(i, 1); cmpWrite(a); toast(L.remove + ': ' + m.title, 'info'); } else { if (a.length >= MAX_CMP) { toast(L.cmpFull, 'warning'); return; } a.push(m); cmpWrite(a); toast(L.cmp + ': ' + m.title + ' ✓'); } paintDetailBtns(); if ($('#sonicCompareModal.active')) openCompare(); }
+    function cmpToggle(m) { if (S.compare === false) return; var a = cmpRead(); var i = -1; a.some(function (x, k) { if (String(x.id) === String(m.id)) { i = k; return true; } return false; }); if (i >= 0) { a.splice(i, 1); cmpWrite(a); toast(L.remove + ': ' + m.title, 'info'); } else { if (a.length >= MAX_CMP) { toast(L.cmpFull, 'warning'); return; } a.push(m); cmpWrite(a); toast(L.cmp + ': ' + esc(m.title) + ' <i class="fas fa-check" aria-hidden="true"></i> '); } paintDetailBtns(); if ($('#sonicCompareModal.active')) openCompare(); }
     function openCompare() {
         if (S.compare === false) return;
-        var M = modal('sonicCompareModal', '⚖ ' + L.cmpTitle);
+        var M = modal('sonicCompareModal', '<i class="fas fa-balance-scale" aria-hidden="true"></i> ' + L.cmpTitle);
         var items = cmpRead();
         var html = '<div class="sonic-cmp-add"><input type="text" class="sonic-cmp-q" placeholder="' + esc(L.cmpAdd) + '"><div class="sonic-cmp-sug"></div></div>';
         if (!items.length) html += '<p class="sonic-schelf-empty">' + esc(L.cmpEmpty) + '</p>';
@@ -3548,7 +3559,7 @@ jQuery(function($) {
             html += '</table></div>';
         }
         M.body.innerHTML = html;
-        items.forEach(function (m) { fetch(base() + 'api/review.php?biblio_id=' + encodeURIComponent(m.id), { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(function (r) { return r.json(); }).then(function (d) { var c = $('[data-rate="' + m.id + '"]', M.body); if (c) c.innerHTML = d && d.count ? '★ ' + esc(d.avg) + ' (' + d.count + ')' : '—'; }).catch(function () { var c = $('[data-rate="' + m.id + '"]', M.body); if (c) c.textContent = '—'; }); });
+        items.forEach(function (m) { fetch(base() + 'api/review.php?biblio_id=' + encodeURIComponent(m.id), { headers: { 'X-Requested-With': 'XMLHttpRequest' } }).then(function (r) { return r.json(); }).then(function (d) { var c = $('[data-rate="' + m.id + '"]', M.body); if (c) c.innerHTML = d && d.count ? '<i class="fas fa-star" aria-hidden="true"></i> ' + esc(d.avg) + ' (' + d.count + ')' : '—'; }).catch(function () { var c = $('[data-rate="' + m.id + '"]', M.body); if (c) c.textContent = '—'; }); });
         M.body.addEventListener('click', function (e) { var d = e.target.closest('[data-cmp-del]'); if (d) { cmpWrite(cmpRead().filter(function (x) { return String(x.id) !== d.getAttribute('data-cmp-del'); })); openCompare(); } });
         var q = $('.sonic-cmp-q', M.body), sug = $('.sonic-cmp-sug', M.body), ctrl = null;
         q.addEventListener('input', debounce(function () {
@@ -3587,7 +3598,7 @@ jQuery(function($) {
         if (S.scan === false) return;
         var scanner = null, stopped = false;
         function stop() { stopped = true; if (scanner) { try { scanner.stop().then(function () { try { scanner.clear(); } catch (e) {} }).catch(function () {}); } catch (e) {} scanner = null; } }
-        var M = modal('sonicScanModal', '📷 ' + L.scanTitle, stop);
+        var M = modal('sonicScanModal', '<i class="fas fa-camera" aria-hidden="true"></i> ' + L.scanTitle, stop);
         M.body.innerHTML = '<div class="sonic-scan-wrap"><div id="sonicScanReader" class="sonic-scan-reader"></div><p class="sonic-scan-status" id="sonicScanStatus">' + esc(L.scanHint) + '</p><form class="sonic-scan-manual"><input type="text" class="sonic-facet-input" placeholder="' + esc(L.scanManual) + '" inputmode="numeric" autocomplete="off"><button type="submit" class="sonic-btn"><i class="fas fa-bolt"></i> ' + (IS_ID ? 'Cari' : 'Search') + '</button></form></div>';
         $('.sonic-scan-manual', M.body).addEventListener('submit', function (e) { e.preventDefault(); stop(); goIsbn($('input', e.target).value); });
         var st = $('#sonicScanStatus', M.body);
@@ -3632,8 +3643,8 @@ jQuery(function($) {
     }
     function paintDetailBtns() {
         var m = detailMeta(); if (!m) return;
-        var b1 = $('#sonicSchelfAdd'); if (b1) { var on = shelfHas(m.id); b1.innerHTML = '<i class="fas fa-bookmark"></i> ' + esc(on ? L.saved : L.add); b1.classList.toggle('active', on); }
-        var b2 = $('#sonicCmpAdd'); if (b2) { var on2 = cmpRead().some(function (x) { return String(x.id) === String(m.id); }); b2.innerHTML = '<i class="fas fa-balance-scale"></i> ' + esc(L.cmp) + (on2 ? ' ✓' : ''); b2.classList.toggle('active', on2); }
+        var b1 = $('#sonicSchelfAdd'); if (b1) { var on = shelfHas(m.id); b1.innerHTML = '<i class="fas ' + (on ? 'fa-bookmark' : 'fa-plus') + '" aria-hidden="true"></i> ' + esc(on ? L.saved : L.add); b1.classList.toggle('active', on); }
+        var b2 = $('#sonicCmpAdd'); if (b2) { var on2 = cmpRead().some(function (x) { return String(x.id) === String(m.id); }); b2.innerHTML = '<i class="fas fa-balance-scale"></i> ' + esc(L.cmp) + (on2 ? ' <i class="fas fa-check" aria-hidden="true"></i> ' : ''); b2.classList.toggle('active', on2); }
     }
     function initDetail() {
         var m = detailMeta(); var acts = $('.sonic-detail-actions'); if (!m || !acts) return;
@@ -3653,7 +3664,7 @@ jQuery(function($) {
     function typing(e) { return e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]'); }
     document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'b' && !typing(e)) { e.preventDefault(); openShelf(); } });
     window.addEventListener('storage', function (e) { if (e.key === SHELF_KEY) { paintBadge(); if ($('#sonicSchelfModal.active')) openShelf(); } });
-    function init() { try { buildDock(); } catch (e) {} try { initDetail(); } catch (e) {} try { initTts(); } catch (e) {} try { injectScanBtn(); } catch (e) {} try { importFromHash(); } catch (e) {} if (window.SONIC_DEBUG) console.log('%c🎓 SONIC Scholar Pack (Batch 11): ACTIVE', 'color:#2c83a0;font-weight:700;'); }
+    function init() { try { buildDock(); } catch (e) {} try { initDetail(); } catch (e) {} try { initTts(); } catch (e) {} try { injectScanBtn(); } catch (e) {} try { importFromHash(); } catch (e) {} if (window.SONIC_DEBUG) console.log('%cSONIC Scholar Pack (Batch 11): ACTIVE', 'color:#2c83a0;font-weight:700;'); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     window.SonicScholar = { version: '11.0.0', openShelf: openShelf, openCompare: openCompare, openScan: openScan };
 })();
@@ -3688,7 +3699,7 @@ jQuery(function($) {
             document.body.appendChild(m);
             m.addEventListener('click', function (e) { if (e.target === m || e.target.hasAttribute('data-close')) m.classList.remove('active'); });
         }
-        m.querySelector('.sonic-terminal-title').textContent = title;
+        m.querySelector('.sonic-terminal-title').innerHTML = title;
         var body = m.querySelector('.sonic-terminal-body'); body.innerHTML = '';
         m.classList.add('active');
         return { body: body, root: m };
@@ -3720,7 +3731,7 @@ jQuery(function($) {
         rSet(!!acc.ruler);
     }
     function openAccess() {
-        var M = modal('sonicAccessModal', IS_ID ? '♿ Mode Baca Nyaman' : '♿ Comfort Reading');
+        var M = modal('sonicAccessModal', IS_ID ? '<i class="fas fa-wheelchair" aria-hidden="true"></i> Mode Baca Nyaman' : '<i class="fas fa-wheelchair" aria-hidden="true"></i> Comfort Reading');
         var rows = [
             ['dys', IS_ID ? 'Mode disleksia (renggang & mudah dibaca)' : 'Dyslexia-friendly spacing'],
             ['ruler', IS_ID ? 'Garis baca (ikuti kursor)' : 'Reading ruler (follows cursor)'],
@@ -3761,7 +3772,7 @@ jQuery(function($) {
     function openPrintKit() {
         var m = detailMeta(); if (!m) return;
         var shelf = lsGet('sonicSchelf.v1', []);
-        var M = modal('sonicPrintKitModal', IS_ID ? '🖨 Label & Kartu' : '🖨 Label & Card');
+        var M = modal('sonicPrintKitModal', IS_ID ? '<i class="fas fa-print" aria-hidden="true"></i> Label & Kartu' : '<i class="fas fa-print" aria-hidden="true"></i> Label & Card');
         M.body.innerHTML = '<div class="pk-grid"><div><h6>Label Rak</h6><div class="pk-preview">' + labelHtml(m) + '</div><button type="button" class="sonic-mini-btn" data-pk="label"><i class="fas fa-print"></i> ' + (IS_ID ? 'Cetak Label' : 'Print label') + '</button></div><div><h6>' + (IS_ID ? 'Kartu Katalog' : 'Catalog card') + '</h6><div class="pk-preview">' + cardHtml(m) + '</div><button type="button" class="sonic-mini-btn" data-pk="card"><i class="fas fa-print"></i> ' + (IS_ID ? 'Cetak Kartu' : 'Print card') + '</button></div></div>' + (shelf.length ? '<div style="margin-top:1rem"><button type="button" class="sonic-mini-btn" data-pk="all"><i class="fas fa-layer-group"></i> ' + (IS_ID ? 'Cetak Semua Label Rak (' + shelf.length + ')' : 'Print all shelf labels (' + shelf.length + ')') + '</button></div>' : '');
         M.body.addEventListener('click', function (e) {
             var b = e.target.closest('[data-pk]'); if (!b) return; var k = b.getAttribute('data-pk');
@@ -3800,7 +3811,7 @@ jQuery(function($) {
         { q: 'Overdue fines are computed from…', o: ['Late days × fine rate', 'Page count', 'Cover colour', 'Borrower name'], a: 0, x: 'Fine = late days (after grace) × daily rate.' }
     ];
     function openQuiz() {
-        var M = modal('sonicQuizModal', IS_ID ? '🎓 Kuis Literasi' : '🎓 InfoLit Quiz');
+        var M = modal('sonicQuizModal', IS_ID ? '<i class="fas fa-graduation-cap" aria-hidden="true"></i> Kuis Literasi' : '<i class="fas fa-graduation-cap" aria-hidden="true"></i> InfoLit Quiz');
         var i = 0, score = 0, locked = false;
         function finish() {
             var best = lsGet(QUIZ_KEY, { best: 0, plays: 0 }); best.plays = (best.plays || 0) + 1; if (score > best.best) best.best = score; lsSet(QUIZ_KEY, best);
@@ -3822,7 +3833,7 @@ jQuery(function($) {
             var k = +o.getAttribute('data-k'), q = QB[i];
             $all('.qz-opt', M.body).forEach(function (b, j) { if (j === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('no'); b.disabled = true; });
             if (k === q.a) score++;
-            var x = $('.qz-x', M.body); x.hidden = false; x.innerHTML = (k === q.a ? '✔ ' : '✘ ') + esc(q.x);
+            var x = $('.qz-x', M.body); x.hidden = false; x.innerHTML = (k === q.a ? '<i class="fas fa-check" aria-hidden="true"></i> ' : '<i class="fas fa-times" aria-hidden="true"></i> ') + esc(q.x);
             $('.qz-next', M.body).hidden = false;
             $('.qz-score', M.body).textContent = (IS_ID ? 'Skor: ' : 'Score: ') + score;
         });
@@ -3838,7 +3849,7 @@ jQuery(function($) {
         b.addEventListener('click', openQuiz); host.appendChild(b);
     }
 
-    function init() { try { initAccess(); } catch (e) {} try { initPrintKit(); } catch (e) {} try { initQuiz(); } catch (e) {} if (window.SONIC_DEBUG) console.log('%c✨ SONIC Plus Pack (Batch 13): ACTIVE', 'color:#2c83a0;font-weight:700;'); }
+    function init() { try { initAccess(); } catch (e) {} try { initPrintKit(); } catch (e) {} try { initQuiz(); } catch (e) {} if (window.SONIC_DEBUG) console.log('%cSONIC Plus Pack (Batch 13): ACTIVE', 'color:#2c83a0;font-weight:700;'); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     window.addEventListener('load', function () { try { initQuiz(); } catch (e) {} });
     window.SonicPlus = { version: '13.0.0', openAccess: openAccess, openPrintKit: openPrintKit, openQuiz: openQuiz };

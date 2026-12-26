@@ -143,9 +143,13 @@ if (!function_exists('sonic_vendor')) {
     <?php endif; ?>
 
     <!-- Fonts -->
+    <?php if (is_file(__DIR__ . '/../assets/css/sonic-fonts.css')): ?>
+    <link rel="stylesheet" href="<?= assets('css/sonic-fonts.css') ?>">
+    <?php else: ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <?php endif; ?>
 
     <!-- Vendor CSS (FALLBACK AMAN) -->
     <link rel="stylesheet" href="<?php echo sonic_vendor('css/bootstrap.min.css'); ?>">

@@ -377,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('active'); });
     });
 
-    console.log('%c⚡ SONIC OPAC v2 ⚡', 'color:#2c83a0;font-size:28px;font-weight:900;text-shadow:0 0 20px #2c83a0;');
+    if (window.SONIC_DEBUG) console.log('%cSONIC OPAC v2', 'color:#2c83a0;font-size:28px;font-weight:900;text-shadow:0 0 20px #2c83a0;');
 });
 
 /* ===== SMART NAVBAR OVERFLOW (Priority+) — navbar selalu rapi satu baris ===== */

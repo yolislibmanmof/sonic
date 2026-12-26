@@ -33,7 +33,7 @@ try {
                       FROM biblio b
                       LEFT JOIN mst_publisher p ON b.publisher_id = p.publisher_id
                       LEFT JOIN mst_place pl ON b.publish_place_id = pl.place_id
-                      WHERE b.biblio_id=' . $id);
+                      WHERE b.biblio_id=' . $id . ' AND b.opac_hide=0');
     if ($q) $b = $q->fetch_assoc();
 } catch (Throwable $e) {}
 if (!$b) { http_response_code(404); exit('not found'); }

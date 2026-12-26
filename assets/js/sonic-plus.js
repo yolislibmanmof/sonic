@@ -27,7 +27,7 @@
             document.body.appendChild(m);
             m.addEventListener('click', function (e) { if (e.target === m || e.target.hasAttribute('data-close')) m.classList.remove('active'); });
         }
-        m.querySelector('.sonic-terminal-title').textContent = title;
+        m.querySelector('.sonic-terminal-title').innerHTML = title;
         var body = m.querySelector('.sonic-terminal-body'); body.innerHTML = '';
         m.classList.add('active');
         return { body: body, root: m };
@@ -59,7 +59,7 @@
         rSet(!!acc.ruler);
     }
     function openAccess() {
-        var M = modal('sonicAccessModal', IS_ID ? '♿ Mode Baca Nyaman' : '♿ Comfort Reading');
+        var M = modal('sonicAccessModal', IS_ID ? '<i class="fas fa-wheelchair" aria-hidden="true"></i> Mode Baca Nyaman' : '<i class="fas fa-wheelchair" aria-hidden="true"></i> Comfort Reading');
         var rows = [
             ['dys', IS_ID ? 'Mode disleksia (renggang & mudah dibaca)' : 'Dyslexia-friendly spacing'],
             ['ruler', IS_ID ? 'Garis baca (ikuti kursor)' : 'Reading ruler (follows cursor)'],
@@ -100,7 +100,7 @@
     function openPrintKit() {
         var m = detailMeta(); if (!m) return;
         var shelf = lsGet('sonicSchelf.v1', []);
-        var M = modal('sonicPrintKitModal', IS_ID ? '🖨 Label & Kartu' : '🖨 Label & Card');
+        var M = modal('sonicPrintKitModal', IS_ID ? '<i class="fas fa-print" aria-hidden="true"></i> Label & Kartu' : '<i class="fas fa-print" aria-hidden="true"></i> Label & Card');
         M.body.innerHTML = '<div class="pk-grid"><div><h6>Label Rak</h6><div class="pk-preview">' + labelHtml(m) + '</div><button type="button" class="sonic-mini-btn" data-pk="label"><i class="fas fa-print"></i> ' + (IS_ID ? 'Cetak Label' : 'Print label') + '</button></div><div><h6>' + (IS_ID ? 'Kartu Katalog' : 'Catalog card') + '</h6><div class="pk-preview">' + cardHtml(m) + '</div><button type="button" class="sonic-mini-btn" data-pk="card"><i class="fas fa-print"></i> ' + (IS_ID ? 'Cetak Kartu' : 'Print card') + '</button></div></div>' + (shelf.length ? '<div style="margin-top:1rem"><button type="button" class="sonic-mini-btn" data-pk="all"><i class="fas fa-layer-group"></i> ' + (IS_ID ? 'Cetak Semua Label Rak (' + shelf.length + ')' : 'Print all shelf labels (' + shelf.length + ')') + '</button></div>' : '');
         M.body.addEventListener('click', function (e) {
             var b = e.target.closest('[data-pk]'); if (!b) return; var k = b.getAttribute('data-pk');
@@ -139,7 +139,7 @@
         { q: 'Overdue fines are computed from…', o: ['Late days × fine rate', 'Page count', 'Cover colour', 'Borrower name'], a: 0, x: 'Fine = late days (after grace) × daily rate.' }
     ];
     function openQuiz() {
-        var M = modal('sonicQuizModal', IS_ID ? '🎓 Kuis Literasi' : '🎓 InfoLit Quiz');
+        var M = modal('sonicQuizModal', IS_ID ? '<i class="fas fa-graduation-cap" aria-hidden="true"></i> Kuis Literasi' : '<i class="fas fa-graduation-cap" aria-hidden="true"></i> InfoLit Quiz');
         var i = 0, score = 0, locked = false;
         function finish() {
             var best = lsGet(QUIZ_KEY, { best: 0, plays: 0 }); best.plays = (best.plays || 0) + 1; if (score > best.best) best.best = score; lsSet(QUIZ_KEY, best);
@@ -161,7 +161,7 @@
             var k = +o.getAttribute('data-k'), q = QB[i];
             $all('.qz-opt', M.body).forEach(function (b, j) { if (j === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('no'); b.disabled = true; });
             if (k === q.a) score++;
-            var x = $('.qz-x', M.body); x.hidden = false; x.innerHTML = (k === q.a ? '✔ ' : '✘ ') + esc(q.x);
+            var x = $('.qz-x', M.body); x.hidden = false; x.innerHTML = (k === q.a ? '<i class="fas fa-check" aria-hidden="true"></i> ' : '<i class="fas fa-times" aria-hidden="true"></i> ') + esc(q.x);
             $('.qz-next', M.body).hidden = false;
             $('.qz-score', M.body).textContent = (IS_ID ? 'Skor: ' : 'Score: ') + score;
         });
@@ -177,7 +177,7 @@
         b.addEventListener('click', openQuiz); host.appendChild(b);
     }
 
-    function init() { try { initAccess(); } catch (e) {} try { initPrintKit(); } catch (e) {} try { initQuiz(); } catch (e) {} if (window.SONIC_DEBUG) console.log('%c✨ SONIC Plus Pack (Batch 13): ACTIVE', 'color:#2c83a0;font-weight:700;'); }
+    function init() { try { initAccess(); } catch (e) {} try { initPrintKit(); } catch (e) {} try { initQuiz(); } catch (e) {} if (window.SONIC_DEBUG) console.log('%cSONIC Plus Pack (Batch 13): ACTIVE', 'color:#2c83a0;font-weight:700;'); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     window.addEventListener('load', function () { try { initQuiz(); } catch (e) {} });
     window.SonicPlus = { version: '13.0.0', openAccess: openAccess, openPrintKit: openPrintKit, openQuiz: openQuiz };

@@ -137,5 +137,5 @@ jQuery(function($) {
         }
     });
     
-    console.log('%c SONIC Info Deck Enhanced', 'color: #2c83a0; font-size: 14px; font-weight: bold;');
+    if (window.SONIC_DEBUG) console.log('%c SONIC Info Deck Enhanced', 'color: #2c83a0; font-size: 14px; font-weight: bold;');
 });
