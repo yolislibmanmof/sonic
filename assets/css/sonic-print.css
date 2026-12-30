@@ -1,0 +1,20 @@
+/* SONIC PRINT — F4: stylesheet cetak bersih untuk detail & dashboard member */
+@media print {
+  .sonic-navbar,.sonic-footer,.sonic-hero,.sonic-slider,#sonicBoot,#sonicParticles,
+  .sonic-detail-actions,.sonic-detail-tabs,.sonic-a11y-bar,.sonic-skip-link,
+  .sonic-modal,.sonic-adv-modal,.sonic-facet,.sonic-result-toolbar,.sonic-saved-panel,
+  .sonic-export-btns,.sonic-loan-tools,.sonic-quest-set,.sonic-copy-call,
+  .sonic-book-3d-container,.sonic-heart-burst,.sonic-copy-toast,.sonic-progress,
+  .sonic-view-toggle,.sonic-result-tools,.sonic-facet-toggle,.sonic-review-form,
+  .sonic-review-actions,.sonic-wish-reserve,.sonic-wish-reserved,.sonic-qr-modal,
+  .sonic-slider-arrow,.sonic-slider-dots,.sonic-scroll-cue,.sonic-voice-btn,
+  .sonic-detail-sidebar{display:none!important}
+  body.sonic-theme{background:#fff!important;color:#000!important}
+  body.sonic-theme::before,body.sonic-theme::after{display:none!important}
+  .sonic-tab-panel{display:block!important;page-break-inside:avoid}
+  .sonic-detail-revolution{display:block}
+  a{color:#000!important;text-decoration:none}
+  .sonic-info-block,.sonic-dash-card,.sonic-citation-card{border:1px solid #999!important;background:#fff!important;page-break-inside:avoid}
+  .sonic-citation-card{margin:.4rem 0;padding:.5rem}
+  *{text-shadow:none!important;box-shadow:none!important;animation:none!important;transition:none!important}
+}
