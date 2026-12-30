@@ -1,5 +1,5 @@
 <?php
-# @Filename: _foryou.php (SONIC Untukmu — rail rekomendasi personal co-loan + fallback komunitas)
+# @Filename: _foryou.php (SONIC Untukmu v3 — sampul seragam ukuran kecil, kartu tidak melar)
 if (!defined('INDEX_AUTH')) { die('can not access this file directly'); }
 require_once __DIR__ . '/_security.php';
 if ((int)($sysconf['template']['sonic_foryou'] ?? 1) !== 1) return;
@@ -24,24 +24,41 @@ if (!function_exists('sonic_foryou_item')) {
 }
 if (!function_exists('sonic_foryou_pools')) {
     function sonic_foryou_pools($dbs, $mid, $isMember) {
-        $key = 'sonic_foryou_v1_' . ($isMember ? md5($mid) : 'guest');
+        $key = 'sonic_foryou_v2_' . ($isMember ? md5($mid) : 'guest');
         return sonic_cache($key, 300, function () use ($dbs, $mid, $isMember) {
+            $hasReview = false;
+            try { $t = $dbs->query("SHOW TABLES LIKE 'sonic_review'"); $hasReview = $t && $t->num_rows > 0; } catch (Throwable $e) {}
+            $rate = $hasReview
+                ? "(SELECT ROUND(AVG(rating),1) FROM sonic_review WHERE biblio_id=b.biblio_id AND status='approved') rating,
+                   (SELECT COUNT(*) FROM sonic_review WHERE biblio_id=b.biblio_id AND status='approved') rcount"
+                : "0 rating, 0 rcount";
             $cols = "b.biblio_id, b.title, b.image, b.publish_year,
                 (SELECT GROUP_CONCAT(ma.author_name SEPARATOR ' · ') FROM biblio_author ba JOIN mst_author ma ON ba.author_id=ma.author_id WHERE ba.biblio_id=b.biblio_id) author,
                 (SELECT COUNT(*) FROM item i WHERE i.biblio_id=b.biblio_id)
                   - (SELECT COUNT(*) FROM loan l JOIN item i ON l.item_code=i.item_code WHERE i.biblio_id=b.biblio_id AND l.is_lent=1 AND l.is_return=0) avail,
-                (SELECT ROUND(AVG(rating),1) FROM sonic_review WHERE biblio_id=b.biblio_id AND status='approved') rating,
-                (SELECT COUNT(*) FROM sonic_review WHERE biblio_id=b.biblio_id AND status='approved') rcount";
+                {$rate}";
             $pools = ['untukmu'=>[], 'trending'=>[], 'latest'=>[]];
             try {
                 $q = $dbs->query("SELECT {$cols} FROM biblio b WHERE b.opac_hide=0 ORDER BY b.last_update DESC LIMIT 12");
                 if ($q) while ($r = $q->fetch_assoc()) $pools['latest'][] = sonic_foryou_item($r, 'Baru diperbarui');
+            } catch (Throwable $e) {}
+            if (!$pools['latest']) {
+                try {
+                    $q = $dbs->query("SELECT b.biblio_id, b.title, b.image, b.publish_year, '' author, 0 avail, 0 rating, 0 rcount
+                                      FROM biblio b WHERE b.opac_hide=0 ORDER BY b.biblio_id DESC LIMIT 12");
+                    if ($q) while ($r = $q->fetch_assoc()) $pools['latest'][] = sonic_foryou_item($r, 'Baru diperbarui');
+                } catch (Throwable $e) {}
+            }
+            try {
                 $q = $dbs->query("SELECT {$cols}, COUNT(l.loan_id) score FROM loan l
                                   JOIN item i ON l.item_code=i.item_code JOIN biblio b ON i.biblio_id=b.biblio_id
                                   WHERE l.loan_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) AND b.opac_hide=0
                                   GROUP BY b.biblio_id ORDER BY score DESC LIMIT 12");
                 if ($q) while ($r = $q->fetch_assoc()) $pools['trending'][] = sonic_foryou_item($r, 'Trending 30 hari');
-                if ($isMember && $mid !== '') {
+            } catch (Throwable $e) {}
+            if (!$pools['trending']) $pools['trending'] = $pools['latest'];
+            if ($isMember && $mid !== '') {
+                try {
                     $q = $dbs->query("SELECT {$cols}, COUNT(DISTINCT l2.member_id) score
                                       FROM loan l1 JOIN item i1 ON l1.item_code=i1.item_code
                                       JOIN loan l2 ON l2.member_id=l1.member_id AND l2.item_code<>l1.item_code
@@ -50,9 +67,9 @@ if (!function_exists('sonic_foryou_pools')) {
                                         AND b.biblio_id NOT IN (SELECT i3.biblio_id FROM loan l3 JOIN item i3 ON l3.item_code=i3.item_code WHERE l3.member_id='{$mid}')
                                       GROUP BY b.biblio_id ORDER BY score DESC LIMIT 12");
                     if ($q) while ($r = $q->fetch_assoc()) $pools['untukmu'][] = sonic_foryou_item($r, 'Sering dipinjam bersama bukumu');
-                }
-                if (!$pools['untukmu']) $pools['untukmu'] = $pools['trending'];
-            } catch (Throwable $e) {}
+                } catch (Throwable $e) {}
+            }
+            if (!$pools['untukmu']) $pools['untukmu'] = $pools['trending'] ?: $pools['latest'];
             return $pools;
         });
     }
@@ -75,7 +92,7 @@ $FY = ['member'=>$isMember, 'name'=>$mname, 'pools'=>$POOLS];
           <option value="trending">Trending</option>
           <option value="latest">Terbaru</option>
         </select>
-        <button type="button" class="fy-btn" id="fyShuffle" title="Acak ulang"><i class="fas fa-shuffle"></i></button>
+        <button type="button" class="fy-btn" id="fyShuffle" title="Acak ulang"><i class="fas fa-random"></i></button>
         <button type="button" class="fy-btn" id="fyPrev" aria-label="Geser kiri"><i class="fas fa-chevron-left"></i></button>
         <button type="button" class="fy-btn" id="fyNext" aria-label="Geser kanan"><i class="fas fa-chevron-right"></i></button>
         <button type="button" class="fy-btn fy-wide" id="fyReset">Reset</button>
@@ -99,14 +116,16 @@ html[data-theme="light"] .sonic-fy{--f-surf:#ffffff;--f-line:rgba(10,60,70,.12)}
 .fy-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-width:34px;height:34px;padding:0 .6rem;border-radius:9px;border:1px solid var(--f-line);background:transparent;color:var(--f-ink);cursor:pointer;font-size:.85rem;font-weight:700;text-decoration:none;transition:transform .2s,border-color .2s}
 .fy-btn:hover{transform:translateY(-2px);border-color:hsl(315 80% 55% / .7)}
 .fy-amber{background:linear-gradient(135deg,hsl(38 96% 55%),hsl(25 96% 52%));color:#241a00;border-color:transparent}
-.fy-rail{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem .9rem;scrollbar-width:thin;scrollbar-color:hsl(315 70% 50%) rgba(120,140,150,.18);outline:none}
+/* Rail: kartu TIDAK me-stretch; tinggi ditentukan isi, sampul ukuran tetap */
+.fy-rail{display:flex;align-items:flex-start;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem .9rem;scrollbar-width:thin;scrollbar-color:hsl(315 70% 50%) rgba(120,140,150,.18);outline:none}
 .fy-rail::-webkit-scrollbar{height:8px}
 .fy-rail::-webkit-scrollbar-track{background:rgba(120,140,150,.18);border-radius:99px}
 .fy-rail::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#b45cff,#ffb020);border-radius:99px}
-.fy-card{flex:0 0 168px;scroll-snap-align:start;display:flex;flex-direction:column;gap:.45rem;background:var(--f-surf);border:1px solid var(--f-line);border-radius:14px;padding:.7rem;text-decoration:none;color:var(--f-ink);transition:transform .3s,box-shadow .3s,border-color .3s;position:relative}
+.fy-card{flex:0 0 168px;width:168px;max-width:168px;align-self:flex-start;scroll-snap-align:start;display:flex;flex-direction:column;gap:.45rem;background:var(--f-surf);border:1px solid var(--f-line);border-radius:14px;padding:.7rem;text-decoration:none;color:var(--f-ink);transition:transform .3s,box-shadow .3s,border-color .3s;position:relative}
 .fy-card:hover{transform:translateY(-6px);border-color:hsl(315 80% 55% / .6);box-shadow:0 16px 34px -16px hsl(315 80% 50% / .45)}
-.fy-cover{position:relative;aspect-ratio:2/3;border-radius:9px;overflow:hidden;background:var(--f-line)}
-.fy-cover img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+/* Sampul: dimensi TETAP (kecil), tidak bergantung aspect-ratio / tinggi rail */
+.fy-cover{display:block;position:relative;flex:0 0 auto;width:100%;height:218px;border-radius:9px;overflow:hidden;background:var(--f-line)}
+.fy-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .4s}
 .fy-card:hover .fy-cover img{transform:scale(1.06)}
 .fy-av{position:absolute;left:.4rem;bottom:.4rem;font-size:.6rem;font-weight:800;padding:.2rem .5rem;border-radius:999px;color:#fff}
 .fy-av.ok{background:hsl(150 70% 38%)}

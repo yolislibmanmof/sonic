@@ -8,6 +8,7 @@ include __DIR__ . '/_insights.php';
 include __DIR__ . '/_foryou.php';
 include __DIR__ . '/_coverflow.php';
 include __DIR__ . '/_constellation.php';
+include __DIR__ . '/_agora.php';
 include __DIR__ . '/_pulse.php';
 
 if (!function_exists('sonic_cover')) {
@@ -161,3 +162,11 @@ try {
     <?php endif; ?>
 
 </div>
+
+<style>
+/* SONIC: judul seksi pakai font baca normal, bukan font display tema */
+.ins-title,.fy-title,.cf-title{
+  font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif!important;
+  letter-spacing:normal!important;text-transform:none!important;font-weight:700!important;
+}
+</style>
