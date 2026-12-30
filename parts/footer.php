@@ -253,7 +253,8 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
   ensure();
   var t=null;
   var mo=new MutationObserver(function(){ if(t) return; t=setTimeout(function(){ t=null; ensure(); },200); });
-  mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+  var creditHost=document.getElementById('sonicAuthorCredit');
+  mo.observe(creditHost&&creditHost.parentNode?creditHost.parentNode:document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 

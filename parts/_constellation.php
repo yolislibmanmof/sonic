@@ -140,6 +140,7 @@ html[data-theme="light"] .kg-tip{background:#241a38}
   var metric=DATA.default||'kata', nodes=[], edges=[], byId={}, clusters=0, labelThr=1e9, maxw=1;
   var view={s:1,ox:0,oy:0}, target=null, userView=false, alpha=1, playing=!reduce, allLabels=false;
   var hover=-1, dragNode=-1, panning=null, moved=0, W=0, H=0, dpr=1, stars=[];
+  var lastTheme=null, TINK='#eaf6f7', TSURF='#fff';
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
   function resize(){
     dpr=Math.min(2,window.devicePixelRatio||1);
@@ -225,9 +226,10 @@ html[data-theme="light"] .kg-tip{background:#241a38}
   function nr(n){return Math.min(26,Math.max(5,n.r*view.s));}
   function draw(){
     ctx.clearRect(0,0,W,H);
-    var cs=getComputedStyle(stage);
-    var ink=cs.getPropertyValue('--k-ink').trim()||'#eaf6f7';
-    var surf=cs.getPropertyValue('--k-surf').trim()||'#fff';
+    var th=document.documentElement.getAttribute('data-theme')||'dark';
+    if(th!==lastTheme){lastTheme=th;var cs=getComputedStyle(stage);
+      TINK=cs.getPropertyValue('--k-ink').trim()||TINK;TSURF=cs.getPropertyValue('--k-surf').trim()||TSURF;}
+    var ink=TINK, surf=TSURF;
     // latar bintang + vignette
     ctx.fillStyle=ink;
     stars.forEach(function(s){ctx.globalAlpha=s.a;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();});

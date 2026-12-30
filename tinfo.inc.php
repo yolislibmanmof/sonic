@@ -170,6 +170,8 @@ $sysconf['template']['option'][basename(__DIR__)] = [
     'agora' => ['dbfield'=>'sonic_agora','label'=>'Home: SONIC Agora (peta ruang baca live + okupansi per jam)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
     'agoracap' => ['dbfield'=>'sonic_agora_capacity','label'=>'Agora: kapasitas default per ruang (orang)','type'=>'numeric','default'=>40,'width'=>30,'max'=>4],
     'agoracapmap' => ['dbfield'=>'sonic_agora_roomcap','label'=>'Agora: kapasitas per ruang — KODE|kapasitas, pisahkan || (opsional)','type'=>'longtext','default'=>'','width'=>90,'max'=>1000],
+    'interop' => ['dbfield'=>'sonic_interop','label'=>'Home: SONIC Interop (hub standar OAI-PMH/SRU/Dublin Core/MARC21/JSON-LD/RSS)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'exhibit' => ['dbfield'=>'sonic_exhibit','label'=>'Home: SONIC Exhibit (pameran kuratorial bernarasi bergaya museum)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
     'asklib'     => ['dbfield'=>'sonic_ask_librarian','label'=>'Widget: Tanya Pustakawan (tombol melayang)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
     'wanumber'   => ['dbfield'=>'sonic_wa_number','label'=>'Widget: Nomor WhatsApp pustakawan (contoh: 6281234567890, tanpa +)','type'=>'text','default'=>'','width'=>40,'max'=>20],
     'trivia'     => ['dbfield'=>'sonic_trivia','label'=>'Home: Ticker Tahukah Anda?','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],

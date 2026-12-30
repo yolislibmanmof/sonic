@@ -9,6 +9,8 @@ include __DIR__ . '/_foryou.php';
 include __DIR__ . '/_coverflow.php';
 include __DIR__ . '/_constellation.php';
 include __DIR__ . '/_agora.php';
+include __DIR__ . '/_interop.php';
+include __DIR__ . '/_exhibit.php';
 include __DIR__ . '/_pulse.php';
 
 if (!function_exists('sonic_cover')) {

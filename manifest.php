@@ -39,6 +39,7 @@ echo json_encode([
     'share_target' => [
         'action' => $root . 'index.php',
         'method' => 'GET',
+        'enctype' => 'application/x-www-form-urlencoded',
         'params' => ['title' => 'title', 'text' => 'text', 'url' => 'url'],
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
