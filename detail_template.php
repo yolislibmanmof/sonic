@@ -143,6 +143,88 @@ $sonic_chi = $sonic_author_prefix
 $sonic_citations['Chicago'] = $sonic_chi;
 $sonic_citations['Turabian'] = $sonic_chi;
 
+$sonic_split_name = function ($n) {
+    $n = preg_replace('/\s+/', ' ', trim((string)$n));
+    if ($n === '') return null;
+    if (strpos($n, ',') !== false) {
+        [$last, $given] = array_map('trim', explode(',', $n, 2));
+    } else {
+        $p = explode(' ', $n);
+        if (count($p) === 1) return ['last' => $p[0], 'given' => ''];
+        $last = array_pop($p); $given = implode(' ', $p);
+    }
+    return ['last' => $last, 'given' => $given];
+};
+$sonic_initials = function ($given, $dots = true, $space = ' ') {
+    $out = [];
+    foreach (preg_split('/[\s.]+/', (string)$given, -1, PREG_SPLIT_NO_EMPTY) as $w) {
+        $out[] = mb_strtoupper(mb_substr($w, 0, 1)) . ($dots ? '.' : '');
+    }
+    return implode($space, $out);
+};
+$sonic_parts14 = [];
+foreach ($sonic_author_list as $sonic_a14) {
+    $sp = $sonic_split_name(is_array($sonic_a14) ? ($sonic_a14['author_name'] ?? '') : $sonic_a14);
+    if ($sp && $sp['last'] !== '') $sonic_parts14[] = $sp;
+}
+$sonic_join14 = function (array $names) {
+    $n = count($names);
+    if ($n === 0) return '';
+    if ($n === 1) return $names[0];
+    if ($n === 2) return $names[0] . ' and ' . $names[1];
+    return implode(', ', array_slice($names, 0, -1)) . ', and ' . $names[$n - 1];
+};
+/* IEEE: "F. M. Last and F. M. Last, Title, ed. Place: Publisher, Year." (>6 pengarang: pertama + et al.) */
+$sonic_ieee_names = [];
+foreach (array_slice($sonic_parts14, 0, 6) as $sp) {
+    $ini = $sonic_initials($sp['given']);
+    $sonic_ieee_names[] = htmlspecialchars(trim($ini . ' ' . $sp['last']), ENT_QUOTES);
+}
+$sonic_ieee_str = count($sonic_parts14) > 6
+    ? ($sonic_ieee_names[0] . ' et al.')
+    : $sonic_join14($sonic_ieee_names);
+if ($sonic_publisher_disp !== '') $sonic_ieee_tail = ($sonic_place_disp !== '' ? $sonic_place_disp . ': ' : '') . $sonic_publisher_disp . ', ' . $sonic_year_disp;
+elseif ($sonic_place_disp !== '') $sonic_ieee_tail = $sonic_place_disp . ', ' . $sonic_year_disp;
+else $sonic_ieee_tail = $sonic_year_disp;
+$sonic_citations['IEEE'] = ($sonic_ieee_str !== '' ? $sonic_ieee_str . ', ' : '')
+    . '<em>' . $sonic_title_disp . '</em>'
+    . ($sonic_edition_disp !== '' ? ', ' . rtrim($sonic_edition_disp, '.') : '')
+    . '. ' . $sonic_ieee_tail . '.';
+/* Harvard: "Last, F.M. and Last, F.M. (Year) Title. ed. Place: Publisher." */
+$sonic_har_names = [];
+foreach ($sonic_parts14 as $sp) {
+    $ini = $sonic_initials($sp['given'], true, '');
+    $sonic_har_names[] = htmlspecialchars($sp['last'] . ($ini !== '' ? ', ' . $ini : ''), ENT_QUOTES);
+}
+$sonic_har_n = count($sonic_har_names);
+if ($sonic_har_n === 0) $sonic_har_str = '';
+elseif ($sonic_har_n === 1) $sonic_har_str = $sonic_har_names[0];
+elseif ($sonic_har_n === 2) $sonic_har_str = $sonic_har_names[0] . ' and ' . $sonic_har_names[1];
+else $sonic_har_str = implode(', ', array_slice($sonic_har_names, 0, -1)) . ' and ' . $sonic_har_names[$sonic_har_n - 1];
+if ($sonic_publisher_disp !== '') $sonic_har_tail = ($sonic_place_disp !== '' ? $sonic_place_disp . ': ' : '') . $sonic_publisher_disp . '.';
+elseif ($sonic_place_disp !== '') $sonic_har_tail = $sonic_place_disp . '.';
+else $sonic_har_tail = '';
+$sonic_citations['Harvard'] = ($sonic_har_str !== '' ? $sonic_har_str . ' ' : '')
+    . '(' . $sonic_year_disp . ') <em>' . $sonic_title_disp . '</em>.'
+    . ($sonic_edition_disp !== '' ? ' ' . rtrim($sonic_edition_disp, '.') . '.' : '')
+    . ($sonic_har_tail !== '' ? ' ' . $sonic_har_tail : '');
+/* Vancouver: "Last FM, Last FM. Title. ed. Place: Publisher; Year." (6 pertama + et al.) */
+$sonic_van_names = [];
+foreach (array_slice($sonic_parts14, 0, 6) as $sp) {
+    $ini = $sonic_initials($sp['given'], false, '');
+    $sonic_van_names[] = htmlspecialchars(trim($sp['last'] . ' ' . $ini), ENT_QUOTES);
+}
+$sonic_van_str = implode(', ', $sonic_van_names) . (count($sonic_parts14) > 6 ? ', et al' : '');
+if ($sonic_place_disp !== '' && $sonic_publisher_disp !== '') $sonic_van_pub = $sonic_place_disp . ': ' . $sonic_publisher_disp . '; ';
+elseif ($sonic_publisher_disp !== '') $sonic_van_pub = $sonic_publisher_disp . '; ';
+elseif ($sonic_place_disp !== '') $sonic_van_pub = $sonic_place_disp . '; ';
+else $sonic_van_pub = '';
+$sonic_citations['Vancouver'] = trim(preg_replace('/\s{2,}/', ' ',
+    ($sonic_van_str !== '' ? $sonic_van_str . '. ' : '')
+    . $sonic_title_disp . '.'
+    . ($sonic_edition_disp !== '' ? ' ' . rtrim($sonic_edition_disp, '.') . '.' : '')
+    . ' ' . $sonic_van_pub . $sonic_year_disp . '.'));
+
 /* ===== 7. SIMILAR (DDC dulu, lalu pengarang/subjek) — cache 1 jam ===== */
 $sonic_similar_books = []; $sonic_class = '';
 if ($sonic_has_db) { try { $cq = $dbs->query('SELECT classification FROM biblio WHERE biblio_id=' . $biblio_id); if ($cq && ($cr = $cq->fetch_row())) $sonic_class = trim((string)$cr[0]); } catch (Throwable $e) {} }

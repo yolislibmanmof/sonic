@@ -169,7 +169,7 @@ if (!function_exists('sonic_vendor')) {
     if (is_file(__DIR__ . '/../assets/css/sonic.bundle.css')) {
         echo '<link rel="stylesheet" href="' . assets('css/sonic.bundle.css') . '?v=' . sonic_asset_ver('css/sonic.bundle.css') . '">' . "\n";
     } else {
-        foreach (['sonic-base','sonic-navbar','sonic-hero','sonic-cards','sonic-detail','sonic-modal','sonic-footer','sonic-components','sonic-facet','sonic-marc','sonic-member','sonic-auth','sonic-admin','sonic-librarian','sonic-info','sonic-particles','sonic-suggest','sonic-result','sonic-member-dash','sonic-premium','sonic-discovery','sonic-platform','sonic-print','sonic-scholar','sonic-plus'] as $scf) {
+        foreach (['sonic-base','sonic-navbar','sonic-hero','sonic-cards','sonic-detail','sonic-modal','sonic-footer','sonic-components','sonic-facet','sonic-marc','sonic-member','sonic-auth','sonic-admin','sonic-librarian','sonic-info','sonic-particles','sonic-suggest','sonic-result','sonic-member-dash','sonic-premium','sonic-discovery','sonic-platform','sonic-print','sonic-scholar','sonic-plus','sonic-guide'] as $scf) {
             echo '<link rel="stylesheet" href="' . assets('css/' . $scf . '.css') . '?v=' . sonic_asset_ver('css/' . $scf . '.css') . '">' . "\n";
         }
     }
@@ -221,6 +221,10 @@ if (!function_exists('sonic_vendor')) {
            'access'   => (int)($sysconf['template']['sonic_plus_access'] ?? 1) === 1,
            'printkit' => (int)($sysconf['template']['sonic_plus_printkit'] ?? 1) === 1,
            'quiz'     => (int)($sysconf['template']['sonic_plus_quiz'] ?? 1) === 1,
+       ],
+        'guide' => [
+           'on'   => (int)($sysconf['template']['sonic_guide'] ?? 1) === 1,
+           'auto' => (int)($sysconf['template']['sonic_guide_auto'] ?? 1) === 1,
        ],
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>;
     </script>

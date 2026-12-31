@@ -12,6 +12,7 @@ include __DIR__ . '/_agora.php';
 include __DIR__ . '/_interop.php';
 include __DIR__ . '/_exhibit.php';
 include __DIR__ . '/_pulse.php';
+include __DIR__ . '/_hours.php';
 
 if (!function_exists('sonic_cover')) {
     function sonic_cover($image, $width = 240, $folder = 'docs') {

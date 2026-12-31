@@ -36,7 +36,7 @@
             { kind: 'cmd', icon: 'fa-microphone', label: L.voice, run: function () { var i = document.getElementById('sonic-keywords'), v = document.getElementById('sonicVoiceBtn'); if (i) { i.scrollIntoView({ behavior: 'smooth', block: 'center' }); i.focus(); } if (v && !v.hidden) v.click(); } }
         ];
         if (!(CFG.platform && CFG.platform.stats === false)) c.splice(1, 0, { kind: 'cmd', icon: 'fa-chart-line', label: L.stats, run: function () { location.href = 'index.php?stats=1'; } });
-        return c;
+        return c.concat(Array.isArray(window.SONIC_CMD_EXT) ? window.SONIC_CMD_EXT : []);
     }
 
     function build() {

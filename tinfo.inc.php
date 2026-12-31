@@ -96,6 +96,24 @@ $sonic_defaults = [
     'sonic_vtour_embed' => '',
     'sonic_vtour_scenes' => '',
     'sonic_vtour_hotspots' => '',
+    'sonic_dewey_explorer' => 1,
+    'sonic_pulse' => 1,
+    'sonic_reading_year' => 1,
+    'sonic_insights' => 1,
+    'sonic_foryou' => 1,
+    'sonic_coverflow' => 1,
+    'sonic_constellation' => 1,
+    'sonic_agora' => 1,
+    'sonic_agora_capacity' => 40,
+    'sonic_agora_roomcap' => '',
+    'sonic_interop' => 1,
+    'sonic_exhibit' => 1,
+    'sonic_hours' => 1,
+    'sonic_hours_week' => '08:00-16:00||08:00-16:00||08:00-16:00||08:00-16:00||08:00-16:00||09:00-13:00||tutup',
+    'sonic_hours_holidays' => '',
+    'sonic_hours_note' => '',
+    'sonic_guide' => 1,
+    'sonic_guide_auto' => 1,
 ];
 foreach ($sonic_defaults as $k => $v) {
     if (!isset($sysconf['template'][$k])) $sysconf['template'][$k] = $v;
@@ -196,6 +214,12 @@ $sysconf['template']['option'][basename(__DIR__)] = [
     'vtembed'  => ['dbfield'=>'sonic_vtour_embed','label'=>'Tur: URL embed eksternal (opsional; 3DVista/Kuula/Matterport). Kosong = viewer 360 native','type'=>'text','default'=>'','width'=>90,'max'=>300],
     'vtscenes' => ['dbfield'=>'sonic_vtour_scenes','label'=>'Tur: Daftar ruang — satu per baris/||: Nama|URLpanorama(equirect 2:1)|Thumb(opsional)|YawAwal(opsional). Kosong = ruang demo','type'=>'longtext','default'=>'','width'=>90,'max'=>4000],
     'vthot'    => ['dbfield'=>'sonic_vtour_hotspots','label'=>'Tur: Hotspot — satu per baris/||: RuangAsal|yaw|pitch|Tujuan(atau info)|Label|Teks(opsional)','type'=>'longtext','default'=>'','width'=>90,'max'=>4000],
+    'hours'     => ['dbfield'=>'sonic_hours','label'=>'Hours: strip jam layanan + status BUKA/TUTUP live','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'hoursweek' => ['dbfield'=>'sonic_hours_week','label'=>'Hours: Senin→Minggu, satu per baris/||. Format: 08:00-16:00 (multi: 08:00-12:00,13:00-16:00), 24jam, atau tutup','type'=>'longtext','default'=>'08:00-16:00||08:00-16:00||08:00-16:00||08:00-16:00||08:00-16:00||09:00-13:00||tutup','width'=>90,'max'=>500],
+    'hourshol'  => ['dbfield'=>'sonic_hours_holidays','label'=>'Hours: libur — 2026-12-25|Natal (sekali) atau 25-12|Natal (tahunan), pisah ||','type'=>'longtext','default'=>'','width'=>90,'max'=>2000],
+    'hoursnote' => ['dbfield'=>'sonic_hours_note','label'=>'Hours: catatan (mis. jam khusus Ramadan / pengumuman)','type'=>'text','default'=>'','width'=>80,'max'=>200],
+    'guide'     => ['dbfield'=>'sonic_guide','label'=>'Guide: tur panduan fitur (spotlight interaktif)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'guideauto' => ['dbfield'=>'sonic_guide_auto','label'=>'Guide: mulai otomatis sekali di kunjungan pertama beranda','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
 ];
 
 /* ===== Visitor form (tetap) ===== */
