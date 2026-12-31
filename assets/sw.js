@@ -1,7 +1,7 @@
 /* SONIC PWA service worker v3 (B9) — scope root OPAC via sw.php.
  *  Navigasi network-first + fallback offline; aset statis stale-while-revalidate;
  *  precache per-file (tahan mode modular). Tidak menyentuh /admin/, /api/, sonic_ajax. */
-var VERSION = 'sonic-pwa-v3';
+var VERSION = 'sonic-pwa-v4';
 var ROOT = self.location.pathname.replace(/(?:assets\/sw\.js|sw\.php)$/, '');
 var ASSETS = ROOT + 'assets/';
 var OFFLINE = ASSETS + 'offline.html';
@@ -14,7 +14,7 @@ self.addEventListener('install', function (e) {
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== VERSION && k !== 'sonic-pocket-v1'; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 function trim(cache) {
@@ -32,7 +32,11 @@ self.addEventListener('fetch', function (e) {
   if (/\/admin\//.test(path) || /\/api\//.test(path) || url.search.indexOf('sonic_ajax') !== -1) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).catch(function () {
-      return caches.match(req).then(function (hit) { return hit || caches.match(OFFLINE); });
+      return caches.match(req).then(function (hit) {
+        if (hit) return hit;
+        return caches.open('sonic-pocket-v1').then(function (c) { return c.match(req); })
+          .then(function (p) { return p || caches.match(OFFLINE); });
+      });
     }));
     return;
   }

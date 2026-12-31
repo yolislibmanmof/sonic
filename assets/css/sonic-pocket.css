@@ -1,0 +1,17 @@
+/* SONIC SAKU (POCKET OFFLINE) — BATCH 15. Tombol detail + rail luring di beranda. */
+.spk-btn{display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:800;letter-spacing:.04em;color:var(--sonic-neon,#2c83a0);background:var(--sonic-surface,rgba(255,255,255,.9));border:1px solid var(--glass-border,rgba(44,131,160,.4));border-radius:999px;padding:.45rem .95rem;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;vertical-align:middle}
+.spk-btn:hover{box-shadow:0 6px 18px rgba(1,91,102,.22)}
+.spk-btn[aria-pressed="true"]{background:linear-gradient(120deg,var(--sonic-electric,#015b66),var(--sonic-neon,#2c83a0));color:#fff;border-color:transparent}
+.spk-btn[disabled]{opacity:.6;cursor:wait}
+.spk-btn i{font-size:.9em}
+.spk-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+#sonicPocketSection .spk-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#sonicPocketSection .spk-count{font-size:.7rem;font-weight:800;color:var(--sl-gold,#d9b45b);border:1px solid rgba(217,180,91,.5);border-radius:999px;padding:.16rem .6rem}
+.spk-card{position:relative}
+.spk-remove{position:absolute;top:.45rem;right:.45rem;z-index:4;width:26px;height:26px;border-radius:50%;border:1px solid var(--glass-border,rgba(44,131,160,.4));background:var(--sonic-surface,rgba(255,255,255,.92));color:var(--sonic-danger,#c22a4a);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;opacity:0;transition:opacity .18s}
+.spk-card:hover .spk-remove,.spk-remove:focus-visible{opacity:1}
+.spk-off{position:absolute;left:.45rem;bottom:.45rem;z-index:4;font-size:.62rem;font-weight:800;letter-spacing:.08em;color:#fff;background:rgba(1,91,102,.85);border-radius:999px;padding:.14rem .55rem;display:none}
+html.spk-offline .spk-off{display:inline-flex}
+.spk-empty{font-size:.8rem;color:var(--sonic-muted,#7a7a7a)}
+@media (prefers-reduced-motion:reduce){.spk-btn,.spk-remove{transition:none}}
+@media print{.spk-btn,.spk-remove,.spk-off{display:none!important}}

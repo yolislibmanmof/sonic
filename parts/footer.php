@@ -191,7 +191,7 @@ if (isset($engine) && is_object($_sonic_ctx) && method_exists($_sonic_ctx, 'gene
 if (is_file(__DIR__ . '/../assets/js/sonic.bundle.js')) {
     echo '<script defer src="' . assets('js/sonic.bundle.js') . '?v=' . sonic_asset_ver('js/sonic.bundle.js') . '"></script>' . "\n";
 } else {
-    $_sonic_js = ['js/app_jquery.js', 'js/sonic.js', 'js/sonic-marc.js', 'js/sonic-facet.js', 'js/sonic-member.js', 'js/sonic-footer.js', 'js/sonic-librarian.js', 'js/sonic-info.js', 'js/sonic-particles.js', 'js/sonic-detail.js', 'js/sonic-suggest.js', 'js/sonic-result.js','js/sonic-premium.js','js/sonic-discovery.js','js/sonic-platform.js','js/sonic-palette.js','js/sonic-pwa.js','js/sonic-scholar.js','js/sonic-plus.js','js/sonic-guide.js'];
+    $_sonic_js = ['js/app_jquery.js', 'js/sonic.js', 'js/sonic-marc.js', 'js/sonic-facet.js', 'js/sonic-member.js', 'js/sonic-footer.js', 'js/sonic-librarian.js', 'js/sonic-info.js', 'js/sonic-particles.js', 'js/sonic-detail.js', 'js/sonic-suggest.js', 'js/sonic-result.js','js/sonic-premium.js','js/sonic-discovery.js','js/sonic-platform.js','js/sonic-palette.js','js/sonic-pwa.js','js/sonic-scholar.js','js/sonic-plus.js','js/sonic-guide.js','js/sonic-luxe.js','js/sonic-pocket.js'];
     foreach ($_sonic_js as $_js) {
         if (file_exists(__DIR__ . '/../assets/' . $_js)) {
             echo '<script defer src="' . assets($_js) . '?v=' . sonic_asset_ver($_js) . '"></script>' . "\n";

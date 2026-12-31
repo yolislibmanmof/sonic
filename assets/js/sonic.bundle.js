@@ -1,4 +1,4 @@
-/* SONIC bundle — generated 2026-12-31T14:27:21+00:00 */
+/* sonic-ab:{"sig":"2aafe689ff6cad4d4152ba05bf149ebe","t":1798728506,"n":22} */
 
 ;/* --- app_jquery.js --- */
 /**
@@ -4051,4 +4051,370 @@ jQuery(function($) {
     window.SONIC_GUIDE = { start: start, reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
     if (window.SONIC_DEBUG) console.log('%c⌘ SONIC Guide: ACTIVE', 'color:#2c83a0;font-weight:700;');
+})();
+
+;/* --- sonic-luxe.js --- */
+/**
+ * SONIC LUXE — BATCH 15 (additif, tanpa dependensi baru).
+ * Kontrak: window.SONIC_CFG.luxe {on,motion}. Menambah kelas html.sl-on/.sl-motion/.sl-js.
+ * Tidak menduplikasi: boot, partikel, walker, progress, totop, tema, font, counter — semua tetap mesin lama.
+ */
+(function () {
+    'use strict';
+    if (window.__sonicLuxe) return; window.__sonicLuxe = true;
+    var CFG = window.SONIC_CFG || {}, X = CFG.luxe || {};
+    if (X.on === false) return;
+    var d = document.documentElement;
+    var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var FINE = window.matchMedia && matchMedia('(pointer: fine)').matches;
+    var MOTION = X.motion !== false && !REDUCE;
+    d.classList.add('sl-on');
+    if (MOTION) d.classList.add('sl-motion');
+
+    function $(s, c) { return (c || document).querySelector(s); }
+    function $all(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+
+    /* 1) Aurora latar — div khusus, z-index -1, tidak menyentuh pseudo body bawaan */
+    function aurora() {
+        if ($('.sl-aurora')) return;
+        var a = document.createElement('div');
+        a.className = 'sl-aurora'; a.setAttribute('aria-hidden', 'true');
+        a.innerHTML = '<i></i><i></i><i></i>';
+        document.body.insertBefore(a, document.body.firstChild);
+    }
+
+    /* 2) Sampul: skeleton sampai load + kilau emas sisipan (bukan ::after, anti-tabrakan) */
+    function covers() {
+        $all('.sonic-book-cover').forEach(function (cov) {
+            if (cov.dataset.sl) return; cov.dataset.sl = '1';
+            var img = $('img', cov);
+            if (img && !img.complete) {
+                cov.classList.add('sl-loading');
+                var done = function () { cov.classList.remove('sl-loading'); };
+                img.addEventListener('load', done, { once: true });
+                img.addEventListener('error', done, { once: true });
+            }
+            if (MOTION && !$('.sl-sheen', cov)) {
+                var sh = document.createElement('i');
+                sh.className = 'sl-sheen'; sh.setAttribute('aria-hidden', 'true');
+                cov.appendChild(sh);
+            }
+        });
+    }
+
+    /* 3) Tilt kartu buku (pointer halus saja; coverflow cf-* tidak tersentuh) */
+    function tilt() {
+        if (!MOTION || !FINE) return;
+        $all('.sonic-book').forEach(function (card) {
+            if (card.dataset.slTilt) return; card.dataset.slTilt = '1';
+            card.addEventListener('pointermove', function (e) {
+                var r = card.getBoundingClientRect();
+                var px = (e.clientX - r.left) / r.width - .5;
+                var py = (e.clientY - r.top) / r.height - .5;
+                card.style.setProperty('--sl-ry', (px * 5).toFixed(2) + 'deg');
+                card.style.setProperty('--sl-rx', (-py * 5).toFixed(2) + 'deg');
+            });
+            card.addEventListener('pointerleave', function () {
+                card.style.setProperty('--sl-rx', '0deg');
+                card.style.setProperty('--sl-ry', '0deg');
+            });
+        });
+    }
+
+    /* 4) Magnetik + riak pada tombol utama */
+    function buttons() {
+        var sel = '.sonic-search-btn,.sonic-search-go,.sonic-mini-btn,.sonic-action-btn,.sonic-contact-btn';
+        $all(sel).forEach(function (b) {
+            if (b.dataset.slBtn) return; b.dataset.slBtn = '1';
+            if (MOTION && FINE) {
+                b.classList.add('sl-magnet');
+                b.addEventListener('pointermove', function (e) {
+                    var r = b.getBoundingClientRect();
+                    var dx = (e.clientX - r.left - r.width / 2) / r.width;
+                    var dy = (e.clientY - r.top - r.height / 2) / r.height;
+                    b.style.transform = 'translate(' + (dx * 4).toFixed(1) + 'px,' + (dy * 3).toFixed(1) + 'px)';
+                });
+                b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+            }
+            b.addEventListener('click', function (e) {
+                if (!MOTION) return;
+                var r = b.getBoundingClientRect();
+                var s = document.createElement('span');
+                s.className = 'sl-ripple';
+                var sz = Math.max(r.width, r.height);
+                s.style.width = s.style.height = sz + 'px';
+                s.style.left = (e.clientX - r.left - sz / 2) + 'px';
+                s.style.top = (e.clientY - r.top - sz / 2) + 'px';
+                var pos = getComputedStyle(b).position;
+                if (pos === 'static') b.style.position = 'relative';
+                var ov = b.style.overflow; b.style.overflow = 'hidden';
+                b.appendChild(s);
+                s.addEventListener('animationend', function () {
+                    if (s.parentNode) s.parentNode.removeChild(s);
+                    b.style.overflow = ov;
+                }, { once: true });
+            });
+        });
+    }
+
+    /* 5) Reveal seksi — hanya yang TANPA animasi bawaan & di bawah lipatan (anti-flash, anti-dobel) */
+    function reveal() {
+        if (!MOTION || !('IntersectionObserver' in window)) return;
+        var targets = $all('.sonic-section, .sonic-hours, #sonicDewey, #sonicInsights, #sonicForYou, #sonicCoverflow, #sonicConstellation, #sonicAgora, #sonicInterop, #sonicExhibit, #sonicResources, #sonicVtour, #sonicReadingYear, #sonicPocketSection').filter(function (el) {
+            if (el.dataset.slRev) return false;
+            var st = getComputedStyle(el);
+            if (st.animationName !== 'none') return false;           /* sudah dianimasikan mesin lain → jangan dobel */
+            if (el.getBoundingClientRect().top < window.innerHeight * .92) return false; /* di atas lipatan → tampil langsung */
+            el.dataset.slRev = '1';
+            return true;
+        });
+        if (!targets.length) return;
+        d.classList.add('sl-js');
+        targets.forEach(function (el) { el.classList.add('sl-reveal'); });
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en, i) {
+                if (en.isIntersecting) {
+                    en.target.style.transitionDelay = Math.min(i * 70, 350) + 'ms';
+                    en.target.classList.add('sl-in');
+                    io.unobserve(en.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+        targets.forEach(function (el) { io.observe(el); });
+        setTimeout(function () { targets.forEach(function (el) { el.classList.add('sl-in'); }); }, 4000); /* jaring pengaman */
+    }
+
+    /* 6) Bayang navbar saat menggulung */
+    function navShadow() {
+        var nav = $('#sonicNavbar'); if (!nav) return;
+        var on = false;
+        function tick() {
+            var s = window.scrollY > 10;
+            if (s !== on) { on = s; nav.classList.toggle('sl-scrolled', s); }
+        }
+        window.addEventListener('scroll', tick, { passive: true }); tick();
+    }
+
+    /* 7) Perintah palette (hook Batch 14) */
+    window.SONIC_CMD_EXT = window.SONIC_CMD_EXT || [];
+    var IS_ID = /^id/i.test(String(CFG.lang || d.lang || 'id'));
+    window.SONIC_CMD_EXT.push({
+        kind: 'cmd', icon: 'fa-gem',
+        label: IS_ID ? 'Mode Mewah: Hidup/Mati' : 'Luxe Mode: Toggle',
+        run: function () {
+            var off = d.classList.toggle('sl-off');
+            d.classList.toggle('sl-on', !off);
+            try { localStorage.setItem('sonicLuxeOff', off ? '1' : '0'); } catch (e) {}
+            if (window.toastr) toastr.info(off ? (IS_ID ? 'Mode mewah dimatikan' : 'Luxe off') : (IS_ID ? 'Mode mewah aktif' : 'Luxe on'));
+        }
+    });
+
+    function init() {
+        try { if (localStorage.getItem('sonicLuxeOff') === '1') { d.classList.add('sl-off'); d.classList.remove('sl-on'); } } catch (e) {}
+        aurora(); covers(); tilt(); buttons(); reveal(); navShadow();
+        /* rail yang dirender JS lain (viewed/pocket) ikut dipercantik */
+        var mo = new MutationObserver(function () { covers(); tilt(); buttons(); });
+        mo.observe(document.body, { childList: true, subtree: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    if (window.SONIC_DEBUG) console.log('%c⌘ SONIC Luxe: ACTIVE', 'color:#d9b45b;font-weight:700;');
+})();
+
+;/* --- sonic-pocket.js --- */
+/**
+ * SONIC SAKU — BATCH 15 (Pocket Offline, additif).
+ * Simpan halaman detail + sampul ke Cache API ('sonic-pocket-v1') agar bisa dibuka
+ * saat luring (SW v4 menyajikannya). Rail beranda dari localStorage sonicPocket.v1.
+ * Bukan duplikat: PWA lama = kulit aplikasi; viewed-rail = riwayat; Saku = koleksi luring pilihan.
+ */
+(function () {
+    'use strict';
+    if (window.__sonicPocket) return; window.__sonicPocket = true;
+    var CFG = window.SONIC_CFG || {}, P = CFG.pocket || {};
+    if (P.on === false) return;
+    var MAX = Math.max(4, Math.min(60, parseInt(P.max, 10) || 24));
+    var CACHE = 'sonic-pocket-v1';
+    var KEY = 'sonicPocket.v1';
+    var IS_ID = /^id/i.test(String(CFG.lang || document.documentElement.lang || 'id'));
+    var HAS_CACHE = 'caches' in window;
+    var L = IS_ID ? {
+        save: 'Simpan Luring', saved: 'Tersimpan Luring', saving: 'Menyimpan…',
+        removed: 'Dihapus dari Saku', added: 'Masuk Saku — bisa dibuka saat luring',
+        fail: 'Gagal menyimpan (penyimpanan penuh?)', nocache: 'Browser ini tidak mendukung cache luring',
+        title: 'Saku Luring', sub: 'Koleksi pilihan yang tersimpan di perangkat ini — terbuka tanpa internet',
+        clear: 'Kosongkan Saku', open: 'Buka', remove: 'Hapus', empty: 'Saku masih kosong.',
+        cmd: 'Saku Luring', cmdClear: 'Kosongkan Saku Luring', off: 'LURING'
+    } : {
+        save: 'Save Offline', saved: 'Saved Offline', saving: 'Saving…',
+        removed: 'Removed from Pocket', added: 'Added to Pocket — available offline',
+        fail: 'Save failed (storage full?)', nocache: 'This browser lacks offline cache support',
+        title: 'Offline Pocket', sub: 'Picked titles stored on this device — open without internet',
+        clear: 'Empty Pocket', open: 'Open', remove: 'Remove', empty: 'Pocket is empty.',
+        cmd: 'Offline Pocket', cmdClear: 'Empty Offline Pocket', off: 'OFFLINE'
+    };
+    function $(s, c) { return (c || document).querySelector(s); }
+    function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function toast(m, t) { if (window.toastr) toastr[t || 'success'](m); }
+    function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return (v && Array.isArray(v.items)) ? v.items : []; } catch (e) { return []; } }
+    function store(items) { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, items: items })); } catch (e) {} }
+    function isDetail() { var q = new URLSearchParams(location.search); return q.get('p') === 'show_detail' && !!q.get('id'); }
+    function isHome() { var q = new URLSearchParams(location.search); return !q.get('p') && !q.get('search') && !q.has('stats'); }
+    function meta() {
+        var el = $('#sonicCiteData'); if (!el) return null;
+        try {
+            var d = JSON.parse(el.textContent || '{}');
+            var img = $('#sonicBook3D img') || $('img[src*="createthumb"]') || $('img[src*="thumb.php"]');
+            return {
+                id: parseInt(d.id, 10) || 0,
+                title: String(d.title || document.title || ''),
+                author: Array.isArray(d.authors) ? d.authors.join(', ') : '',
+                year: String(d.year || ''),
+                cover: img ? img.currentSrc || img.src : '',
+                url: location.href.split('#')[0]
+            };
+        } catch (e) { return null; }
+    }
+    function has(id) { return load().some(function (x) { return x.id === id; }); }
+
+    function putToCache(m) {
+        if (!HAS_CACHE) return Promise.reject(new Error('nocache'));
+        return caches.open(CACHE).then(function (c) {
+            return fetch(m.url, { credentials: 'same-origin' }).then(function (res) {
+                if (!res || !res.ok) throw new Error('fetch');
+                return c.put(m.url, res.clone());
+            }).then(function () {
+                if (!m.cover || m.cover.indexOf(location.origin) !== 0) return;
+                return fetch(m.cover).then(function (r) { if (r && r.ok) return c.put(m.cover, r.clone()); }).catch(function () {});
+            });
+        });
+    }
+    function dropFromCache(m) {
+        if (!HAS_CACHE) return Promise.resolve();
+        return caches.open(CACHE).then(function (c) {
+            return c.delete(m.url).then(function () { if (m.cover) return c.delete(m.cover); });
+        }).catch(function () {});
+    }
+    function trim(items) {
+        while (items.length > MAX) {
+            var old = items.shift();
+            dropFromCache(old);
+        }
+        return items;
+    }
+
+    /* ---- Tombol di halaman detail (disisipkan рядом tombol QR yang sudah ada) ---- */
+    function detailButton() {
+        if (!isDetail()) return;
+        var m = meta(); if (!m || !m.id) return;
+        var anchor = $('#sonicQrBtn');
+        var host = anchor && anchor.parentNode;
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'spk-btn'; btn.id = 'sonicPocketBtn';
+        btn.setAttribute('aria-pressed', has(m.id) ? 'true' : 'false');
+        function paint(state) {
+            var on = state === 'saved';
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btn.disabled = state === 'saving';
+            btn.innerHTML = state === 'saving'
+                ? '<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> ' + L.saving
+                : (on ? '<i class="fas fa-check" aria-hidden="true"></i> ' + L.saved
+                      : '<i class="fas fa-cloud-download-alt" aria-hidden="true"></i> ' + L.save);
+        }
+        paint(has(m.id) ? 'saved' : 'idle');
+        btn.addEventListener('click', function () {
+            var items = load();
+            if (has(m.id)) {
+                store(items.filter(function (x) { return x.id !== m.id; }));
+                dropFromCache(m);
+                paint('idle'); toast(L.removed, 'info'); renderRail();
+                return;
+            }
+            if (!HAS_CACHE) { toast(L.nocache, 'warning'); return; }
+            paint('saving');
+            putToCache(m).then(function () {
+                var it = load();
+                it.push({ id: m.id, title: m.title, author: m.author, year: m.year, cover: m.cover, url: m.url, ts: Date.now() });
+                store(trim(it));
+                paint('saved'); toast(L.added); renderRail();
+            }).catch(function () {
+                paint('idle'); toast(L.fail, 'error');
+            });
+        });
+        if (host) host.insertBefore(btn, anchor.nextSibling);
+        else {
+            var bar = document.createElement('div'); bar.className = 'spk-bar';
+            bar.appendChild(btn);
+            var main = $('#sonicMain') || document.body;
+            main.insertBefore(bar, main.firstChild);
+        }
+    }
+
+    /* ---- Rail beranda (pola viewed-rail, data berbeda: pilihan luring) ---- */
+    function renderRail() {
+        if (!isHome()) return;
+        var home = $('#slims-home'); if (!home) return;
+        var items = load();
+        var sec = $('#sonicPocketSection');
+        if (!items.length) { if (sec) sec.parentNode.removeChild(sec); return; }
+        if (!sec) {
+            sec = document.createElement('section');
+            sec.className = 'sonic-section'; sec.id = 'sonicPocketSection';
+            var viewed = $('#sonicViewedSection');
+            if (viewed && viewed.parentNode === home) home.insertBefore(sec, viewed);
+            else home.appendChild(sec);
+        }
+        var cards = items.slice().reverse().map(function (x) {
+            return '<div class="sonic-book spk-card">' +
+                '<button type="button" class="spk-remove" data-spk="' + x.id + '" title="' + esc(L.remove) + '" aria-label="' + esc(L.remove) + '"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+                '<span class="spk-off"><i class="fas fa-wifi" aria-hidden="true"></i> ' + L.off + '</span>' +
+                '<a href="' + esc(x.url) + '" style="display:block;text-decoration:none;color:inherit">' +
+                '<div class="sonic-book-cover"><img loading="lazy" src="' + esc(x.cover || 'images/default/image.png') + '" alt="' + esc(x.title) + '" onerror="this.src=\'images/default/image.png\'"></div>' +
+                '<h4 class="sonic-book-title">' + esc(x.title) + '</h4>' +
+                '<p class="sonic-book-author"><i class="fas fa-cloud-download-alt" aria-hidden="true"></i> ' + esc(x.author || x.year || L.open) + '</p>' +
+                '</a></div>';
+        }).join('');
+        sec.innerHTML =
+            '<div class="spk-head"><h3 class="sonic-section-title"><i class="fas fa-cloud-download-alt" style="color:var(--sonic-neon);margin-right:.5rem" aria-hidden="true"></i>' + esc(L.title) + '</h3>' +
+            '<span class="spk-count">' + items.length + '/' + MAX + '</span></div>' +
+            '<p class="sonic-section-sub">' + esc(L.sub) +
+            ' <button type="button" class="sonic-mini-btn" id="sonicPocketClear" style="margin-left:.6rem"><i class="fas fa-trash-alt" aria-hidden="true"></i> ' + esc(L.clear) + '</button></p>' +
+            '<div class="sonic-biblio-grid">' + cards + '</div>';
+        $('#sonicPocketClear').addEventListener('click', function () {
+            load().forEach(dropFromCache);
+            store([]); renderRail(); toast(L.removed, 'info');
+        });
+        Array.prototype.forEach.call(sec.querySelectorAll('.spk-remove'), function (b) {
+            b.addEventListener('click', function (e) {
+                e.preventDefault();
+                var id = parseInt(b.getAttribute('data-spk'), 10);
+                var it = load(), gone = it.filter(function (x) { return x.id === id; })[0];
+                store(it.filter(function (x) { return x.id !== id; }));
+                if (gone) dropFromCache(gone);
+                renderRail(); toast(L.removed, 'info');
+            });
+        });
+    }
+
+    /* ---- Status daring/luring → chip LURING di rail ---- */
+    function net() {
+        document.documentElement.classList.toggle('spk-offline', !navigator.onLine);
+    }
+    window.addEventListener('online', net); window.addEventListener('offline', net); net();
+
+    /* ---- Perintah palette (hook Batch 14) ---- */
+    window.SONIC_CMD_EXT = window.SONIC_CMD_EXT || [];
+    window.SONIC_CMD_EXT.push({
+        kind: 'cmd', icon: 'fa-cloud-download-alt',
+        label: L.cmd + ' (' + load().length + ')',
+        run: function () {
+            if (isHome()) { renderRail(); var t = $('#sonicPocketSection'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            else location.href = 'index.php#sonicPocketSection';
+        }
+    });
+    window.SONIC_CMD_EXT.push({ kind: 'cmd', icon: 'fa-trash-alt', label: L.cmdClear, run: function () { load().forEach(dropFromCache); store([]); renderRail(); toast(L.removed, 'info'); } });
+
+    window.SONIC_POCKET = { list: load, count: function () { return load().length; } };
+    function init() { detailButton(); renderRail(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+    if (window.SONIC_DEBUG) console.log('%c⌘ SONIC Pocket: ACTIVE', 'color:#2c83a0;font-weight:700;');
 })();

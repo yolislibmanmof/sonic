@@ -1,8 +1,9 @@
-/* SONIC bundle — generated 2026-12-31T14:27:20+00:00 — jangan edit manual; edit file modular lalu build ulang */
+/* sonic-ab:{"sig":"ff1de264e304f61124570d9f1f8af087","t":1798728506,"n":28} */
 
 /* --- sonic-base.css --- */
 @font-face{font-family:'TeX Gyre Adventor';src:url('../fonts/texgyreadventor-regular-webfont.woff2') format('woff2');font-weight:100 500;font-style:normal;font-display:swap}
 @font-face{font-family:'TeX Gyre Adventor';src:url('../fonts/texgyreadventor-bold-webfont.woff2') format('woff2');font-weight:600 900;font-style:normal;font-display:swap}
+/* SONIC BASE — variabel, latar, tipografi, tombol, utilitas */
 :root{--sonic-bg:#f3f6f8;--sonic-bg-2:#ffffff;--sonic-surface:rgba(255,255,255,.92);--sonic-neon:#2c83a0;--sonic-neon-2:#1f6f8b;--sonic-electric:#015b66;--sonic-plasma:#ff9600;--sonic-text:#24353b;--sonic-muted:#7a7a7a;--sonic-success:#24712d;--sonic-danger:#c22a4a;--glass-blur:12px;--glass-border:rgba(44,131,160,.25)}
 *{box-sizing:border-box}
 body.sonic-theme{background:radial-gradient(ellipse at top,#ffffff 0%,#f3f6f8 60%);background-attachment:fixed;color:var(--sonic-text);font-family:'Roboto','Roboto',-apple-system,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;position:relative;margin:0;animation:sonicPageIn .5s ease}
@@ -34,6 +35,8 @@ button.sonic-tag{font:inherit}
 .sonic-hidden{display:none!important}
 .sonic-loading{display:inline-block;width:20px;height:20px;border:2px solid var(--sonic-muted);border-top-color:var(--sonic-neon);border-radius:50%;animation:sonicSpin 1s linear infinite}
 @keyframes sonicSpin{to{transform:rotate(360deg)}}
+
+/* ===== Library Map ===== */
 .sonic-map-section{padding:4rem 0;position:relative;z-index:1}
 .sonic-map-head{margin-bottom:1.5rem}
 .sonic-map-desc{color:var(--sonic-muted);margin-top:.5rem;line-height:1.7}
@@ -46,16 +49,21 @@ button.sonic-tag{font:inherit}
 .sonic-map-socials{display:flex;gap:.5rem;flex-wrap:wrap}
 
 /* --- sonic-navbar.css --- */
+/* SONIC NAVBAR v5 — Priority+ overflow, single-line, brand lebih besar & presisi */
 .sonic-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1000;background:linear-gradient(90deg,var(--sonic-neon),var(--sonic-plasma));box-shadow:0 0 12px var(--sonic-neon)}
 .sonic-navbar{position:sticky;top:0;padding:.65rem 1.75rem;z-index:900;background:rgba(255,255,255,.7);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-bottom:1px solid var(--glass-border);transition:all .3s}
 .sonic-navbar.scrolled{background:rgba(255,255,255,.95);box-shadow:0 10px 40px rgba(44,131,160,.15)}
 .sonic-navbar-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;flex-wrap:nowrap;min-width:0}
+
+/* ===== BRAND: diperbesar agar ruang kosong terisi, tetap satu baris & ellipsis ===== */
 .sonic-brand{display:flex;align-items:center;gap:1.05rem;text-decoration:none;color:inherit;flex:0 1 auto;min-width:0}
 .sonic-brand img{height:52px;width:auto;flex:0 0 auto}
 .sonic-brand-badge{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--sonic-neon),var(--sonic-electric));border-radius:14px;color:#eef3f6;font-size:1.35rem;box-shadow:0 0 18px rgba(44,131,160,.55);flex:0 0 auto}
 .sonic-brand-text{min-width:0;display:flex;flex-direction:column;justify-content:center}
 .sonic-brand-text h1{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:1.6rem;font-weight:900;margin:0;line-height:1.15;background:linear-gradient(90deg,var(--sonic-neon),#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2.5px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sonic-brand-text h2{font-size:.72rem;color:var(--sonic-muted);margin:3px 0 0;font-weight:400;line-height:1.3;letter-spacing:.3px;max-width:300px;overflow:visible;text-overflow:clip;white-space:normal;display:block}
+
+/* ===== NAV: kanan, rapat, presisi ===== */
 .sonic-nav{display:flex;align-items:center;gap:.4rem;list-style:none;margin:0;padding:0;margin-left:auto;flex:1 1 auto;min-width:0;flex-wrap:nowrap;justify-content:flex-end}
 .sonic-nav>li{flex:0 0 auto}
 .sonic-nav a{color:var(--sonic-text);text-decoration:none;font-weight:600;font-size:.92rem;padding:.5rem .95rem;border-radius:8px;position:relative;transition:.3s;display:inline-flex;align-items:center;white-space:nowrap;max-width:210px}
@@ -73,8 +81,12 @@ button.sonic-tag{font:inherit}
 .sonic-nav .dropdown-item{color:var(--sonic-text)}
 .sonic-nav .dropdown-item:hover{background:rgba(44,131,160,.1);color:var(--sonic-neon)}
 .sonic-nav .dropdown-header{color:var(--sonic-muted)}
+
+/* Klaster aksesibilitas & bahasa: sejajar tengah, jarak konsisten */
 .sonic-nav .sonic-a11y-bar{display:inline-flex;align-items:center;gap:.4rem;margin-left:.35rem}
 .sonic-nav .sonic-nav-protected{display:flex;align-items:center}
+
+/* Priority+ "Lainnya" dropdown */
 .sonic-nav-more{position:relative}
 .sonic-nav-more>a{max-width:none}
 .sonic-nav-more .dropdown-menu{right:0;left:auto;max-height:60vh;overflow:auto;padding:.4rem}
@@ -82,6 +94,8 @@ button.sonic-tag{font:inherit}
 .sonic-nav-more .dropdown-menu a{display:flex;align-items:center;gap:.5rem;max-width:none;padding:.5rem .9rem;border-radius:8px;color:var(--sonic-text)}
 .sonic-nav-more .dropdown-menu a .sonic-nav-label{max-width:240px}
 .sonic-nav-more .dropdown-menu a:hover,.sonic-nav-more .dropdown-menu li.active>a{background:rgba(44,131,160,.1);color:var(--sonic-neon)}
+
+/* ===== MOBILE: menu menempel presisi di bawah navbar (top:100%, tanpa angka ajaib) ===== */
 @media (max-width:900px){
 .sonic-navbar{padding:.6rem 1rem}
 .sonic-navbar-inner{gap:.9rem}
@@ -98,6 +112,8 @@ button.sonic-tag{font:inherit}
 .sonic-nav-more{display:none!important}
 .sonic-nav .sonic-a11y-bar{margin-left:0;justify-content:center;width:100%}
 }
+
+/* ===== Extra-menu group dropdown (10+ menu tetap rapi) ===== */
 .sonic-nav-group{position:relative}
 .sonic-nav-group>a{max-width:210px}
 .sonic-nav-group .sonic-caret{font-size:.6rem;margin-left:.35rem;margin-right:0;transition:transform .2s}
@@ -115,6 +131,12 @@ button.sonic-tag{font:inherit}
 }
 
 /* --- sonic-hero.css --- */
+/* ============================================================
+   SONIC HERO — FINAL (slider foto+video, welcome walk, mesin
+   pencari + voice search). Terintegrasi Batch 4 & Batch 5.
+   ============================================================ */
+
+/* ===== 1. BASE HERO & MODE COMPACT ===== */
 .sonic-hero{position:relative;padding:0;min-height:0;display:block;overflow:hidden;text-align:center}
 .sonic-hero.compact{min-height:0;padding:0}
 .sonic-hero.compact .sonic-slider,
@@ -123,28 +145,39 @@ button.sonic-tag{font:inherit}
 .sonic-hero.compact .sonic-slider-dots,
 .sonic-hero.compact .sonic-welcome-stage,
 .sonic-hero.compact .sonic-scroll-cue{display:none}
+
+/* ===== 2. FULLSCREEN SLIDER (foto + video) ===== */
 .sonic-slider{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden;z-index:0}
 .sonic-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.4s ease,transform 7s linear}
 .sonic-slide.active{opacity:1;transform:scale(1)}
+/* Slide video: tanpa ken-burns, video cover penuh */
 .sonic-slide-video{background:#000;transform:none;transition:opacity 1.4s ease}
 .sonic-slide-video.active{transform:none}
 .sonic-slide-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .sonic-slide-failed{background-size:cover;background-position:center}
 .sonic-slider-overlay{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(44,131,160,.025) 0 1px,transparent 1px 4px),linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.30) 38%,rgba(255,255,255,.52) 72%,var(--sonic-bg) 100%)}
+
+/* Sudut HUD neon */
 .sonic-hud{position:absolute;width:56px;height:56px;border:2px solid rgba(44,131,160,.65);z-index:2;filter:drop-shadow(0 0 6px rgba(44,131,160,.6));pointer-events:none}
 .hud-tl{top:86px;left:22px;border-right:0;border-bottom:0}
 .hud-tr{top:86px;right:22px;border-left:0;border-bottom:0}
 .hud-bl{bottom:22px;left:22px;border-right:0;border-top:0}
 .hud-br{bottom:22px;right:22px;border-left:0;border-top:0}
+
+/* Panah navigasi (flex centering presisi) */
 .sonic-slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(255,255,255,.55);color:var(--sonic-neon);cursor:pointer;backdrop-filter:blur(6px);transition:.3s;display:flex;align-items:center;justify-content:center}
 .sonic-slider-arrow:hover{background:var(--sonic-neon);color:#eef3f6;box-shadow:0 0 20px rgba(44,131,160,.6)}
 .sonic-slider-arrow.prev{left:26px}
 .sonic-slider-arrow.next{right:26px}
+
+/* Dots (wrap bila slide banyak; video = magenta) */
 .sonic-slider-dots{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;z-index:3;max-width:min(72vw,640px);flex-wrap:wrap;justify-content:center}
 .sonic-dot-btn{width:26px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s;padding:0}
 .sonic-dot-btn.active{background:var(--sonic-neon);box-shadow:0 0 10px var(--sonic-neon);width:40px}
 .sonic-dot-btn.is-video{background:rgba(255,150,0,.4)}
 .sonic-dot-btn.is-video.active{background:var(--sonic-plasma);box-shadow:0 0 10px var(--sonic-plasma)}
+
+/* Badge VIDEO + tombol suara slide */
 .sonic-slide-badge{position:absolute;left:26px;bottom:22px;z-index:3;display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border:1px solid rgba(255,150,0,.55);border-radius:6px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px);color:#ffffff;font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:.72rem;letter-spacing:.18em}
 .sonic-slide-badge i{color:var(--sonic-plasma)}
 .sonic-slide-badge b{color:#fff;letter-spacing:.08em}
@@ -153,9 +186,13 @@ button.sonic-tag{font:inherit}
 .sonic-slider-sound:hover{background:var(--sonic-neon);color:#eef3f6;box-shadow:0 0 20px rgba(44,131,160,.6)}
 .sonic-slider-sound.on{border-color:var(--sonic-plasma);color:var(--sonic-plasma);box-shadow:0 0 16px rgba(255,150,0,.45)}
 .sonic-slider-sound:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+
+/* Scroll cue */
 .sonic-scroll-cue{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:3;color:var(--sonic-neon);font-size:1.35rem;opacity:.75;text-decoration:none;animation:sonicCue 1.9s ease-in-out infinite}
 .sonic-scroll-cue:hover{opacity:1}
 @keyframes sonicCue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,9px)}}
+
+/* ===== 3. WELCOME STAGE (teks + siluet berjalan) ===== */
 .sonic-welcome-stage{position:absolute;inset:0;z-index:2;pointer-events:none}
 .sonic-welcome-text{position:absolute;left:50%;top:32%;transform:translateX(-50%);margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.5em .6em;width:max-content;max-width:92vw;font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:clamp(1rem,3.1vw,2.3rem);font-weight:800;letter-spacing:.16em}
 .sonic-welcome-word{opacity:0;background:linear-gradient(90deg,var(--sonic-neon) 0%,#ffffff 50%,var(--sonic-plasma) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 12px rgba(44,131,160,.45));animation:sonicWordIn 12s linear infinite;animation-delay:calc(var(--wi) * .7s)}
@@ -178,6 +215,8 @@ button.sonic-tag{font:inherit}
 @keyframes sonicLegB{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(22deg)}}
 @keyframes sonicArmA{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(14deg)}}
 @keyframes sonicArmB{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-16deg)}}
+
+/* ===== 4. HERO CONTENT + MESIN PENCARI + VOICE ===== */
 .sonic-hero-content{position:relative;z-index:4;width:100%;padding:4.5rem 1.5rem 5rem}
 .sonic-hero-content:only-child{min-height:82vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7rem 1.5rem 5rem}
 .sonic-hero.compact .sonic-hero-content{padding:2.2rem 1.5rem 3rem;min-height:0;display:block}
@@ -187,6 +226,8 @@ button.sonic-tag{font:inherit}
 .sonic-bolt{color:var(--sonic-neon);filter:drop-shadow(0 0 12px var(--sonic-neon));margin-right:.4rem;animation:sonicBolt 2.2s infinite}
 @keyframes sonicBolt{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.85}}
 .sonic-hero-sub{color:var(--sonic-muted);font-size:1.1rem;max-width:600px;margin:0 auto 3rem}
+
+/* Kartu pencarian */
 .sonic-search-card{background:var(--sonic-surface);backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border);border-radius:20px;padding:2rem;max-width:780px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
 .sonic-search-card::before{content:'';position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(135deg,var(--sonic-neon),transparent,var(--sonic-plasma));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none}
 .sonic-input-wrap{position:relative;height:64px}
@@ -200,6 +241,8 @@ button.sonic-tag{font:inherit}
 #sonic-keywords{padding-left:3.4rem;padding-right:4.4rem}
 .sonic-search-go{position:absolute;right:.65rem;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--sonic-neon),var(--sonic-electric));color:#eef3f6;cursor:pointer;box-shadow:0 0 18px rgba(44,131,160,.5);transition:.3s;z-index:2;display:flex;align-items:center;justify-content:center}
 .sonic-search-go:hover{transform:translateY(-50%) scale(1.07);box-shadow:0 0 30px rgba(44,131,160,.8)}
+
+/* Voice search (mic neon + waveform + status live) */
 .sonic-voice-btn{position:absolute;right:3.6rem;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(44,131,160,.45);background:rgba(44,131,160,.12);color:var(--sonic-neon);cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;transition:.3s}
 .sonic-voice-btn[hidden]{display:none}
 .sonic-voice-btn:hover{background:rgba(44,131,160,.22);box-shadow:0 0 16px rgba(44,131,160,.45)}
@@ -220,11 +263,15 @@ button.sonic-tag{font:inherit}
 .sonic-voice-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sonic-voice-cancel{background:none;border:1px solid var(--glass-border);color:var(--sonic-muted);border-radius:8px;padding:.25rem .7rem;cursor:pointer;font-size:.78rem;flex:0 0 auto}
 .sonic-voice-cancel:hover{color:var(--sonic-plasma);border-color:var(--sonic-plasma)}
+
+/* Quick tags & recent */
 .sonic-quick-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;justify-content:center}
 .sonic-recent{margin-top:1.2rem;text-align:left}
 .sonic-recent-label{color:var(--sonic-muted);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem}
 .sonic-recent-label i{margin-right:.4rem;color:var(--sonic-neon)}
 .sonic-recent-list{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* ===== 5. RESPONSIVE ===== */
 @media (max-width:900px){
 .sonic-slider{height:86vh;min-height:500px}
 .sonic-slider-arrow{display:none}
@@ -242,6 +289,8 @@ button.sonic-tag{font:inherit}
 .sonic-voice-on #sonic-keywords{padding-right:6.6rem}
 .sonic-voice-btn{right:3.35rem;width:36px;height:36px}
 }
+
+/* ===== 6. REDUCED MOTION (konsolidasi, teks tetap terbaca) ===== */
 @media (prefers-reduced-motion:reduce){
 .sonic-slide,.sonic-slide-video{transition:opacity .4s ease;transform:none}
 .sonic-slide.active,.sonic-slide-video.active{transform:none}
@@ -253,6 +302,7 @@ button.sonic-tag{font:inherit}
 }
 
 /* --- sonic-cards.css --- */
+/* SONIC CARDS — grid/list buku, topik, skeleton, shine */
 .sonic-biblio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.8rem}
 .sonic-book{background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:16px;padding:1rem;position:relative;transition:all .4s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(10px);text-decoration:none;color:inherit;display:block;overflow:hidden}
 .sonic-book::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%),rgba(44,131,160,.15),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -292,6 +342,7 @@ button.sonic-tag{font:inherit}
 .sonic-topic-label{font-size:.9rem;font-weight:600;text-align:center}
 @media (max-width:768px){.sonic-list-card{grid-template-columns:100px 1fr}.sonic-list-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
 .sonic-topic-icon img{width:44px;height:44px;object-fit:contain}
+/* ===== BOOK OF THE DAY (BATCH 9) ===== */
 .sonic-bod-card{position:relative;display:grid;grid-template-columns:180px 1fr;gap:1.6rem;padding:1.6rem;border:1px solid var(--glass-border);border-radius:18px;background:linear-gradient(135deg,rgba(44,131,160,.07),rgba(255,150,0,.06)),var(--sonic-surface);backdrop-filter:var(--glass-blur);overflow:hidden}
 .sonic-bod-card::before{content:'';position:absolute;inset:-40%;background:radial-gradient(circle at 20% 20%,rgba(44,131,160,.12),transparent 45%);pointer-events:none}
 .sonic-bod-cover{position:relative;display:block;border-radius:12px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 24px rgba(44,131,160,.18)}
@@ -312,9 +363,14 @@ button.sonic-tag{font:inherit}
 @media (max-width:520px){.sonic-bod-card{grid-template-columns:1fr}.sonic-bod-cover{max-width:160px}}
 
 /* --- sonic-detail.css --- */
+/* SONIC DETAIL REVOLUTION — 3D Book, Citations, Tabs, Micro-interactions (clean + performant) */
+
+/* ===== LAYOUT ===== */
 .sonic-detail-revolution{display:grid;grid-template-columns:380px 1fr;gap:3rem;padding:3rem 1.5rem;max-width:1400px;margin:0 auto;position:relative;z-index:1}
 .sonic-detail-sidebar{position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:1.5rem}
 .sonic-detail-main{min-width:0}
+
+/* ===== 3D BOOK ===== */
 .sonic-book-3d-container{position:relative}
 .sonic-book-3d{width:280px;height:400px;perspective:1200px;margin:0 auto;cursor:grab;touch-action:none;position:relative}
 .sonic-book-3d.grabbing{cursor:grabbing}
@@ -334,11 +390,15 @@ button.sonic-tag{font:inherit}
 .sonic-book-3d:hover .sonic-book-shadow{opacity:.8}
 .sonic-book-3d-hint{text-align:center;color:var(--sonic-muted);font-size:.8rem;margin-top:1rem}
 .sonic-book-3d-hint i{color:var(--sonic-neon);margin-right:.3rem}
+
+/* ===== COVER INSTANT-LOAD (skeleton + fade) ===== */
 #sonicBook3D .sonic-cover-skeleton{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;align-items:center;justify-content:center;color:var(--sonic-neon);font-size:2.2rem;background:linear-gradient(100deg,rgba(255,255,255,.72) 30%,rgba(44,131,160,.16) 50%,rgba(255,255,255,.72) 70%);background-size:220% 100%;animation:sonicCoverShimmer 1.25s ease-in-out infinite;border-radius:6px;transition:opacity .45s ease}
 #sonicBook3D .sonic-cover-skeleton.hide{opacity:0}
 @keyframes sonicCoverShimmer{0%{background-position:180% 0}100%{background-position:-80% 0}}
 #sonicBook3D img.sonic-cover-img{opacity:0;transition:opacity .5s ease}
 #sonicBook3D img.sonic-cover-img.ready{opacity:1}
+
+/* ===== AVAILABILITY CARD ===== */
 .sonic-availability-card{background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;backdrop-filter:blur(10px)}
 .sonic-avail-title{color:var(--sonic-neon);font-size:.85rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
 .sonic-avail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
@@ -352,18 +412,24 @@ button.sonic-tag{font:inherit}
 .sonic-call-number{display:flex;align-items:center;gap:.5rem;padding:.8rem;background:rgba(44,131,160,.08);border-radius:8px;border:1px solid rgba(44,131,160,.2);font-size:.85rem;color:var(--sonic-text)}
 .sonic-call-number i,.sonic-call-number strong{color:var(--sonic-neon)}
 .sonic-call-number strong{font-family:'TeX Gyre Adventor','Poppins',sans-serif}
+
+/* ===== ACTION BUTTONS ===== */
 .sonic-detail-actions{display:flex;flex-direction:column;gap:.8rem}
 .sonic-action-btn{padding:1rem;background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:12px;color:var(--sonic-text);font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:.3s;backdrop-filter:blur(10px);cursor:pointer}
 .sonic-action-btn:hover{border-color:var(--sonic-neon);background:rgba(44,131,160,.1);transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,131,160,.2)}
 .sonic-action-btn i{font-size:1.1rem}
 .sonic-action-btn.bookMarkBook.active{background:linear-gradient(135deg,var(--sonic-plasma),var(--sonic-electric));border-color:var(--sonic-plasma);color:#fff}
 .sonic-action-btn.bookMarkBook.active i{color:#fff}
+
+/* ===== HEADER ===== */
 .sonic-detail-header{margin-bottom:2rem}
 .sonic-detail-category{color:var(--sonic-neon);font-size:.9rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
 .sonic-detail-title{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:2.4rem;font-weight:900;margin-bottom:.8rem;line-height:1.2;color:#fff}
 .sonic-detail-authors{color:var(--sonic-neon);font-size:1.05rem;margin-bottom:1.5rem}
 .sonic-detail-authors a{color:var(--sonic-neon);text-decoration:none;padding:.3rem .7rem;background:rgba(44,131,160,.1);border-radius:8px;margin-right:.5rem;transition:.3s;display:inline-block}
 .sonic-detail-authors a:hover{background:rgba(44,131,160,.2);transform:translateY(-2px)}
+
+/* ===== TABS ===== */
 .sonic-detail-tabs{display:flex;gap:.5rem;margin-bottom:2rem;overflow-x:auto;padding-bottom:.5rem;border-bottom:2px solid var(--glass-border)}
 .sonic-tab{padding:1rem 1.5rem;background:transparent;border:none;color:var(--sonic-muted);font-weight:700;font-size:.95rem;cursor:pointer;border-bottom:3px solid transparent;transition:.3s;display:flex;align-items:center;gap:.5rem;white-space:nowrap}
 .sonic-tab:hover{color:var(--sonic-text)}
@@ -374,6 +440,8 @@ button.sonic-tag{font:inherit}
 .sonic-tab-panel{display:none;animation:sonicTabFade .4s}
 .sonic-tab-panel.active{display:block}
 @keyframes sonicTabFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== CONTENT ===== */
 .sonic-abstract-text{color:var(--sonic-text);line-height:1.9;font-size:1rem}
 .sonic-abstract-text p{margin-bottom:1rem}
 .sonic-detail-dl{margin:0}
@@ -382,6 +450,8 @@ button.sonic-tag{font:inherit}
 .sonic-detail-dl dd:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
 .sonic-highlight{color:var(--sonic-neon);font-weight:700;font-family:'TeX Gyre Adventor','Poppins',sans-serif;background:rgba(44,131,160,.08);padding:.2rem .5rem;border-radius:4px}
 .sonic-info-block.spotlight{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(44,131,160,.08),var(--sonic-surface) 40%)}
+
+/* ===== CITATION ===== */
 .sonic-citation-panel{background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:16px;padding:2rem;backdrop-filter:blur(10px)}
 .sonic-citation-panel h5{color:var(--sonic-neon);font-size:1.1rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
 .sonic-citation-sub{color:var(--sonic-muted);font-size:.9rem;margin-bottom:1.5rem}
@@ -400,6 +470,8 @@ button.sonic-tag{font:inherit}
 .sonic-cite-export-label{color:var(--sonic-muted);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-right:.3rem}
 .sonic-cite-export-label i{color:var(--sonic-neon);margin-right:.3rem}
 .sonic-cite-export .sonic-mini-btn{cursor:pointer}
+
+/* ===== AVAILABILITY TABLE / COMMENTS / SIMILAR ===== */
 .sonic-availability-table{color:var(--sonic-text)}
 .sonic-availability-table table{width:100%;border-collapse:collapse}
 .sonic-availability-table th{background:rgba(44,131,160,.1);color:var(--sonic-neon);padding:1rem;text-align:left;font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
@@ -408,6 +480,8 @@ button.sonic-tag{font:inherit}
 .sonic-comments-section{color:var(--sonic-text)}
 .sonic-similar-section h5{color:var(--sonic-neon);font-size:1.2rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
 .sonic-similar-sub{color:var(--sonic-muted);margin-bottom:1.5rem;font-size:.9rem}
+
+/* ===== DIGITAL DECK ===== */
 .sonic-attach-deck .attachList{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.8rem}
 .sonic-attach-deck .attachList li{background:rgba(0,0,0,.3);border:1px solid var(--glass-border);border-left:3px solid var(--sonic-neon);border-radius:12px;padding:1rem 1.2rem;transition:.3s}
 .sonic-attach-deck .attachList li:hover{border-color:var(--sonic-neon);background:rgba(44,131,160,.06);transform:translateX(4px)}
@@ -422,12 +496,16 @@ button.sonic-tag{font:inherit}
 .sonic-related-deck tr:hover td{background:rgba(44,131,160,.05)}
 .sonic-related-deck a{color:var(--sonic-neon);text-decoration:none}
 .sonic-related-deck a:hover{color:var(--sonic-plasma)}
+
+/* ===== MICRO-INTERACTIONS ===== */
 .sonic-heart-burst{position:fixed;pointer-events:none;z-index:9999}
 .heart-particle{position:absolute;width:20px;height:20px;font-size:1.2rem;animation:heartBurst 1s ease-out forwards}
 @keyframes heartBurst{0%{transform:translate(0,0) scale(0);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1.5);opacity:0}}
 .sonic-copy-toast{position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,var(--sonic-success),var(--sonic-neon));color:#000;padding:1rem 1.5rem;border-radius:12px;font-weight:700;display:flex;align-items:center;gap:.5rem;box-shadow:0 10px 30px rgba(0,255,136,.4);transform:translateX(400px);transition:transform .4s cubic-bezier(.68,-.55,.27,1.55);z-index:10000}
 .sonic-copy-toast.show{transform:translateX(0)}
 .sonic-copy-toast i{font-size:1.3rem}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width:1024px){
 .sonic-detail-revolution{grid-template-columns:1fr;gap:2rem}
 .sonic-detail-sidebar{position:static}
@@ -444,6 +522,8 @@ button.sonic-tag{font:inherit}
 .sonic-avail-stats{grid-template-columns:1fr;gap:.5rem}
 .sonic-citation-grid{gap:1rem}
 }
+
+/* ===== ACCESSIBILITY / PERF GUARDS ===== */
 @media (hover:none){
 .sonic-action-btn:hover,.sonic-detail-authors a:hover,.sonic-cite-all:hover{transform:none}
 }
@@ -453,6 +533,8 @@ button.sonic-tag{font:inherit}
 #sonicBook3D .sonic-cover-skeleton{animation:none}
 #sonicBook3D img.sonic-cover-img{transition:none;opacity:1}
 }
+
+/* ===== FASE 3 ===== */
 .sonic-copy-call{margin-left:auto;background:rgba(44,131,160,.12);border:1px solid var(--glass-border);color:var(--sonic-neon);border-radius:6px;width:26px;height:26px;cursor:pointer}
 .sonic-shelf{margin-top:1rem}
 .sonic-shelf h6{color:var(--sonic-neon);font-size:.75rem;text-transform:uppercase;letter-spacing:1px;display:flex;gap:.4rem;align-items:center;margin-bottom:.5rem}
@@ -480,6 +562,8 @@ button.sonic-tag{font:inherit}
 .sonic-reader-bar{display:flex;justify-content:flex-end;margin-bottom:.6rem}
 .sonic-reader-frame{width:100%;height:70vh;border:1px solid var(--glass-border);border-radius:10px;background:#fff}
 .sonic-read-btn{margin-left:.5rem}
+
+/* ===== FLIPBOOK READER (Batch 7) — mode Standar tetap, Flip Buku tambahan ===== */
 .sonic-terminal-wide{max-width:min(1150px,96vw)}
 .sonic-terminal-wide .sonic-terminal-body{max-height:80vh;padding:1.2rem;scrollbar-width:thin;scrollbar-color:rgba(44,131,160,.45) rgba(255,255,255,.05)}
 .sonic-terminal-wide .sonic-terminal-body::-webkit-scrollbar{width:6px}
@@ -519,16 +603,20 @@ button.sonic-tag{font:inherit}
 .sonic-flip-leaf{transition:none}
 .sonic-flip-progress i{transition:none}
 }
+/* Zoom di wrapper dalam; stage = viewport ter-clip → toolbar tak pernah tertutup */
 .sonic-flip-stage{perspective:none;overflow:hidden}
 .sonic-flip-book{position:absolute;inset:0;display:flex;perspective:2200px;transform-style:preserve-3d;transform-origin:center center;transition:transform .25s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .sonic-flip-leaf{will-change:transform}
 .sonic-flip-page img,.sonic-flip-leaf .face img{transform:translateZ(0);backface-visibility:hidden}
 @media (prefers-reduced-motion:reduce){.sonic-flip-book{transition:none}}
+
+/* ===== BATCH 10: SERIES EXPLORER ===== */
 .sonic-series-link{color:var(--sonic-neon);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
 .sonic-series-link:hover{color:var(--sonic-plasma)}
 .sonic-series-section{margin-top:2rem}
 
 /* --- sonic-modal.css --- */
+/* SONIC MODAL — terminal, sitasi, advanced search */
 .sonic-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:1000;justify-content:center;align-items:center;padding:1rem}
 .sonic-modal.active{display:flex;animation:sonicFade .3s}
 @keyframes sonicFade{from{opacity:0}to{opacity:1}}
@@ -568,471 +656,563 @@ button.sonic-tag{font:inherit}
 .sonic-dewey-item:hover{border-color:var(--sonic-neon);transform:translateY(-4px);box-shadow:0 12px 30px rgba(44,131,160,.2)}
 .sonic-dewey-item img{width:64px;height:64px;object-fit:contain}
 .sonic-dewey-item span{font-size:.8rem;line-height:1.4}
+
+/* SONIC colorbox (citation popup) */
 .sonic-colorbox #cboxContent{background:var(--sonic-bg-2,#ffffff);border:1px solid var(--glass-border,rgba(44,131,160,.25));border-radius:14px;box-shadow:0 0 40px rgba(44,131,160,.25)}
 .sonic-colorbox #cboxLoadedContent{background:transparent;margin:0}
 .sonic-colorbox #cboxClose{color:var(--sonic-neon,#2c83a0);background:transparent;top:6px;right:6px}
 .sonic-colorbox #cboxOverlay{background:rgba(0,0,0,.85)}
 
 /* --- sonic-footer.css --- */
+/* SONIC FOOTER v2 — Command Deck */
+
 .sonic-footer {
-position: relative;
-background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(243,246,248,1) 100%);
-border-top: 1px solid var(--glass-border);
-margin-top: 5rem;
-overflow: hidden;
-z-index: 1;
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(243,246,248,1) 100%);
+    border-top: 1px solid var(--glass-border);
+    margin-top: 5rem;
+    overflow: hidden;
+    z-index: 1;
 }
+
+/* Animated Grid Background */
 .sonic-footer-grid-bg {
-position: absolute;
-inset: 0;
-background-image:
-linear-gradient(rgba(44,131,160, 0.03) 1px, transparent 1px),
-linear-gradient(90deg, rgba(44,131,160, 0.03) 1px, transparent 1px);
-background-size: 50px 50px;
-animation: gridMove 20s linear infinite;
-pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(44,131,160, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(44,131,160, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
 }
+
 @keyframes gridMove {
-0% { transform: translate(0, 0); }
-100% { transform: translate(50px, 50px); }
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
 }
+
+/* ===== STATS SECTION ===== */
 .sonic-footer-top {
-padding: 3rem 0;
-border-bottom: 1px solid var(--glass-border);
-position: relative;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--glass-border);
+    position: relative;
 }
+
 .sonic-stats-row {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
 }
+
 .sonic-stat-card {
-display: flex;
-align-items: center;
-gap: 1rem;
-padding: 1.2rem;
-background: var(--sonic-surface);
-border: 1px solid var(--glass-border);
-border-radius: 16px;
-backdrop-filter: blur(10px);
-transition: all 0.4s;
-position: relative;
-overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    background: var(--sonic-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
 }
+
 .sonic-stat-card::before {
-content: '';
-position: absolute;
-inset: 0;
-background: linear-gradient(135deg, rgba(44,131,160,.1), transparent);
-opacity: 0;
-transition: opacity 0.3s;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(44,131,160,.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
 }
+
 .sonic-stat-card:hover {
-transform: translateY(-5px);
-border-color: var(--sonic-neon);
-box-shadow: 0 10px 30px rgba(44,131,160, 0.2);
+    transform: translateY(-5px);
+    border-color: var(--sonic-neon);
+    box-shadow: 0 10px 30px rgba(44,131,160, 0.2);
 }
+
 .sonic-stat-card:hover::before {
-opacity: 1;
+    opacity: 1;
 }
+
 .sonic-stat-icon {
-width: 50px;
-height: 50px;
-display: flex;
-align-items: center;
-justify-content: center;
-background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
-border-radius: 12px;
-font-size: 1.4rem;
-color: #eef3f6;
-flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
+    border-radius: 12px;
+    font-size: 1.4rem;
+    color: #eef3f6;
+    flex-shrink: 0;
 }
+
 .sonic-stat-content {
-display: flex;
-flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
+
 .sonic-stat-number {
-font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
-font-size: 1.6rem;
-font-weight: 800;
-color: var(--sonic-neon);
-text-shadow: 0 0 15px rgba(44,131,160, 0.5);
+    font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--sonic-neon);
+    text-shadow: 0 0 15px rgba(44,131,160, 0.5);
 }
+
 .sonic-stat-label {
-color: var(--sonic-muted);
-font-size: 0.85rem;
-text-transform: uppercase;
-letter-spacing: 1px;
+    color: var(--sonic-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
+
+/* ===== MAIN FOOTER GRID ===== */
 .sonic-footer-grid {
-display: grid;
-grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
-gap: 3rem;
-padding: 4rem 0;
-position: relative;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+    padding: 4rem 0;
+    position: relative;
 }
+
+/* Brand Column */
 .sonic-footer-brand {
-position: relative;
+    position: relative;
 }
+
 .sonic-footer-logo {
-margin-bottom: 1rem;
+    margin-bottom: 1rem;
 }
+
 .sonic-footer-logo img {
-height: 50px;
-width: auto;
+    height: 50px;
+    width: auto;
 }
+
 .sonic-logo-glow {
-width: 60px;
-height: 60px;
-display: flex;
-align-items: center;
-justify-content: center;
-background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
-border-radius: 16px;
-font-size: 2rem;
-color: #eef3f6;
-box-shadow: 0 0 30px rgba(44,131,160, 0.5);
-animation: logoPulse 3s infinite;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
+    border-radius: 16px;
+    font-size: 2rem;
+    color: #eef3f6;
+    box-shadow: 0 0 30px rgba(44,131,160, 0.5);
+    animation: logoPulse 3s infinite;
 }
+
 @keyframes logoPulse {
-0%, 100% { box-shadow: 0 0 30px rgba(44,131,160, 0.5); }
-50% { box-shadow: 0 0 50px rgba(44,131,160, 0.8); }
+    0%, 100% { box-shadow: 0 0 30px rgba(44,131,160, 0.5); }
+    50% { box-shadow: 0 0 50px rgba(44,131,160, 0.8); }
 }
+
 .sonic-footer-title {
-font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
-font-size: 1.3rem;
-font-weight: 800;
-color: #fff;
-margin: 0 0 0.8rem 0;
+    font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 0.8rem 0;
 }
+
 .sonic-footer-desc {
-color: var(--sonic-muted);
-line-height: 1.7;
-margin-bottom: 1.5rem;
+    color: var(--sonic-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
 }
+
 .sonic-social-links {
-display: flex;
-gap: 0.8rem;
-flex-wrap: wrap;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
 }
+
 .sonic-social-btn {
-width: 42px;
-height: 42px;
-display: flex;
-align-items: center;
-justify-content: center;
-background: var(--sonic-surface);
-border: 1px solid var(--glass-border);
-border-radius: 12px;
-color: var(--sonic-muted);
-font-size: 1rem;
-transition: all 0.3s;
-text-decoration: none;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sonic-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--sonic-muted);
+    font-size: 1rem;
+    transition: all 0.3s;
+    text-decoration: none;
 }
+
 .sonic-social-btn:hover {
-background: var(--sonic-neon);
-border-color: var(--sonic-neon);
-color: #eef3f6;
-transform: translateY(-3px);
-box-shadow: 0 8px 20px rgba(44,131,160, 0.4);
+    background: var(--sonic-neon);
+    border-color: var(--sonic-neon);
+    color: #eef3f6;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(44,131,160, 0.4);
 }
+
+/* Footer Columns */
 .sonic-footer-col h4.sonic-footer-heading {
-font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
-font-size: 0.95rem;
-font-weight: 700;
-color: var(--sonic-neon);
-margin: 0 0 1.5rem 0;
-text-transform: uppercase;
-letter-spacing: 1.5px;
-display: flex;
-align-items: center;
-gap: 0.6rem;
+    font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--sonic-neon);
+    margin: 0 0 1.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
 }
+
 .sonic-footer-heading i {
-color: var(--sonic-plasma);
-filter: drop-shadow(0 0 8px rgba(255,150,0, 0.6));
+    color: var(--sonic-plasma);
+    filter: drop-shadow(0 0 8px rgba(255,150,0, 0.6));
 }
+
 .sonic-footer-links {
-list-style: none;
-padding: 0;
-margin: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
+
 .sonic-footer-links li {
-margin-bottom: 0.7rem;
+    margin-bottom: 0.7rem;
 }
+
 .sonic-footer-links a {
-color: var(--sonic-muted);
-text-decoration: none;
-display: flex;
-align-items: center;
-gap: 0.5rem;
-transition: all 0.3s;
-padding: 0.3rem 0;
+    color: var(--sonic-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+    padding: 0.3rem 0;
 }
+
 .sonic-footer-links a i {
-font-size: 0.7rem;
-opacity: 0;
-transform: translateX(-10px);
-transition: all 0.3s;
-color: var(--sonic-neon);
+    font-size: 0.7rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+    color: var(--sonic-neon);
 }
+
 .sonic-footer-links a:hover {
-color: var(--sonic-neon);
-padding-left: 8px;
+    color: var(--sonic-neon);
+    padding-left: 8px;
 }
+
 .sonic-footer-links a:hover i {
-opacity: 1;
-transform: translateX(0);
+    opacity: 1;
+    transform: translateX(0);
 }
+
+/* Footer Search */
 .sonic-footer-search {
-margin-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
 }
+
 .sonic-search-box {
-display: flex;
-align-items: center;
-gap: 0.5rem;
-background: var(--sonic-surface);
-border: 1px solid var(--glass-border);
-border-radius: 12px;
-padding: 0.6rem 0.8rem;
-transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sonic-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.6rem 0.8rem;
+    transition: all 0.3s;
 }
+
 .sonic-search-box:focus-within {
-border-color: var(--sonic-neon);
-box-shadow: 0 0 0 3px rgba(44,131,160, 0.1), 0 0 20px rgba(44,131,160, 0.15);
+    border-color: var(--sonic-neon);
+    box-shadow: 0 0 0 3px rgba(44,131,160, 0.1), 0 0 20px rgba(44,131,160, 0.15);
 }
+
 .sonic-search-box i {
-color: var(--sonic-muted);
+    color: var(--sonic-muted);
 }
+
 .sonic-search-box input {
-flex: 1;
-background: none;
-border: none;
-outline: none;
-color: var(--sonic-text);
-font-size: 0.9rem;
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--sonic-text);
+    font-size: 0.9rem;
 }
+
 .sonic-search-box input::placeholder {
-color: var(--sonic-muted);
+    color: var(--sonic-muted);
 }
+
 .sonic-search-btn {
-width: 36px;
-height: 36px;
-display: flex;
-align-items: center;
-justify-content: center;
-background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
-border: none;
-border-radius: 8px;
-color: #eef3f6;
-cursor: pointer;
-transition: all 0.3s;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
+    border: none;
+    border-radius: 8px;
+    color: #eef3f6;
+    cursor: pointer;
+    transition: all 0.3s;
 }
+
 .sonic-search-btn:hover {
-transform: scale(1.1);
-box-shadow: 0 0 15px rgba(44,131,160, 0.6);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(44,131,160, 0.6);
 }
+
+/* Contact Section */
 .sonic-footer-contact {
-padding: 1rem;
-background: rgba(44,131,160, 0.05);
-border: 1px solid var(--glass-border);
-border-radius: 12px;
-margin-bottom: 1.2rem;
+    padding: 1rem;
+    background: rgba(44,131,160, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
 }
+
 .sonic-contact-title {
-font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
-font-size: 0.9rem;
-color: var(--sonic-neon);
-margin: 0 0 0.5rem 0;
-display: flex;
-align-items: center;
-gap: 0.5rem;
+    font-family: 'TeX Gyre Adventor','Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: var(--sonic-neon);
+    margin: 0 0 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
+
 .sonic-contact-text {
-color: var(--sonic-muted);
-font-size: 0.85rem;
-margin: 0 0 0.8rem 0;
+    color: var(--sonic-muted);
+    font-size: 0.85rem;
+    margin: 0 0 0.8rem 0;
 }
+
 .sonic-contact-btn {
-display: inline-flex;
-align-items: center;
-gap: 0.5rem;
-color: var(--sonic-text);
-text-decoration: none;
-font-size: 0.9rem;
-transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sonic-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
 }
+
 .sonic-contact-btn:hover {
-color: var(--sonic-neon);
+    color: var(--sonic-neon);
 }
+
+/* Action Buttons */
 .sonic-footer-actions {
-display: flex;
-flex-direction: column;
-gap: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
 }
+
 .sonic-action-btn {
-padding: 0.8rem 1rem;
-border-radius: 10px;
-text-decoration: none;
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 0.6rem;
-font-weight: 600;
-font-size: 0.9rem;
-transition: all 0.3s;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
 }
+
 .sonic-action-primary {
-background: linear-gradient(135deg, rgba(194,42,74, 0.2), rgba(255,150,0, 0.15));
-border: 1px solid var(--sonic-danger);
-color: var(--sonic-danger);
+    background: linear-gradient(135deg, rgba(194,42,74, 0.2), rgba(255,150,0, 0.15));
+    border: 1px solid var(--sonic-danger);
+    color: var(--sonic-danger);
 }
+
 .sonic-action-primary:hover {
-background: var(--sonic-danger);
-color: #fff;
-box-shadow: 0 8px 20px rgba(194,42,74, 0.4);
+    background: var(--sonic-danger);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(194,42,74, 0.4);
 }
+
 .sonic-action-outline {
-background: transparent;
-border: 1px solid var(--glass-border);
-color: var(--sonic-text);
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--sonic-text);
 }
+
 .sonic-action-outline:hover {
-border-color: var(--sonic-neon);
-color: var(--sonic-neon);
-background: rgba(44,131,160, 0.05);
+    border-color: var(--sonic-neon);
+    color: var(--sonic-neon);
+    background: rgba(44,131,160, 0.05);
 }
+
+/* ===== BOTTOM BAR ===== */
 .sonic-footer-bottom {
-border-top: 1px solid var(--glass-border);
-padding: 2rem 0;
-position: relative;
+    border-top: 1px solid var(--glass-border);
+    padding: 2rem 0;
+    position: relative;
 }
+
 .sonic-footer-bottom-content {
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: wrap;
-gap: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
+
 .sonic-footer-copyright p {
-margin: 0.3rem 0;
-color: var(--sonic-muted);
-font-size: 0.9rem;
+    margin: 0.3rem 0;
+    color: var(--sonic-muted);
+    font-size: 0.9rem;
 }
+
 .sonic-highlight {
-color: var(--sonic-neon);
-font-weight: 600;
+    color: var(--sonic-neon);
+    font-weight: 600;
 }
+
 .sonic-link {
-color: var(--sonic-neon);
-text-decoration: none;
+    color: var(--sonic-neon);
+    text-decoration: none;
 }
+
 .sonic-link:hover {
-text-shadow: 0 0 10px rgba(44,131,160, 0.6);
+    text-shadow: 0 0 10px rgba(44,131,160, 0.6);
 }
+
 .sonic-brand-text {
-color: var(--sonic-neon);
-font-weight: 700;
+    color: var(--sonic-neon);
+    font-weight: 700;
 }
+
 .sonic-brand-text i {
-animation: boltPulse 2s infinite;
+    animation: boltPulse 2s infinite;
 }
+
 @keyframes boltPulse {
-0%, 100% { opacity: 1; }
-50% { opacity: 0.5; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }
+
 .sonic-footer-badges {
-display: flex;
-gap: 0.8rem;
-flex-wrap: wrap;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
 }
+
 .sonic-badge {
-padding: 0.4rem 0.9rem;
-background: var(--sonic-surface);
-border: 1px solid var(--glass-border);
-border-radius: 20px;
-font-size: 0.8rem;
-color: var(--sonic-muted);
-display: flex;
-align-items: center;
-gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    background: var(--sonic-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--sonic-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
 }
+
 .sonic-badge i {
-color: var(--sonic-neon);
+    color: var(--sonic-neon);
 }
+
+/* ===== BACK TO TOP ===== */
 .sonic-totop {
-position: fixed;
-right: 22px;
-bottom: 22px;
-width: auto;
-height: 52px;
-padding: 0 1.2rem;
-display: flex;
-align-items: center;
-gap: 0.6rem;
-border-radius: 26px;
-border: 1px solid var(--glass-border);
-background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
-color: #eef3f6;
-font-weight: 700;
-font-size: 0.9rem;
-cursor: pointer;
-opacity: 0;
-visibility: hidden;
-transform: translateY(20px) scale(0.9);
-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-z-index: 950;
-box-shadow: 0 8px 25px rgba(44,131,160, 0.3);
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: auto;
+    height: 52px;
+    padding: 0 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 26px;
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(135deg, var(--sonic-neon), var(--sonic-electric));
+    color: #eef3f6;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 950;
+    box-shadow: 0 8px 25px rgba(44,131,160, 0.3);
 }
+
 .sonic-totop.show {
-opacity: 1;
-visibility: visible;
-transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
 }
+
 .sonic-totop:hover {
-transform: translateY(-3px) scale(1.05);
-box-shadow: 0 12px 35px rgba(44,131,160, 0.6);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px rgba(44,131,160, 0.6);
 }
+
 .sonic-totop i {
-font-size: 1.1rem;
-animation: rocketFloat 3s ease-in-out infinite;
+    font-size: 1.1rem;
+    animation: rocketFloat 3s ease-in-out infinite;
 }
+
 @keyframes rocketFloat {
-0%, 100% { transform: translateY(0); }
-50% { transform: translateY(-3px); }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
 }
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
-.sonic-footer-grid {
-grid-template-columns: 1fr 1fr;
+    .sonic-footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
 }
-}
+
 @media (max-width: 768px) {
-.sonic-footer-grid {
-grid-template-columns: 1fr;
-gap: 2rem;
+    .sonic-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .sonic-stats-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .sonic-footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .sonic-totop {
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        justify-content: center;
+    }
+    
+    .sonic-totop-text {
+        display: none;
+    }
 }
-.sonic-stats-row {
-grid-template-columns: 1fr;
-}
-.sonic-footer-bottom-content {
-flex-direction: column;
-text-align: center;
-}
-.sonic-totop {
-width: 52px;
-height: 52px;
-padding: 0;
-justify-content: center;
-}
-.sonic-totop-text {
-display: none;
-}
-}
+
+/* ===== BATCH 12 — widget dock di footer (bawah sosmed), in-flow ===== */
 .sonic-footer-widgets{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;margin-top:1.4rem}
 .sonic-footer-widgets .sonic-scholar-dock{box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .sonic-footer-widgets .sonic-ask{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
 .sonic-footer-widgets .sonic-ask-panel{width:auto;max-width:300px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 @media (max-width:768px){.sonic-footer-widgets{align-items:center}}
+
+/* ===== LIGHT MODE: glyph di atas ubin gradien neon→electric wajib terang ===== */
 html[data-theme="light"] .sonic-stat-icon,
 html[data-theme="light"] .sonic-search-btn,
 html[data-theme="light"] .sonic-logo-glow,
@@ -1042,6 +1222,7 @@ html[data-theme="light"] .sonic-social-btn:hover{color:#fff}
 html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 
 /* --- sonic-components.css --- */
+/* SONIC COMPONENTS — boot, palette, toastr, colorbox, paging, member */
 #sonicBoot{position:fixed;inset:0;background:var(--sonic-bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity .6s,visibility .6s}
 #sonicBoot.done{opacity:0;visibility:hidden}
 .sonic-boot-core{font-size:3rem;color:var(--sonic-neon);filter:drop-shadow(0 0 25px var(--sonic-neon));animation:sonicBolt 1s infinite}
@@ -1067,6 +1248,7 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 .sonic-paging .page-link:hover{background:rgba(44,131,160,.15);color:var(--sonic-neon)}
 .sonic-member-wrap{max-width:1200px;margin:3rem auto;padding:0 1.5rem;position:relative;z-index:1}
 .sonic-member-card{background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:20px;padding:2.5rem;backdrop-filter:blur(10px)}
+/* ===== SONIC COMMAND PALETTE 2.0 (BATCH 9) ===== */
 .sonic-pal2-box{width:min(680px,94vw);background:var(--sonic-bg-2);border:1px solid var(--sonic-neon);border-radius:16px;box-shadow:0 0 60px rgba(44,131,160,.35);overflow:hidden;animation:sonicBootAnim .3s}
 .sonic-pal2-head{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;border-bottom:1px solid var(--glass-border)}
 .sonic-pal2-head i{color:var(--sonic-neon)}
@@ -1086,6 +1268,8 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 .sonic-pal2-foot{padding:.55rem 1.2rem;border-top:1px solid var(--glass-border);color:var(--sonic-muted);font-size:.72rem;display:flex;justify-content:space-between;gap:1rem}
 .sonic-pal2-empty{padding:1rem;color:var(--sonic-muted);text-align:center}
 @media (max-width:640px){.sonic-palette{padding-top:8vh}.sonic-pal2-item .tp{display:none}}
+
+/* ===== BATCH 10: TANYA PUSTAKAWAN + TRIVIA ===== */
 .sonic-ask{position:fixed;left:22px;bottom:22px;z-index:9990;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
 .sonic-ask-fab{display:flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--sonic-neon),var(--sonic-electric));color:#eef3f6;border:none;border-radius:999px;padding:.8rem 1.2rem;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(44,131,160,.35);transition:.3s}
 .sonic-ask-fab:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(44,131,160,.5)}
@@ -1110,6 +1294,8 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 @keyframes sonicTrivia{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @media (max-width:640px){.sonic-ask-label{display:none}.sonic-ask{left:14px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){.sonic-trivia-track{animation:none}}
+
+/* ===== BATCH 10: PWA ===== */
 .sonic-netbar{position:fixed;top:0;left:0;right:0;z-index:10001;display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.5rem 1rem;background:linear-gradient(90deg,var(--sonic-danger),var(--sonic-plasma));color:#fff;font-weight:700;font-size:.85rem}
 .sonic-netbar[hidden]{display:none}
 .sonic-install{position:fixed;right:22px;bottom:86px;z-index:9990;display:flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--sonic-plasma),var(--sonic-electric));color:#fff;border:none;border-radius:999px;padding:.7rem 1.2rem;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(255,150,0,.35)}
@@ -1117,6 +1303,7 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 @media (max-width:640px){.sonic-install{right:14px;bottom:76px}}
 
 /* --- sonic-facet.css --- */
+/* SONIC FACET — sidebar filter neon */
 .sonic-result-layout{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start}
 .sonic-facet{position:sticky;top:90px;background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:16px;backdrop-filter:blur(12px);overflow:hidden}
 .sonic-facet-neon{position:relative}
@@ -1142,6 +1329,7 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 .sonic-facet-toggle{display:block}
 .sonic-facet.collapsed .sonic-facet-body{display:none}
 }
+/* ===== FASE 2: multi-select facet ===== */
 .sonic-facet-options{display:flex;flex-direction:column;gap:.3rem;max-height:220px;overflow-y:auto;padding-right:.2rem}
 .sonic-facet-check{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;border:1px solid transparent;border-radius:8px;cursor:pointer;color:var(--sonic-text);font-size:.85rem;transition:.2s}
 .sonic-facet-check:hover{background:rgba(44,131,160,.06)}
@@ -1152,6 +1340,7 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 .sonic-facet-check.on .sonic-facet-count{color:var(--sonic-neon);border-color:var(--sonic-neon)}
 
 /* --- sonic-marc.css --- */
+/* SONIC MARC — terminal decoder */
 .sonic-terminal-wide{max-width:920px;width:100%}
 .sonic-marc-out{font-family:'Courier New',monospace;font-size:.85rem;line-height:1.7}
 .marc-stream{display:flex;flex-direction:column;gap:2px}
@@ -1166,6 +1355,7 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 .sonic-marc-toolbar{display:flex;gap:.5rem;justify-content:flex-end;margin-bottom:1rem}
 
 /* --- sonic-member.css --- */
+/* SONIC MEMBER — holo card + skin markup inti */
 .sonic-holo-card{position:relative;border-radius:20px;padding:2rem;margin-bottom:2rem;background:linear-gradient(135deg,rgba(44,131,160,.08),rgba(1,91,102,.08)),var(--sonic-surface);border:1px solid var(--glass-border);backdrop-filter:blur(14px);overflow:hidden;transform-style:preserve-3d;transition:transform .3s}
 .sonic-holo-glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(44,131,160,.12) 45%,rgba(255,150,0,.1) 55%,transparent 70%);background-size:250% 250%;animation:holoGlare 6s linear infinite;pointer-events:none}
 @keyframes holoGlare{0%{background-position:0% 0%}100%{background-position:100% 100%}}
@@ -1182,6 +1372,7 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 .sonic-holo-stat{text-align:center;padding:.8rem 1.1rem;background:rgba(0,0,0,.35);border:1px solid var(--glass-border);border-radius:14px;min-width:86px}
 .sonic-holo-stat .num{display:block;font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:1.7rem;font-weight:900;color:var(--sonic-neon);text-shadow:0 0 14px rgba(44,131,160,.6)}
 .sonic-holo-stat label{color:var(--sonic-muted);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;margin:0}
+/* Skin markup inti SLiMS di dalam kartu member */
 .sonic-member-card table,.sonic-member-card .table{width:100%;color:var(--sonic-text);border-collapse:collapse}
 .sonic-member-card th,.sonic-member-card .table th{color:var(--sonic-neon);text-transform:uppercase;font-size:.75rem;letter-spacing:1px;border-bottom:1px solid var(--glass-border)!important;padding:.7rem .8rem}
 .sonic-member-card td,.sonic-member-card .table td{border-color:rgba(44,131,160,.12)!important;padding:.7rem .8rem;color:var(--sonic-text)}
@@ -1196,16 +1387,18 @@ html[data-theme="light"] .sonic-stat-number{text-shadow:none}
 .sonic-member-card a{color:var(--sonic-neon)}
 .sonic-member-card h2,.sonic-member-card h3,.sonic-member-card h4{color:#fff}
 @media (max-width:768px){.sonic-holo-grid{grid-template-columns:1fr;text-align:center}.sonic-holo-stats{justify-content:center}}
+
+/* ===== MISSION 3 PATCH: OVERRIDE PANEL PUTIH BOOTSTRAP DI AREA MEMBER ===== */
 .sonic-auth-body .card,.sonic-auth-body .card-body,.sonic-auth-body .card-header,.sonic-auth-body .card-footer,
 .sonic-auth-body .bg-white,.sonic-auth-body .bg-light,.sonic-auth-body .bg-body,
 .sonic-auth-body .panel,.sonic-auth-body .panel-body,.sonic-auth-body .well,
 .sonic-member-wrap .card,.sonic-member-wrap .bg-white,.sonic-member-wrap .bg-light{
-background-color:rgba(8,12,24,.72)!important;
-background-image:none!important;
-border:1px solid var(--glass-border)!important;
-color:var(--sonic-text)!important;
-backdrop-filter:blur(10px);
-border-radius:14px;
+  background-color:rgba(8,12,24,.72)!important;
+  background-image:none!important;
+  border:1px solid var(--glass-border)!important;
+  color:var(--sonic-text)!important;
+  backdrop-filter:blur(10px);
+  border-radius:14px;
 }
 .sonic-auth-body .card-header{border-bottom:1px solid var(--glass-border)!important;background:rgba(44,131,160,.06)!important}
 .sonic-auth-body .table,.sonic-auth-body table{--bs-table-bg:transparent!important;--bs-table-striped-bg:rgba(44,131,160,.04)!important;--bs-table-hover-bg:rgba(44,131,160,.08)!important;background-color:transparent!important}
@@ -1217,50 +1410,60 @@ border-radius:14px;
 .sonic-auth-body input[type="text"],.sonic-auth-body input[type="password"],.sonic-auth-body input[type="email"],
 .sonic-auth-body input[type="number"],.sonic-auth-body input[type="date"],.sonic-auth-body input[type="search"],
 .sonic-auth-body select,.sonic-auth-body textarea,.sonic-auth-body .form-control{
-background-color:rgba(0,0,0,.55)!important;
-color:var(--sonic-text)!important;
-border:1px solid var(--glass-border)!important;
+  background-color:rgba(0,0,0,.55)!important;
+  color:var(--sonic-text)!important;
+  border:1px solid var(--glass-border)!important;
 }
 .sonic-auth-body .form-control::placeholder,.sonic-auth-body input::placeholder{color:var(--sonic-muted)!important}
 .sonic-auth-body .btn-light,.sonic-auth-body .btn-secondary,.sonic-auth-body .btn-outline-secondary{
-background:rgba(44,131,160,.1)!important;
-color:var(--sonic-text)!important;
-border:1px solid var(--glass-border)!important;
+  background:rgba(44,131,160,.1)!important;
+  color:var(--sonic-text)!important;
+  border:1px solid var(--glass-border)!important;
 }
 .sonic-auth-body .btn-light:hover,.sonic-auth-body .btn-secondary:hover{background:rgba(44,131,160,.2)!important;color:var(--sonic-neon)!important}
 .sonic-auth-body .list-group-item{background:rgba(8,12,24,.7)!important;border-color:var(--glass-border)!important;color:var(--sonic-text)!important}
 .sonic-auth-body .alert-info,.sonic-auth-body .alert-light{background:rgba(44,131,160,.08)!important;border:1px solid var(--glass-border)!important;color:var(--sonic-text)!important}
 .sonic-auth-body h1,.sonic-auth-body h2,.sonic-auth-body h3,.sonic-auth-body h4,.sonic-auth-body h5{color:#fff!important}
 .sonic-auth-body img{border-radius:12px}
+
+/* ===== PATCH 2: SIDEBAR FOTO MEMBER — sapuan bg-* + kolom pertama ===== */
 .sonic-auth-body [class*="bg-"],
 .sonic-auth-body .row > div:first-child,
 .sonic-auth-body > div > div:first-child{
-background-color:rgba(8,12,24,.72)!important;
-background-image:none!important;
-border-radius:14px;
-color:var(--sonic-text)!important;
+  background-color:rgba(8,12,24,.72)!important;
+  background-image:none!important;
+  border-radius:14px;
+  color:var(--sonic-text)!important;
 }
 .sonic-auth-body .btn-info,.sonic-auth-body .btn-outline-info,.sonic-auth-body .btn-link{
-background:rgba(44,131,160,.12)!important;
-color:var(--sonic-neon)!important;
-border:1px solid var(--glass-border)!important;
+  background:rgba(44,131,160,.12)!important;
+  color:var(--sonic-neon)!important;
+  border:1px solid var(--glass-border)!important;
 }
 .sonic-auth-body .btn-info:hover,.sonic-auth-body .btn-outline-info:hover{background:rgba(44,131,160,.25)!important}
 .sonic-auth-body img[src*="persons"]{
-border:2px solid var(--sonic-neon);
-box-shadow:0 0 18px rgba(44,131,160,.35);
+  border:2px solid var(--sonic-neon);
+  box-shadow:0 0 18px rgba(44,131,160,.35);
 }
 
 /* --- sonic-auth.css --- */
+/* SONIC AUTH — holographic frame + auto-skin form bawaan SLiMS */
+
+/* ===== FRAME ===== */
 .sonic-auth-frame{position:relative;background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:20px;padding:2.5rem;margin-bottom:2rem;backdrop-filter:blur(14px);overflow:hidden}
 .sonic-auth-frame::before{content:'';position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(135deg,var(--sonic-neon),transparent 40%,transparent 60%,var(--sonic-plasma));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+
+/* Sudut HUD sci-fi */
 .sonic-auth-corner{position:absolute;width:40px;height:40px;border:2px solid var(--sonic-neon);pointer-events:none;filter:drop-shadow(0 0 6px rgba(44,131,160,.6))}
 .sonic-auth-corner.tl{top:12px;left:12px;border-right:0;border-bottom:0}
 .sonic-auth-corner.tr{top:12px;right:12px;border-left:0;border-bottom:0}
 .sonic-auth-corner.bl{bottom:12px;left:12px;border-right:0;border-top:0}
 .sonic-auth-corner.br{bottom:12px;right:12px;border-left:0;border-top:0}
+
 .sonic-auth-scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sonic-neon),transparent);box-shadow:0 0 12px var(--sonic-neon);animation:authScan 5s linear infinite;pointer-events:none;opacity:.6}
 @keyframes authScan{0%{top:0}100%{top:100%}}
+
+/* ===== HEADER ===== */
 .sonic-auth-header{display:flex;align-items:center;gap:1.2rem;padding-bottom:1.5rem;margin-bottom:2rem;border-bottom:1px solid var(--glass-border);position:relative;z-index:2}
 .sonic-auth-icon{width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(44,131,160,.15),rgba(1,91,102,.15));border:1px solid var(--glass-border);border-radius:16px;font-size:1.8rem;color:var(--sonic-neon);filter:drop-shadow(0 0 12px rgba(44,131,160,.5));flex-shrink:0}
 .sonic-auth-title{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:1.6rem;font-weight:800;margin:0;color:#fff;letter-spacing:1px}
@@ -1268,10 +1471,16 @@ box-shadow:0 0 18px rgba(44,131,160,.35);
 .sonic-auth-status{margin-left:auto;display:flex;align-items:center;gap:.5rem;color:var(--sonic-success);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
 .sonic-status-dot{width:8px;height:8px;border-radius:50%;background:var(--sonic-success);box-shadow:0 0 10px var(--sonic-success);animation:sonicPulse 2s infinite}
 @keyframes sonicPulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ===== AUTO-SKIN FORM BAWAAN SLiMS ===== */
 .sonic-auth-body{position:relative;z-index:2}
+
+/* Label */
 .sonic-auth-body label,
 .sonic-auth-body .form-label,
 .sonic-auth-body p{color:var(--sonic-text);font-weight:600;font-size:.9rem;margin-bottom:.5rem;display:block}
+
+/* Input text/password/email/url/tel */
 .sonic-auth-body input[type="text"],
 .sonic-auth-body input[type="password"],
 .sonic-auth-body input[type="email"],
@@ -1283,128 +1492,156 @@ box-shadow:0 0 18px rgba(44,131,160,.35);
 .sonic-auth-body select,
 .sonic-auth-body textarea,
 .sonic-auth-body .form-control{
-width:100%;
-padding:.85rem 1rem;
-background:rgba(0,0,0,.45);
-border:1px solid var(--glass-border);
-border-radius:12px;
-color:var(--sonic-text);
-font-size:.95rem;
-outline:none;
-transition:all .3s;
-margin-bottom:1rem;
-box-sizing:border-box;
+    width:100%;
+    padding:.85rem 1rem;
+    background:rgba(0,0,0,.45);
+    border:1px solid var(--glass-border);
+    border-radius:12px;
+    color:var(--sonic-text);
+    font-size:.95rem;
+    outline:none;
+    transition:all .3s;
+    margin-bottom:1rem;
+    box-sizing:border-box;
 }
 .sonic-auth-body input:focus,
 .sonic-auth-body select:focus,
 .sonic-auth-body textarea:focus,
 .sonic-auth-body .form-control:focus{
-border-color:var(--sonic-neon);
-box-shadow:0 0 0 3px rgba(44,131,160,.15),0 0 20px rgba(44,131,160,.1);
-background:rgba(0,0,0,.6);
+    border-color:var(--sonic-neon);
+    box-shadow:0 0 0 3px rgba(44,131,160,.15),0 0 20px rgba(44,131,160,.1);
+    background:rgba(0,0,0,.6);
 }
 .sonic-auth-body input::placeholder{color:var(--sonic-muted)}
+
+/* Select option */
 .sonic-auth-body select option{background:#ffffff;color:#3d4750}
+
+/* Textarea */
 .sonic-auth-body textarea{min-height:100px;resize:vertical}
+
+/* Tombol Submit (Masuk/Daftar/Simpan) */
 .sonic-auth-body input[type="submit"],
 .sonic-auth-body button[type="submit"],
 .sonic-auth-body .btn-primary,
 .sonic-auth-body .btn-success{
-padding:.85rem 2rem;
-background:linear-gradient(135deg,var(--sonic-neon),var(--sonic-electric));
-border:none;
-border-radius:12px;
-color:#eef3f6;
-font-weight:700;
-font-size:.95rem;
-text-transform:uppercase;
-letter-spacing:1px;
-cursor:pointer;
-transition:all .3s;
-box-shadow:0 8px 25px rgba(44,131,160,.3);
-display:inline-flex;
-align-items:center;
-gap:.5rem;
-margin-top:.5rem;
+    padding:.85rem 2rem;
+    background:linear-gradient(135deg,var(--sonic-neon),var(--sonic-electric));
+    border:none;
+    border-radius:12px;
+    color:#eef3f6;
+    font-weight:700;
+    font-size:.95rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:all .3s;
+    box-shadow:0 8px 25px rgba(44,131,160,.3);
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    margin-top:.5rem;
 }
 .sonic-auth-body input[type="submit"]:hover,
 .sonic-auth-body button[type="submit"]:hover,
 .sonic-auth-body .btn-primary:hover,
 .sonic-auth-body .btn-success:hover{
-transform:translateY(-2px);
-box-shadow:0 12px 35px rgba(44,131,160,.5);
+    transform:translateY(-2px);
+    box-shadow:0 12px 35px rgba(44,131,160,.5);
 }
+
+/* Tombol secondary/link */
 .sonic-auth-body .btn-secondary,
 .sonic-auth-body .btn-default,
 .sonic-auth-body a.btn{
-padding:.6rem 1.2rem;
-background:transparent;
-border:1px solid var(--glass-border);
-border-radius:10px;
-color:var(--sonic-text);
-text-decoration:none;
-transition:.3s;
-display:inline-block;
+    padding:.6rem 1.2rem;
+    background:transparent;
+    border:1px solid var(--glass-border);
+    border-radius:10px;
+    color:var(--sonic-text);
+    text-decoration:none;
+    transition:.3s;
+    display:inline-block;
 }
 .sonic-auth-body .btn-secondary:hover,
 .sonic-auth-body .btn-default:hover,
 .sonic-auth-body a.btn:hover{
-border-color:var(--sonic-neon);
-color:var(--sonic-neon);
-background:rgba(44,131,160,.05);
+    border-color:var(--sonic-neon);
+    color:var(--sonic-neon);
+    background:rgba(44,131,160,.05);
 }
+
+/* Alert / pesan error */
 .sonic-auth-body .alert,
 .sonic-auth-body .alert-danger,
 .sonic-auth-body .alert-success,
 .sonic-auth-body .alert-info,
 .sonic-auth-body .alert-warning{
-background:rgba(44,131,160,.08);
-border:1px solid var(--glass-border);
-border-radius:12px;
-color:var(--sonic-text);
-padding:1rem 1.2rem;
-margin-bottom:1.2rem;
+    background:rgba(44,131,160,.08);
+    border:1px solid var(--glass-border);
+    border-radius:12px;
+    color:var(--sonic-text);
+    padding:1rem 1.2rem;
+    margin-bottom:1.2rem;
 }
 .sonic-auth-body .alert-danger{border-color:var(--sonic-danger);background:rgba(194,42,74,.08)}
 .sonic-auth-body .alert-success{border-color:var(--sonic-success);background:rgba(0,255,136,.08)}
+
+/* Checkbox / radio */
 .sonic-auth-body input[type="checkbox"],
 .sonic-auth-body input[type="radio"]{
-accent-color:var(--sonic-neon);
-width:18px;height:18px;
-margin-right:.5rem;
-cursor:pointer;
+    accent-color:var(--sonic-neon);
+    width:18px;height:18px;
+    margin-right:.5rem;
+    cursor:pointer;
 }
+
+/* Link di dalam form */
 .sonic-auth-body a:not(.btn){color:var(--sonic-neon);text-decoration:none;transition:.3s}
 .sonic-auth-body a:not(.btn):hover{color:var(--sonic-plasma);text-shadow:0 0 10px rgba(255,150,0,.5)}
+
+/* Tabel (untuk halaman profil/pinjaman) */
 .sonic-auth-body table,.sonic-auth-body .table{width:100%;color:var(--sonic-text);border-collapse:collapse}
 .sonic-auth-body th,.sonic-auth-body .table th{color:var(--sonic-neon);text-transform:uppercase;font-size:.75rem;letter-spacing:1px;border-bottom:1px solid var(--glass-border)!important;padding:.7rem .8rem;background:rgba(44,131,160,.04)}
 .sonic-auth-body td,.sonic-auth-body .table td{border-color:rgba(44,131,160,.12)!important;padding:.7rem .8rem}
 .sonic-auth-body .table-striped tbody tr:nth-of-type(odd),
 .sonic-auth-body table tr:nth-of-type(odd){background:rgba(44,131,160,.03)}
+
+/* Tab navigasi member */
 .sonic-auth-body .nav-tabs,.sonic-auth-body .nav-pills{border-bottom:1px solid var(--glass-border);flex-wrap:wrap;margin-bottom:1.5rem}
 .sonic-auth-body .nav-link{color:var(--sonic-muted);border-radius:10px 10px 0 0;transition:.3s}
 .sonic-auth-body .nav-link.active,.sonic-auth-body .nav-link:hover{color:var(--sonic-neon);background:rgba(44,131,160,.08);border-color:transparent}
+
+/* Badge */
 .sonic-auth-body .badge{background:var(--sonic-neon);color:#eef3f6;padding:.3rem .6rem;border-radius:6px;font-weight:700}
+
+/* Heading */
 .sonic-auth-body h2,.sonic-auth-body h3,.sonic-auth-body h4{color:#fff;font-family:'TeX Gyre Adventor','Poppins',sans-serif}
 .sonic-auth-body h2{font-size:1.4rem}
 .sonic-auth-body h3{font-size:1.15rem}
 .sonic-auth-body h4{font-size:1rem}
+
+/* Login khusus: form biasanya hanya 2 input + 1 tombol */
 .sonic-auth-body form{display:flex;flex-direction:column;gap:.3rem}
 .sonic-auth-body form > p{color:var(--sonic-muted);font-size:.88rem;line-height:1.6;margin-bottom:1rem}
+
+/* Responsive */
 @media (max-width:768px){
-.sonic-auth-frame{padding:1.5rem}
-.sonic-auth-header{flex-direction:column;text-align:center}
-.sonic-auth-status{margin-left:0;margin-top:.8rem}
-.sonic-auth-corner{width:28px;height:28px}
+    .sonic-auth-frame{padding:1.5rem}
+    .sonic-auth-header{flex-direction:column;text-align:center}
+    .sonic-auth-status{margin-left:0;margin-top:.8rem}
+    .sonic-auth-corner{width:28px;height:28px}
 }
+
+/* ===== LOGIN FINAL — autofill rescue + cinematic member portal ===== */
 .sonic-auth-body input:-webkit-autofill,
 .sonic-auth-body input:-webkit-autofill:hover,
 .sonic-auth-body input:-webkit-autofill:focus{
--webkit-box-shadow:0 0 0 1000px rgba(243,246,248,.9) inset;
--webkit-text-fill-color:var(--sonic-text);
-caret-color:var(--sonic-neon);
-border:1px solid var(--glass-border);
-transition:background-color 9999s ease-in-out 0s;
+  -webkit-box-shadow:0 0 0 1000px rgba(243,246,248,.9) inset;
+  -webkit-text-fill-color:var(--sonic-text);
+  caret-color:var(--sonic-neon);
+  border:1px solid var(--glass-border);
+  transition:background-color 9999s ease-in-out 0s;
 }
 .sonic-auth-frame.sonic-login-cinema{position:relative;overflow:hidden;border-color:var(--sonic-electric)}
 .sonic-auth-frame.sonic-login-cinema::after{content:'';position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(120deg,var(--sonic-neon),var(--sonic-electric),var(--sonic-plasma),var(--sonic-neon));background-size:300% 300%;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:sonicLoginBorder 6s linear infinite;pointer-events:none}
@@ -1422,251 +1659,298 @@ transition:background-color 9999s ease-in-out 0s;
 .sonic-auth-body .sonic-submit-loading::after{content:'';display:inline-block;width:14px;height:14px;margin-left:.5rem;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sonicSpin .7s linear infinite;vertical-align:middle}
 
 /* --- sonic-admin.css --- */
+/* SONIC ADMIN LOGIN — Command Center Auth */
+
 .sonic-admin-login-wrap {
-min-height: 75vh;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 3rem 1.5rem;
-position: relative;
-z-index: 1;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    position: relative;
+    z-index: 1;
 }
+
 .sonic-admin-frame {
-max-width: 520px;
-width: 100%;
-background: linear-gradient(135deg, rgba(1,91,102, 0.08), rgba(44,131,160, 0.05)), var(--sonic-surface);
-border: 1px solid var(--sonic-electric);
-box-shadow: 0 0 60px rgba(1,91,102, 0.2), 0 0 120px rgba(44,131,160, 0.1);
+    max-width: 520px;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(1,91,102, 0.08), rgba(44,131,160, 0.05)), var(--sonic-surface);
+    border: 1px solid var(--sonic-electric);
+    box-shadow: 0 0 60px rgba(1,91,102, 0.2), 0 0 120px rgba(44,131,160, 0.1);
 }
+
 .sonic-admin-frame::before {
-background: linear-gradient(135deg, var(--sonic-electric), transparent 40%, transparent 60%, var(--sonic-plasma));
-opacity: 0.9;
+    background: linear-gradient(135deg, var(--sonic-electric), transparent 40%, transparent 60%, var(--sonic-plasma));
+    opacity: 0.9;
 }
+
 .sonic-admin-icon {
-background: linear-gradient(135deg, rgba(1,91,102, 0.2), rgba(255,150,0, 0.15));
-border-color: var(--sonic-electric);
-color: var(--sonic-electric);
-filter: drop-shadow(0 0 12px rgba(1,91,102, 0.6));
-font-size: 2rem;
+    background: linear-gradient(135deg, rgba(1,91,102, 0.2), rgba(255,150,0, 0.15));
+    border-color: var(--sonic-electric);
+    color: var(--sonic-electric);
+    filter: drop-shadow(0 0 12px rgba(1,91,102, 0.6));
+    font-size: 2rem;
 }
+
 .sonic-admin-status {
-color: var(--sonic-electric);
+    color: var(--sonic-electric);
 }
+
 .sonic-admin-status .sonic-status-dot {
-background: var(--sonic-electric);
-box-shadow: 0 0 10px var(--sonic-electric);
+    background: var(--sonic-electric);
+    box-shadow: 0 0 10px var(--sonic-electric);
 }
+
+/* Form login admin — auto-skin */
 .sonic-admin-frame .sonic-auth-body form {
-display: flex;
-flex-direction: column;
-gap: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
 }
+
 .sonic-admin-frame .sonic-auth-body label {
-color: var(--sonic-neon);
-font-size: 0.85rem;
-text-transform: uppercase;
-letter-spacing: 1.5px;
-margin-bottom: 0.4rem;
-display: block;
+    color: var(--sonic-neon);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 0.4rem;
+    display: block;
 }
+
 .sonic-admin-frame .sonic-auth-body input[type="text"],
 .sonic-admin-frame .sonic-auth-body input[type="password"] {
-width: 100%;
-padding: 0.9rem 1rem;
-background: rgba(0, 0, 0, 0.5);
-border: 1px solid var(--glass-border);
-border-radius: 10px;
-color: var(--sonic-text);
-font-size: 1rem;
-outline: none;
-transition: all 0.3s;
-box-sizing: border-box;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--sonic-text);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    box-sizing: border-box;
 }
+
 .sonic-admin-frame .sonic-auth-body input:focus {
-border-color: var(--sonic-electric);
-box-shadow: 0 0 0 3px rgba(1,91,102, 0.2), 0 0 20px rgba(1,91,102, 0.15);
-background: rgba(0, 0, 0, 0.7);
+    border-color: var(--sonic-electric);
+    box-shadow: 0 0 0 3px rgba(1,91,102, 0.2), 0 0 20px rgba(1,91,102, 0.15);
+    background: rgba(0, 0, 0, 0.7);
 }
+
 .sonic-admin-frame .sonic-auth-body input::placeholder {
-color: var(--sonic-muted);
+    color: var(--sonic-muted);
 }
+
+/* Checkbox "Ingat saya" */
 .sonic-admin-frame .sonic-auth-body input[type="checkbox"] {
-accent-color: var(--sonic-electric);
-width: 18px;
-height: 18px;
-margin-right: 0.5rem;
-cursor: pointer;
+    accent-color: var(--sonic-electric);
+    width: 18px;
+    height: 18px;
+    margin-right: 0.5rem;
+    cursor: pointer;
 }
+
 .sonic-admin-frame .sonic-auth-body label:has(input[type="checkbox"]) {
-display: flex;
-align-items: center;
-color: var(--sonic-muted);
-font-size: 0.9rem;
-text-transform: none;
-letter-spacing: 0;
-cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: var(--sonic-muted);
+    font-size: 0.9rem;
+    text-transform: none;
+    letter-spacing: 0;
+    cursor: pointer;
 }
+
+/* Tombol Masuk — gradient electric */
 .sonic-admin-frame .sonic-auth-body input[type="submit"],
 .sonic-admin-frame .sonic-auth-body button[type="submit"] {
-padding: 1rem 2rem;
-background: linear-gradient(135deg, var(--sonic-electric), var(--sonic-plasma));
-border: none;
-border-radius: 12px;
-color: #fff;
-font-weight: 700;
-font-size: 1rem;
-text-transform: uppercase;
-letter-spacing: 2px;
-cursor: pointer;
-transition: all 0.3s;
-box-shadow: 0 8px 25px rgba(1,91,102, 0.4);
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--sonic-electric), var(--sonic-plasma));
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(1,91,102, 0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
 }
+
 .sonic-admin-frame .sonic-auth-body input[type="submit"]:hover,
 .sonic-admin-frame .sonic-auth-body button[type="submit"]:hover {
-transform: translateY(-3px);
-box-shadow: 0 12px 35px rgba(1,91,102, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(1,91,102, 0.6);
 }
+
+/* Tombol Home — outline */
 .sonic-admin-frame .sonic-auth-body a[href="index.php"],
 .sonic-admin-frame .sonic-auth-body a.btn {
-padding: 0.85rem 1.5rem;
-background: transparent;
-border: 1px solid var(--glass-border);
-border-radius: 10px;
-color: var(--sonic-text);
-text-decoration: none;
-font-weight: 600;
-transition: all 0.3s;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--sonic-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
 }
+
 .sonic-admin-frame .sonic-auth-body a[href="index.php"]:hover,
 .sonic-admin-frame .sonic-auth-body a.btn:hover {
-border-color: var(--sonic-neon);
-color: var(--sonic-neon);
-background: rgba(44,131,160, 0.05);
+    border-color: var(--sonic-neon);
+    color: var(--sonic-neon);
+    background: rgba(44,131,160, 0.05);
 }
+
+/* Footer admin */
 .sonic-admin-footer {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-top: 2rem;
-padding-top: 1.5rem;
-border-top: 1px solid var(--glass-border);
-font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.85rem;
 }
+
 .sonic-admin-badge {
-color: var(--sonic-muted);
-display: flex;
-align-items: center;
-gap: 0.5rem;
+    color: var(--sonic-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
+
 .sonic-admin-badge i {
-color: var(--sonic-electric);
+    color: var(--sonic-electric);
 }
+
 .sonic-admin-home {
-color: var(--sonic-neon);
-text-decoration: none;
-display: flex;
-align-items: center;
-gap: 0.5rem;
-transition: 0.3s;
+    color: var(--sonic-neon);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: 0.3s;
 }
+
 .sonic-admin-home:hover {
-color: var(--sonic-plasma);
-text-shadow: 0 0 10px rgba(255,150,0, 0.5);
+    color: var(--sonic-plasma);
+    text-shadow: 0 0 10px rgba(255,150,0, 0.5);
 }
+
+/* Alert error login */
 .sonic-admin-frame .sonic-auth-body .alert,
 .sonic-admin-frame .sonic-auth-body .alert-danger {
-background: rgba(194,42,74, 0.1);
-border: 1px solid var(--sonic-danger);
-border-radius: 10px;
-color: var(--sonic-danger);
-padding: 0.8rem 1rem;
-margin-bottom: 1rem;
-font-size: 0.9rem;
+    background: rgba(194,42,74, 0.1);
+    border: 1px solid var(--sonic-danger);
+    border-radius: 10px;
+    color: var(--sonic-danger);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
 }
+
+/* Responsive */
 @media (max-width: 768px) {
-.sonic-admin-login-wrap {
-padding: 2rem 1rem;
+    .sonic-admin-login-wrap {
+        padding: 2rem 1rem;
+    }
+    .sonic-admin-frame {
+        padding: 1.5rem;
+    }
+    .sonic-admin-footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
 }
-.sonic-admin-frame {
-padding: 1.5rem;
-}
-.sonic-admin-footer {
-flex-direction: column;
-gap: 1rem;
-text-align: center;
-}
-}
+
+/* ===== PATCH COMPACT-FIT + INPUT RESCUE (penutup MISI 4-area admin) ===== */
+/* 1. Wrap: tidak memaksa tinggi 75vh lagi */
 .sonic-admin-login-wrap{min-height:auto;padding:2.2rem 1.5rem 2.5rem}
+/* 2. Frame ramping */
 .sonic-admin-frame{padding:1.5rem 1.8rem 1.3rem;max-width:480px}
+/* 3. Header compact */
 .sonic-admin-frame .sonic-auth-header{padding-bottom:.9rem;margin-bottom:1rem;gap:.9rem}
 .sonic-admin-frame .sonic-auth-icon{width:48px;height:48px;font-size:1.4rem;border-radius:12px}
 .sonic-admin-frame .sonic-auth-title{font-size:1.25rem}
 .sonic-admin-frame .sonic-auth-sub{font-size:.78rem;margin-top:.15rem}
+/* 4. Form rapat + INPUT TANPA TYPE akhirnya ter-skin gelap */
 .sonic-admin-frame .sonic-auth-body form{gap:.55rem}
 .sonic-admin-frame .sonic-auth-body label{margin-bottom:.25rem;font-size:.72rem}
 .sonic-admin-frame .sonic-auth-body input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
 .sonic-admin-frame .sonic-auth-body select,
 .sonic-admin-frame .sonic-auth-body textarea,
 .sonic-admin-frame .sonic-auth-body .form-control{
-width:100%;box-sizing:border-box;
-padding:.68rem .95rem;margin-bottom:0;
-background:rgba(0,0,0,.55)!important;
-color:var(--sonic-text)!important;
-border:1px solid var(--glass-border)!important;
-border-radius:10px;font-size:.95rem;
+  width:100%;box-sizing:border-box;
+  padding:.68rem .95rem;margin-bottom:0;
+  background:rgba(0,0,0,.55)!important;
+  color:var(--sonic-text)!important;
+  border:1px solid var(--glass-border)!important;
+  border-radius:10px;font-size:.95rem;
 }
 .sonic-admin-frame .sonic-auth-body input:not([type="checkbox"]):focus{
-border-color:var(--sonic-electric)!important;
-box-shadow:0 0 0 3px rgba(1,91,102,.2),0 0 18px rgba(1,91,102,.25);
-background:rgba(0,0,0,.7)!important;
+  border-color:var(--sonic-electric)!important;
+  box-shadow:0 0 0 3px rgba(1,91,102,.2),0 0 18px rgba(1,91,102,.25);
+  background:rgba(0,0,0,.7)!important;
 }
+/* 5. Checkbox custom neon (bukan kotak putih lagi) */
 .sonic-admin-frame .sonic-auth-body input[type="checkbox"]{
-appearance:none;-webkit-appearance:none;
-width:18px;height:18px;margin-right:.5rem;
-border:1px solid var(--glass-border);border-radius:5px;
-background:rgba(0,0,0,.5);cursor:pointer;position:relative;vertical-align:middle;
+  appearance:none;-webkit-appearance:none;
+  width:18px;height:18px;margin-right:.5rem;
+  border:1px solid var(--glass-border);border-radius:5px;
+  background:rgba(0,0,0,.5);cursor:pointer;position:relative;vertical-align:middle;
 }
 .sonic-admin-frame .sonic-auth-body input[type="checkbox"]:checked{
-background:var(--sonic-electric);border-color:var(--sonic-electric);
-box-shadow:0 0 10px rgba(1,91,102,.6);
+  background:var(--sonic-electric);border-color:var(--sonic-electric);
+  box-shadow:0 0 10px rgba(1,91,102,.6);
 }
 .sonic-admin-frame .sonic-auth-body input[type="checkbox"]:checked::after{
-content:'✓';color:#fff;font-size:12px;position:absolute;inset:0;
-display:flex;align-items:center;justify-content:center;
+  content:'✓';color:#fff;font-size:12px;position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
 }
 .sonic-admin-frame .sonic-auth-body label:has(input[type="checkbox"]){margin:.15rem 0 .35rem;font-size:.8rem}
+/* 6. Tombol submit proporsional */
 .sonic-admin-frame .sonic-auth-body input[type="submit"],
 .sonic-admin-frame .sonic-auth-body button[type="submit"]{padding:.8rem 1.8rem;font-size:.9rem;border-radius:10px;margin-top:.15rem}
+/* 7. Tombol "Home" (input[type=button]) + tombol non-submit lain → kaca neon */
 .sonic-admin-frame .sonic-auth-body input[type="button"],
 .sonic-admin-frame .sonic-auth-body button:not([type="submit"]),
 .sonic-admin-frame .sonic-auth-body a[href="index.php"],
 .sonic-admin-frame .sonic-auth-body a.btn{
-padding:.8rem 1.3rem;
-background:transparent!important;
-border:1px solid var(--glass-border)!important;
-border-radius:10px;
-color:var(--sonic-text)!important;
-font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;
-display:inline-flex;align-items:center;justify-content:center;
+  padding:.8rem 1.3rem;
+  background:transparent!important;
+  border:1px solid var(--glass-border)!important;
+  border-radius:10px;
+  color:var(--sonic-text)!important;
+  font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;
 }
 .sonic-admin-frame .sonic-auth-body input[type="button"]:hover,
 .sonic-admin-frame .sonic-auth-body button:not([type="submit"]):hover{
-border-color:var(--sonic-neon)!important;
-color:var(--sonic-neon)!important;
-background:rgba(44,131,160,.06)!important;
+  border-color:var(--sonic-neon)!important;
+  color:var(--sonic-neon)!important;
+  background:rgba(44,131,160,.06)!important;
 }
+/* 8. Footer kotak ramping */
 .sonic-admin-footer{margin-top:1rem;padding-top:.8rem;font-size:.78rem}
+/* 9. Mobile tetap aman */
 @media (max-width:768px){.sonic-admin-frame{padding:1.3rem 1.2rem}}
 
 /* --- sonic-librarian.css --- */
+/* SONIC LIBRARIAN v2 — Elegant Holographic Profile Cards.
+   Cocok dengan parts/_librarian.php + fallback markup core.
+   Tanpa !important; ramah light mode, reduced-motion, dan print. */
+
 .sonic-librarian-wrapper{position:relative;padding:1rem 0 2rem}
 .sonic-librarian-header{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--glass-border)}
 .sonic-librarian-header>i{font-size:1.6rem;color:var(--sonic-neon);filter:drop-shadow(0 0 10px rgba(44,131,160,.45))}
@@ -1674,7 +1958,10 @@ html[data-theme="light"] .sonic-librarian-header>i{filter:none}
 .sonic-librarian-header>span{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sonic-text)}
 .sl-count{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:.8rem;font-weight:800;background:var(--sonic-neon);color:#000;border-radius:8px;padding:.2rem .55rem;letter-spacing:1px}
 html[data-theme="light"] .sl-count{color:#fff}
+
 .sonic-librarian-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.75rem}
+
+/* ===== Kartu (markup baru + legacy core) ===== */
 .sl-card,.sonic-librarian-grid>.librarian{position:relative;overflow:hidden;background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:22px;padding:2rem 1.6rem 1.6rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
 .sl-card::before,.sonic-librarian-grid>.librarian::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sonic-neon) 30%,var(--sonic-plasma) 70%,transparent);opacity:.75;pointer-events:none}
 .sl-card::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none}
@@ -1682,6 +1969,8 @@ html[data-theme="light"] .sl-card::after{background:linear-gradient(105deg,trans
 .sl-card:hover,.sonic-librarian-grid>.librarian:hover{transform:translateY(-6px);border-color:var(--sonic-neon);box-shadow:0 18px 45px rgba(44,131,160,.16)}
 html[data-theme="light"] .sl-card:hover,html[data-theme="light"] .sonic-librarian-grid>.librarian:hover{box-shadow:0 18px 40px rgba(18,32,44,.12)}
 .sl-card:hover::after{left:130%}
+
+/* ===== Avatar cincin holografik ===== */
 .sl-avatar{position:relative;width:112px;height:112px;margin:0 auto 1.15rem}
 .sl-avatar::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 210deg,var(--sonic-neon),var(--sonic-electric),var(--sonic-plasma),var(--sonic-neon));opacity:.9}
 .sl-avatar img{position:relative;width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--sonic-bg-2);box-shadow:0 0 24px rgba(44,131,160,.28);transition:transform .35s}
@@ -1689,10 +1978,14 @@ html[data-theme="light"] .sl-avatar img{box-shadow:0 6px 18px rgba(18,32,44,.18)
 .sl-card:hover .sl-avatar img{transform:scale(1.04)}
 .sl-card:hover .sl-avatar::before{animation:slSpin 5s linear infinite}
 @keyframes slSpin{to{transform:rotate(360deg)}}
+
+/* ===== Identitas ===== */
 .sl-name{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:1.12rem;font-weight:800;letter-spacing:.5px;text-align:center;color:var(--sonic-text);margin:0 0 .55rem;overflow-wrap:anywhere}
 .sl-role{display:flex;align-items:center;justify-content:center;gap:.45rem;margin:0 auto 1.1rem;padding:.32rem .9rem;width:max-content;max-width:100%;border:1px solid var(--glass-border);border-radius:999px;background:rgba(44,131,160,.07);color:var(--sonic-neon);font-size:.72rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
 html[data-theme="light"] .sl-role{background:rgba(0,119,168,.08)}
 .sl-divider{height:1px;margin:0 0 1rem;background:linear-gradient(90deg,transparent,var(--glass-border),transparent)}
+
+/* ===== Baris info ===== */
 .sl-info{margin:0;display:flex;flex-direction:column;gap:.55rem}
 .sl-row{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:.6rem;padding:.55rem .7rem;background:rgba(0,0,0,.22);border:1px solid var(--glass-border);border-radius:12px;transition:border-color .25s,background .25s}
 html[data-theme="light"] .sl-row{background:rgba(255,255,255,.65)}
@@ -1705,6 +1998,8 @@ html[data-theme="light"] .sl-row{background:rgba(255,255,255,.65)}
 .sl-copy{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--glass-border);background:transparent;color:var(--sonic-muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;transition:.2s}
 .sl-copy:hover{color:var(--sonic-neon);border-color:var(--sonic-neon)}
 .sl-copy.sl-ok{color:var(--sonic-success);border-color:var(--sonic-success)}
+
+/* ===== Sosial ===== */
 .sl-socials{flex-wrap:wrap}
 .sl-soc{width:34px;height:34px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(0,0,0,.2);color:var(--sonic-muted);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s,background .2s,color .2s,border-color .2s}
 html[data-theme="light"] .sl-soc{background:rgba(255,255,255,.7)}
@@ -1720,13 +2015,19 @@ html[data-theme="light"] .sl-soc{background:rgba(255,255,255,.7)}
 .sl-soc[data-net="website"]:hover{background:var(--sonic-neon);border-color:var(--sonic-neon);color:#000}
 .sl-soc-text{width:auto;padding:0 .6rem;gap:.4rem;font-size:.75rem}
 .sl-soc-text b{font-weight:600;color:var(--sonic-text);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== Aksi ===== */
 .sl-actions{margin-top:1.1rem}
 .sl-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem 1rem;border-radius:12px;background:linear-gradient(135deg,var(--sonic-neon),var(--sonic-electric));color:#000;font-weight:700;font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .sl-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(44,131,160,.3)}
 html[data-theme="light"] .sl-cta{color:#fff}
+
+/* ===== Reveal bertahap (aktif hanya bila JS hidup) ===== */
 .sonic-librarian-grid.sl-anim .sl-card{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--sl-i,0)*70ms)}
 .sonic-librarian-grid.sl-anim .sl-card.sl-in{opacity:1;transform:none}
 .sonic-librarian-grid.sl-anim .sl-card.sl-in:hover{transform:translateY(-6px)}
+
+/* ===== Fallback markup bawaan SLiMS (tetap elegan) ===== */
 .sonic-librarian-grid .librarian .span2{display:flex;justify-content:center;margin-bottom:1.1rem}
 .sonic-librarian-grid .librarian .span2 img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--sonic-neon);box-shadow:0 0 24px rgba(44,131,160,.28)}
 .sonic-librarian-grid .librarian .span8>.row-fluid{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:.6rem;padding:.55rem .7rem;margin-bottom:.55rem;background:rgba(0,0,0,.22);border:1px solid var(--glass-border);border-radius:12px}
@@ -1737,308 +2038,369 @@ html[data-theme="light"] .sonic-librarian-grid .librarian .span8>.row-fluid{back
 .sonic-librarian-grid .librarian-social{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0}
 .sonic-librarian-grid .librarian-social li{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .6rem;border:1px solid var(--glass-border);border-radius:999px;font-size:.75rem;color:var(--sonic-text)}
 .sonic-librarian-grid .librarian-social a{color:var(--sonic-neon);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+
+/* ===== Responsif, motion, print ===== */
 @media (max-width:640px){.sonic-librarian-grid{grid-template-columns:1fr}.sl-card{padding:1.6rem 1.2rem 1.2rem}.sl-avatar,.sl-avatar img{width:96px;height:96px}}
 @media (prefers-reduced-motion:reduce){.sl-card,.sl-card::after,.sl-avatar::before,.sl-avatar img{animation:none;transition:none}.sonic-librarian-grid.sl-anim .sl-card{opacity:1;transform:none}}
 @media print{.sl-card,.sonic-librarian-grid>.librarian{background:#fff;border:1px solid #ccc;box-shadow:none;backdrop-filter:none}.sl-card::before,.sl-card::after,.sl-avatar::before{display:none}.sl-name,.sl-row dd,.sonic-librarian-grid .librarian .span7{color:#000}.sl-role{color:#333;background:none}}
 
 /* --- sonic-info.css --- */
+/* SONIC INFO DECK — Library Information Holographic */
+
 .sonic-info-deck {
-position: relative;
-max-width: 1100px;
-margin: 0 auto;
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
 }
+
 .sonic-info-deck-inner {
-background: var(--sonic-surface);
-border: 1px solid var(--glass-border);
-border-radius: 24px;
-padding: 3rem;
-backdrop-filter: blur(14px);
-position: relative;
-overflow: hidden;
+    background: var(--sonic-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 3rem;
+    backdrop-filter: blur(14px);
+    position: relative;
+    overflow: hidden;
 }
+
+/* HUD corners */
 .sonic-info-deck-inner::before {
-content: '';
-position: absolute;
-inset: 0;
-border-radius: 24px;
-padding: 1px;
-background: linear-gradient(135deg, var(--sonic-neon), transparent 40%, transparent 60%, var(--sonic-plasma));
--webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
--webkit-mask-composite: xor;
-mask-composite: exclude;
-pointer-events: none;
-opacity: 0.6;
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--sonic-neon), transparent 40%, transparent 60%, var(--sonic-plasma));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.6;
 }
+
+/* Scanline */
 .sonic-info-deck-inner::after {
-content: '';
-position: absolute;
-left: 0; right: 0;
-height: 2px;
-background: linear-gradient(90deg, transparent, var(--sonic-neon), transparent);
-box-shadow: 0 0 12px var(--sonic-neon);
-animation: infoScan 6s linear infinite;
-pointer-events: none;
-opacity: 0.4;
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--sonic-neon), transparent);
+    box-shadow: 0 0 12px var(--sonic-neon);
+    animation: infoScan 6s linear infinite;
+    pointer-events: none;
+    opacity: 0.4;
 }
 @keyframes infoScan {
-0% { top: 0; }
-100% { top: 100%; }
+    0% { top: 0; }
+    100% { top: 100%; }
 }
+
+/* ===== HEADINGS ===== */
 .sonic-info-deck-inner h1,
 .sonic-info-deck-inner h2,
 .sonic-info-deck-inner h3 {
-font-family: 'TeX Gyre Adventor','Poppins', sans-serif !important;
-color: #fff !important;
-font-weight: 800 !important;
-margin: 2.5rem 0 1.2rem 0 !important;
-padding-bottom: 0.8rem;
-border-bottom: 2px solid var(--glass-border);
-position: relative;
-letter-spacing: 1px;
+    font-family: 'TeX Gyre Adventor','Poppins', sans-serif !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    margin: 2.5rem 0 1.2rem 0 !important;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--glass-border);
+    position: relative;
+    letter-spacing: 1px;
 }
+
 .sonic-info-deck-inner h1:first-child,
 .sonic-info-deck-inner h2:first-child,
 .sonic-info-deck-inner h3:first-child {
-margin-top: 0 !important;
+    margin-top: 0 !important;
 }
+
 .sonic-info-deck-inner h1::after,
 .sonic-info-deck-inner h2::after,
 .sonic-info-deck-inner h3::after {
-content: '';
-position: absolute;
-bottom: -2px;
-left: 0;
-width: 80px;
-height: 2px;
-background: linear-gradient(90deg, var(--sonic-neon), transparent);
-box-shadow: 0 0 10px var(--sonic-neon);
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sonic-neon), transparent);
+    box-shadow: 0 0 10px var(--sonic-neon);
 }
+
 .sonic-info-deck-inner h1 { font-size: 2rem !important; }
 .sonic-info-deck-inner h2 { font-size: 1.6rem !important; }
 .sonic-info-deck-inner h3 { font-size: 1.3rem !important; color: var(--sonic-neon) !important; }
+
+/* ===== PARAGRAPHS ===== */
 .sonic-info-deck-inner p {
-color: var(--sonic-text) !important;
-font-size: 1rem !important;
-line-height: 1.8 !important;
-margin: 0 0 1.2rem 0 !important;
+    color: var(--sonic-text) !important;
+    font-size: 1rem !important;
+    line-height: 1.8 !important;
+    margin: 0 0 1.2rem 0 !important;
 }
+
+/* ===== BOLD LABELS (Address, Phone, Fax, Days) ===== */
 .sonic-info-deck-inner strong,
 .sonic-info-deck-inner b {
-color: var(--sonic-neon) !important;
-font-weight: 700 !important;
-font-family: 'Roboto', sans-serif !important;
-letter-spacing: 0.5px;
+    color: var(--sonic-neon) !important;
+    font-weight: 700 !important;
+    font-family: 'Roboto', sans-serif !important;
+    letter-spacing: 0.5px;
 }
+
+/* ===== CONTACT INFO CARDS (auto-detected) ===== */
 .sonic-info-deck-inner h2:has(+ p, + div):first-of-type ~ * {
+    /* section pertama = Contact Information */
 }
+
+/* ===== LIST / BULLET POINTS ===== */
 .sonic-info-deck-inner ul,
 .sonic-info-deck-inner ol {
-list-style: none !important;
-padding-left: 0 !important;
-margin: 1rem 0 !important;
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 1rem 0 !important;
 }
+
 .sonic-info-deck-inner li {
-padding: 0.8rem 1rem !important;
-margin-bottom: 0.6rem !important;
-background: rgba(0, 0, 0, 0.3) !important;
-border: 1px solid var(--glass-border) !important;
-border-left: 3px solid var(--sonic-neon) !important;
-border-radius: 10px !important;
-color: var(--sonic-text) !important;
-transition: all 0.3s !important;
+    padding: 0.8rem 1rem !important;
+    margin-bottom: 0.6rem !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-left: 3px solid var(--sonic-neon) !important;
+    border-radius: 10px !important;
+    color: var(--sonic-text) !important;
+    transition: all 0.3s !important;
 }
+
 .sonic-info-deck-inner li:hover {
-background: rgba(44,131,160, 0.08) !important;
-border-left-color: var(--sonic-plasma) !important;
-transform: translateX(5px);
+    background: rgba(44,131,160, 0.08) !important;
+    border-left-color: var(--sonic-plasma) !important;
+    transform: translateX(5px);
 }
+
+/* ===== OPENING HOURS TIMELINE ===== */
 .sonic-info-deck-inner p:has(strong) {
-background: rgba(0, 0, 0, 0.25);
-border: 1px solid var(--glass-border);
-border-radius: 12px;
-padding: 1rem 1.2rem;
-margin: 0.8rem 0;
-transition: all 0.3s;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+    transition: all 0.3s;
 }
+
 .sonic-info-deck-inner p:has(strong):hover {
-border-color: var(--sonic-neon);
-background: rgba(44,131,160, 0.05);
+    border-color: var(--sonic-neon);
+    background: rgba(44,131,160, 0.05);
 }
+
 .sonic-info-deck-inner p:has(strong) strong {
-display: inline-flex;
-align-items: center;
-gap: 0.5rem;
-font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
 }
+
+/* Hari kerja badge */
 .sonic-info-deck-inner p:has(strong) strong::before {
-content: '';
-display: inline-block;
-width: 8px;
-height: 8px;
-border-radius: 50%;
-background: var(--sonic-neon);
-box-shadow: 0 0 10px var(--sonic-neon);
-margin-right: 0.3rem;
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sonic-neon);
+    box-shadow: 0 0 10px var(--sonic-neon);
+    margin-right: 0.3rem;
 }
+
+/* ===== SECTION ICONS (injected via JS) ===== */
 .sonic-info-deck-inner .sonic-section-icon {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 48px;
-height: 48px;
-background: linear-gradient(135deg, rgba(44,131,160,.15), rgba(1,91,102,.15));
-border: 1px solid var(--glass-border);
-border-radius: 12px;
-color: var(--sonic-neon);
-font-size: 1.3rem;
-margin-right: 1rem;
-vertical-align: middle;
-filter: drop-shadow(0 0 8px rgba(44,131,160,.5));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, rgba(44,131,160,.15), rgba(1,91,102,.15));
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--sonic-neon);
+    font-size: 1.3rem;
+    margin-right: 1rem;
+    vertical-align: middle;
+    filter: drop-shadow(0 0 8px rgba(44,131,160,.5));
 }
+
+/* ===== COLLECTIONS CARD ===== */
 .sonic-info-deck-inner h2 + p,
 .sonic-info-deck-inner h3 + p {
-background: rgba(0, 0, 0, 0.2);
-border-radius: 12px;
-padding: 1.2rem 1.5rem;
-border: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--glass-border);
 }
+
+/* ===== LINKS ===== */
 .sonic-info-deck-inner a {
-color: var(--sonic-neon) !important;
-text-decoration: none !important;
-border-bottom: 1px dashed rgba(44,131,160,.3);
-transition: all 0.3s;
+    color: var(--sonic-neon) !important;
+    text-decoration: none !important;
+    border-bottom: 1px dashed rgba(44,131,160,.3);
+    transition: all 0.3s;
 }
+
 .sonic-info-deck-inner a:hover {
-color: var(--sonic-plasma) !important;
-border-bottom-color: var(--sonic-plasma);
-text-shadow: 0 0 10px rgba(255,150,0,.5);
+    color: var(--sonic-plasma) !important;
+    border-bottom-color: var(--sonic-plasma);
+    text-shadow: 0 0 10px rgba(255,150,0,.5);
 }
+
+/* ===== DIVIDER ===== */
 .sonic-info-deck-inner hr {
-border: none !important;
-height: 1px !important;
-background: linear-gradient(90deg, transparent, var(--glass-border), transparent) !important;
-margin: 2rem 0 !important;
+    border: none !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, var(--glass-border), transparent) !important;
+    margin: 2rem 0 !important;
 }
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-.sonic-info-deck-inner {
-padding: 1.5rem;
+    .sonic-info-deck-inner {
+        padding: 1.5rem;
+    }
+    .sonic-info-deck-inner h1 { font-size: 1.5rem !important; }
+    .sonic-info-deck-inner h2 { font-size: 1.3rem !important; }
+    .sonic-info-deck-inner h3 { font-size: 1.1rem !important; }
 }
-.sonic-info-deck-inner h1 { font-size: 1.5rem !important; }
-.sonic-info-deck-inner h2 { font-size: 1.3rem !important; }
-.sonic-info-deck-inner h3 { font-size: 1.1rem !important; }
-}
+
+/* ===== CONTACT GRID ===== */
 .sonic-contact-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-gap: 1rem;
-margin: 1.5rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
 }
+
 .sonic-contact-grid p {
-background: linear-gradient(135deg, rgba(44,131,160,.05), rgba(1,91,102,.05)) !important;
-border: 1px solid var(--glass-border) !important;
-border-radius: 14px !important;
-padding: 1.2rem 1.4rem !important;
-margin: 0 !important;
-transition: all 0.3s !important;
-position: relative;
-overflow: hidden;
+    background: linear-gradient(135deg, rgba(44,131,160,.05), rgba(1,91,102,.05)) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 14px !important;
+    padding: 1.2rem 1.4rem !important;
+    margin: 0 !important;
+    transition: all 0.3s !important;
+    position: relative;
+    overflow: hidden;
 }
+
 .sonic-contact-grid p::before {
-content: '';
-position: absolute;
-top: 0; left: 0;
-width: 4px;
-height: 100%;
-background: linear-gradient(180deg, var(--sonic-neon), var(--sonic-plasma));
-border-radius: 4px 0 0 4px;
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--sonic-neon), var(--sonic-plasma));
+    border-radius: 4px 0 0 4px;
 }
+
 .sonic-contact-grid p:hover {
-transform: translateY(-4px);
-border-color: var(--sonic-neon) !important;
-box-shadow: 0 10px 30px rgba(44,131,160, 0.2);
+    transform: translateY(-4px);
+    border-color: var(--sonic-neon) !important;
+    box-shadow: 0 10px 30px rgba(44,131,160, 0.2);
 }
+
 .sonic-contact-grid p strong {
-display: block !important;
-margin-bottom: 0.5rem !important;
-font-size: 0.85rem !important;
-text-transform: uppercase;
-letter-spacing: 1.5px;
+    display: block !important;
+    margin-bottom: 0.5rem !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
 }
+
+/* ===== HOURS TIMELINE ===== */
 .sonic-hours-timeline {
-display: flex;
-flex-direction: column;
-gap: 0.8rem;
-margin: 1.5rem 0;
-padding-left: 1.5rem;
-border-left: 2px solid var(--glass-border);
-position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--glass-border);
+    position: relative;
 }
+
 .sonic-hours-timeline::before {
-content: '';
-position: absolute;
-left: -2px;
-top: 0;
-width: 2px;
-height: 100%;
-background: linear-gradient(180deg, var(--sonic-neon), var(--sonic-plasma), transparent);
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--sonic-neon), var(--sonic-plasma), transparent);
 }
+
 .sonic-hours-timeline p {
-position: relative;
-padding: 1rem 1.2rem !important;
-background: rgba(0, 0, 0, 0.25) !important;
-border: 1px solid var(--glass-border) !important;
-border-radius: 12px !important;
-margin: 0 !important;
-transition: all 0.3s !important;
+    position: relative;
+    padding: 1rem 1.2rem !important;
+    background: rgba(0, 0, 0, 0.25) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    margin: 0 !important;
+    transition: all 0.3s !important;
 }
+
 .sonic-hours-timeline p::before {
-content: '';
-position: absolute;
-left: -1.9rem;
-top: 50%;
-transform: translateY(-50%);
-width: 14px;
-height: 14px;
-border-radius: 50%;
-background: var(--sonic-bg);
-border: 2px solid var(--sonic-neon);
-box-shadow: 0 0 10px var(--sonic-neon);
+    content: '';
+    position: absolute;
+    left: -1.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--sonic-bg);
+    border: 2px solid var(--sonic-neon);
+    box-shadow: 0 0 10px var(--sonic-neon);
 }
+
 .sonic-hours-timeline p:hover {
-background: rgba(44,131,160, 0.05) !important;
-border-color: var(--sonic-neon) !important;
-transform: translateX(5px);
+    background: rgba(44,131,160, 0.05) !important;
+    border-color: var(--sonic-neon) !important;
+    transform: translateX(5px);
 }
+
 .sonic-hours-timeline p strong {
-display: block !important;
-margin-bottom: 0.4rem !important;
-font-size: 1rem !important;
+    display: block !important;
+    margin-bottom: 0.4rem !important;
+    font-size: 1rem !important;
 }
+
+/* ===== INFO CARD ===== */
 .sonic-info-card {
-background: linear-gradient(135deg, rgba(44,131,160,.05), rgba(255,150,0,.03)) !important;
-border: 1px solid var(--glass-border) !important;
-border-radius: 14px !important;
-padding: 1.5rem !important;
-margin: 1rem 0 !important;
-transition: all 0.3s !important;
+    background: linear-gradient(135deg, rgba(44,131,160,.05), rgba(255,150,0,.03)) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 14px !important;
+    padding: 1.5rem !important;
+    margin: 1rem 0 !important;
+    transition: all 0.3s !important;
 }
+
 .sonic-info-card:hover {
-border-color: var(--sonic-neon) !important;
-box-shadow: 0 10px 30px rgba(44,131,160, 0.15);
+    border-color: var(--sonic-neon) !important;
+    box-shadow: 0 10px 30px rgba(44,131,160, 0.15);
 }
+
 @media (max-width: 768px) {
-.sonic-contact-grid {
-grid-template-columns: 1fr;
+    .sonic-contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .sonic-hours-timeline {
+        padding-left: 1rem;
+    }
+    .sonic-hours-timeline p::before {
+        left: -1.4rem;
+        width: 10px;
+        height: 10px;
+    }
 }
-.sonic-hours-timeline {
-padding-left: 1rem;
-}
-.sonic-hours-timeline p::before {
-left: -1.4rem;
-width: 10px;
-height: 10px;
-}
-}
+
+/* ===== Library Profile ===== */
 .sonic-profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:1.5rem}
 @media (max-width:900px){.sonic-profile-grid{grid-template-columns:1fr}}
 .sonic-profile-card{background:var(--sonic-surface);border:1px solid var(--glass-border);border-left:3px solid var(--sonic-neon);border-radius:16px;padding:1.6rem;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(44,131,160,.08)}
@@ -2053,13 +2415,19 @@ height: 10px;
 .sonic-profile-accred{font-size:1.4rem}
 
 /* --- sonic-particles.css --- */
+/* SONIC PARTICLES — Floating Book Pages (lapisan ambien global) */
 #sonicParticles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
 #sonicParticles.on{opacity:1}
+
+/* JEMBATAN FOOTER: footer dibuat semi-transparan agar partikel global tembus sampai footer.
+   Jika footer terasa kurang pekat, naikkan .78 ke .9 — atau hapus 2 baris ini untuk rollback. */
 body.sonic-theme .sonic-footer{background-image:none;background-color:rgba(255,255,255,.78)}
 body.sonic-theme .sonic-footer-top{background-image:none;background-color:transparent}
+
 @media (prefers-reduced-motion:reduce){#sonicParticles{display:none}}
 
 /* --- sonic-suggest.css --- */
+/* SONIC SUGGEST — dropdown autocomplete glassmorphism */
 .sonic-input-wrap,.sonic-search-box{position:relative}
 .sonic-suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;background:rgba(6,10,20,.97);border:1px solid var(--glass-border);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 30px rgba(44,131,160,.12);backdrop-filter:blur(14px);z-index:60;display:none;max-height:320px;overflow-y:auto;overflow-x:hidden}
 .sonic-suggest.open{display:block;animation:sonicSugIn .18s ease}
@@ -2074,6 +2442,7 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 .sonic-suggest.loading::after{content:'';position:absolute;top:10px;right:12px;width:14px;height:14px;border:2px solid var(--glass-border);border-top-color:var(--sonic-neon);border-radius:50%;animation:sonicSpin .8s linear infinite}
 
 /* --- sonic-result.css --- */
+/* SONIC RESULT — summary bar, stagger, empty state, facet enhancements */
 .sonic-result-bar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:12px;padding:.8rem 1.2rem;margin-bottom:1.4rem;font-size:.85rem;color:var(--sonic-muted);backdrop-filter:blur(10px)}
 .sonic-result-bar b{color:var(--sonic-neon);font-family:'TeX Gyre Adventor','Poppins',sans-serif}
 .sonic-result-bar i{color:var(--sonic-neon);margin-right:.3rem}
@@ -2081,15 +2450,21 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 .sonic-result-q i{color:var(--sonic-plasma)}
 .sonic-rise{animation:sonicRise .5s both}
 @keyframes sonicRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Meta baris kaya di kartu hasil */
 .sonic-list-meta{display:flex;gap:1rem;flex-wrap:wrap;color:var(--sonic-muted);font-size:.78rem;margin:.4rem 0}
 .sonic-list-meta i{color:var(--sonic-neon);margin-right:.3rem}
 .sonic-book-year{font-size:.75rem;color:var(--sonic-muted);margin:-.4rem 0 .8rem}
 .sonic-book-year i{margin-right:.3rem;color:var(--sonic-plasma)}
+
+/* Facet: grup aktif menyala + tombol clear per grup */
 .sonic-facet{position:sticky;top:90px}
 .sonic-facet-group{position:relative;transition:.3s}
 .sonic-facet-group.active{border-color:var(--sonic-neon);box-shadow:0 0 14px rgba(44,131,160,.25)}
 .sonic-facet-clear{position:absolute;top:.4rem;right:.5rem;width:20px;height:20px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(194,42,74,.15);color:var(--sonic-danger);cursor:pointer;line-height:1;font-size:.8rem;padding:0}
 .sonic-facet-clear:hover{background:var(--sonic-danger);color:#fff}
+
+/* Empty state animasi */
 .sonic-empty{text-align:center;padding:4rem 1rem;animation:sonicRise .6s both}
 .sonic-empty svg{width:180px;height:160px;margin-bottom:1.5rem;filter:drop-shadow(0 0 18px rgba(44,131,160,.35))}
 .sonic-empty h3{font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:1.6rem;color:#fff;margin-bottom:.6rem}
@@ -2100,6 +2475,8 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 .sonic-empty .scan{animation:sonicEmptyScan 2.2s linear infinite}
 @keyframes sonicEmptyScan{0%{transform:translateY(-14px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(14px);opacity:0}}
 @media (max-width:900px){.sonic-facet{position:static}}
+
+/* ===== FASE 2: toolbar + saved panel ===== */
 .sonic-result-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap}
 .sonic-view-toggle{display:flex;gap:.4rem}
 .sonic-sort-select{max-width:240px}
@@ -2112,9 +2489,11 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 .sonic-saved-item a i{color:var(--sonic-neon);margin-right:.4rem}
 .sonic-saved-item .sonic-facet-clear{position:static;flex:0 0 auto}
 .sonic-saved-empty{color:var(--sonic-muted);font-size:.85rem}
+/* Sembunyikan debug box core (mode development) agar OPAC bersih */
 .sonic-result-main details{display:none!important}
 
 /* --- sonic-member-dash.css --- */
+/* SONIC MEMBER DASHBOARD — Mission 3 */
 @keyframes sonicRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .sonic-dash{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem;position:relative;z-index:1}
 .sonic-dash-notice{display:flex;align-items:center;gap:1rem;padding:1rem 1.4rem;border-radius:14px;border:1px solid;backdrop-filter:blur(10px);animation:sonicRise .5s both;color:var(--sonic-text)}
@@ -2175,6 +2554,8 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 .sonic-wish-item:hover img{transform:translateY(-4px);border-color:var(--sonic-neon);box-shadow:0 10px 22px rgba(44,131,160,.25)}
 .sonic-wish-item span{display:block;font-size:.68rem;color:var(--sonic-muted);margin-top:.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:900px){.sonic-dash-stats{grid-template-columns:repeat(2,1fr)}.sonic-dash-grid{grid-template-columns:1fr}.sonic-badges{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== BATCH 6: denda, kartu QR, reading quest, wishlist reserve, ekspor ===== */
 .sonic-dash-stats{grid-template-columns:repeat(5,1fr)}
 .sonic-dash-stat.fine i,.sonic-dash-stat.fine .v{color:var(--sonic-danger)}
 .sonic-loan-list{display:flex;flex-direction:column;gap:.7rem}
@@ -2220,6 +2601,8 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 .sonic-qr-modal-id{color:var(--sonic-neon);font-family:'TeX Gyre Adventor','Poppins',sans-serif;font-size:1.1rem;margin-top:1rem;letter-spacing:1px}
 .sonic-qr-modal-hint{color:var(--sonic-muted);font-size:.75rem;margin-top:.5rem}
 @media (max-width:900px){.sonic-dash-stats{grid-template-columns:repeat(2,1fr)}.sonic-holo-qr{width:60px;height:60px;top:.6rem;right:.6rem}}
+
+/* ===== BATCH 6 FIX: QR tidak menimpa statistik, klik tembus overlay, fallback terbaca ===== */
 .sonic-holo-glare,.sonic-holo-scan{pointer-events:none!important}
 .sonic-holo-qr{position:relative!important;top:auto!important;right:auto!important;z-index:2;display:inline-flex;width:76px;height:76px;margin-top:.6rem;color:#000;pointer-events:auto;vertical-align:top}
 .sonic-holo-qr svg{width:100%;height:100%}
@@ -2228,7 +2611,10 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 .sonic-qr-modal{z-index:99999}
 
 /* --- sonic-premium.css --- */
+/* SONIC PREMIUM — Batch 3 (additif; rak riwayat jadi rail snap + medali peringkat) */
 .sonic-viewed-section .sonic-book-author i{color:var(--sonic-neon)}
+
+/* Rak "Terakhir dilihat": rail horizontal snap, scrollbar senada tema */
 #sonicViewedGrid{display:flex;grid-template-columns:none;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1rem;scrollbar-width:thin;scrollbar-color:var(--sonic-neon) rgba(255,255,255,.6)}
 #sonicViewedGrid .sonic-book{flex:0 0 200px;scroll-snap-align:start}
 #sonicViewedGrid::-webkit-scrollbar{height:8px}
@@ -2237,20 +2623,31 @@ body.sonic-theme .sonic-footer-top{background-image:none;background-color:transp
 #sonicViewedGrid::-webkit-scrollbar-thumb:hover{background:var(--sonic-neon)}
 .sonic-viewed-nav{display:inline-flex;gap:.4rem;margin-left:.6rem;vertical-align:middle}
 .sonic-viewed-nav .sonic-mini-btn{width:30px;height:30px;justify-content:center;padding:0}
+
+/* Medali peringkat pengunjung (emas/perak/perunggu) */
 li:nth-child(1) .sonic-visitor-rank{background:linear-gradient(135deg,#ffd700,#ff9500);color:#201400;box-shadow:0 0 14px rgba(255,215,0,.6)}
 li:nth-child(2) .sonic-visitor-rank{background:linear-gradient(135deg,#e8e8e8,#9aa0a6);color:#14161a;box-shadow:0 0 12px rgba(220,220,220,.5)}
 li:nth-child(3) .sonic-visitor-rank{background:linear-gradient(135deg,#cd7f32,#8b5a2b);color:#fff;box-shadow:0 0 12px rgba(205,127,50,.5)}
+
+/* Badge trending & kartu pengunjung */
 .sonic-trend-badge{position:absolute;top:.5rem;left:.5rem;z-index:2;padding:.25rem .6rem;border-radius:20px;background:rgba(255,150,0,.15);border:1px solid var(--sonic-plasma);color:var(--sonic-plasma);font-size:.7rem;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .sonic-visitor-card{position:relative}
 .sonic-visitor-rank{position:absolute;top:.4rem;left:.4rem;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;background:linear-gradient(135deg,var(--sonic-neon),var(--sonic-electric));color:#eef3f6;box-shadow:0 0 12px rgba(44,131,160,.5);z-index:2}
+
+/* Did-you-mean */
 .sonic-dym{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:12px;padding:.8rem 1.1rem;margin-bottom:1.2rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:sonicRise .5s both}
 .sonic-dym-label{color:var(--sonic-neon);font-weight:700;font-size:.9rem}
 .sonic-dym-label i{margin-right:.4rem;color:#ffd700}
 .sonic-dym-chip{font-size:.82rem}
+
 @media (max-width:560px){#sonicViewedGrid .sonic-book{flex-basis:160px}}
 @media (prefers-reduced-motion:reduce){.sonic-dym{animation:none}#sonicViewedGrid{scroll-behavior:auto}}
 
 /* --- sonic-discovery.css --- */
+/* SONIC DISCOVERY — BATCH 5: rich autocomplete, virtual shelf & co-loan rails, year-slider skin.
+   Memakai design system SONIC yang ada (var --sonic-*, kelas .sonic-book) — file lama tak disentuh. */
+
+/* ===== 1. RICH AUTOCOMPLETE (cover + judul + pengarang + tahun) ===== */
 .sonic-suggest-item.rich{align-items:center;gap:.8rem}
 .sonic-suggest-item .s-cover{width:34px;height:48px;object-fit:cover;border-radius:4px;flex:0 0 auto;background:rgba(44,131,160,.08);border:1px solid var(--glass-border)}
 .sonic-suggest-item .s-cover-fallback{width:34px;text-align:center;font-size:1.1rem;color:var(--sonic-neon);flex:0 0 auto}
@@ -2259,6 +2656,8 @@ li:nth-child(3) .sonic-visitor-rank{background:linear-gradient(135deg,#cd7f32,#8
 .sonic-suggest-item .s-meta{font-size:.7rem;color:var(--sonic-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sonic-suggest-all{display:flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-top:1px solid var(--glass-border);color:var(--sonic-neon);font-size:.8rem;font-weight:600;cursor:pointer}
 .sonic-suggest-all:hover{background:rgba(44,131,160,.10)}
+
+/* ===== 2. DISCOVERY SECTIONS (detail) ===== */
 .sonic-discovery-section{margin-top:2.5rem;background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:16px;padding:1.6rem;backdrop-filter:blur(10px)}
 .sonic-discovery-section h5{color:var(--sonic-neon);font-size:1.1rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;font-family:'TeX Gyre Adventor','Poppins',sans-serif}
 .sonic-discovery-sub{color:var(--sonic-muted);font-size:.85rem;margin-bottom:1rem}
@@ -2274,6 +2673,8 @@ li:nth-child(3) .sonic-visitor-rank{background:linear-gradient(135deg,#cd7f32,#8
 .sonic-rail .sonic-book.current{outline:2px solid var(--sonic-neon);outline-offset:3px;border-radius:12px;box-shadow:0 0 25px rgba(44,131,160,.35)}
 .sonic-rail-badge{position:absolute;top:.4rem;left:.4rem;right:.4rem;background:rgba(6,10,20,.92);border:1px solid var(--sonic-neon);color:var(--sonic-neon);font-size:.62rem;font-weight:700;letter-spacing:.5px;padding:.25rem .45rem;border-radius:8px;text-align:center;z-index:2}
 .sonic-shelf-more{margin-top:.6rem;display:inline-flex}
+
+/* ===== 3. YEAR-RANGE SLIDER (ion.rangeSlider skin neon) ===== */
 .sonic-year-group{margin-top:.2rem}
 .sonic-year-group .irs{font-family:inherit}
 .sonic-year-group .irs--flat .irs-line{background:rgba(44,131,160,.15);border-radius:4px}
@@ -2289,6 +2690,8 @@ li:nth-child(3) .sonic-visitor-rank{background:linear-gradient(135deg,#cd7f32,#8
 .sonic-year-group .irs--flat .irs-single:before{border-top-color:var(--sonic-neon)}
 .sonic-year-group .irs--flat .irs-grid-text{color:var(--sonic-muted);font-size:.6rem}
 .sonic-year-group .irs--flat .irs-grid-pol{background:rgba(44,131,160,.25)}
+
+/* ===== GUARDS ===== */
 @media (max-width:768px){
 .sonic-rail .sonic-book{flex:0 0 128px}
 .sonic-rail .sonic-book-cover{height:180px}
@@ -2300,6 +2703,8 @@ li:nth-child(3) .sonic-visitor-rank{background:linear-gradient(135deg,#cd7f32,#8
 }
 
 /* --- sonic-platform.css --- */
+/* SONIC PLATFORM — BATCH 8: light theme, a11y, font-scale, breadcrumb, stats */
+/* ===== LIGHT THEME (override variabel + selektor hardcoded) ===== */
 html[data-theme="light"]{--sonic-bg:#f3f6f8;--sonic-bg-2:#ffffff;--sonic-surface:rgba(255,255,255,.92);--sonic-neon:#2c83a0;--sonic-neon-2:#1f6f8b;--sonic-electric:#015b66;--sonic-plasma:#ff9600;--sonic-text:#24353b;--sonic-muted:#7a7a7a;--sonic-success:#24712d;--sonic-danger:#c22a4a;--glass-blur:12px;--glass-border:rgba(44,131,160,.25)}
 html[data-theme="light"] body.sonic-theme{background:linear-gradient(180deg,#f7fafc,#e6edf3);color:var(--sonic-text)}
 html[data-theme="light"] body.sonic-theme::before{opacity:.15}
@@ -2309,21 +2714,26 @@ html[data-theme="light"] .sonic-donut-hole{background:#fff}
 html[data-theme="light"] ::-webkit-scrollbar-track{background:#dfe7ee}
 html[data-theme="light"] .sonic-btn{color:#fff}
 html[data-theme="light"] .sonic-tag.active,html[data-theme="light"] .sonic-mini-btn:hover{color:#fff}
+/* ===== SKIP LINK ===== */
 .sonic-skip-link{position:absolute;left:-9999px;top:0;z-index:100000;background:var(--sonic-neon);color:#000;padding:.7rem 1.2rem;border-radius:0 0 10px 0;font-weight:700;text-decoration:none}
 .sonic-skip-link:focus{left:0}
+/* ===== FOCUS & MOTION ===== */
 .sonic-theme a:focus-visible,.sonic-theme button:focus-visible,.sonic-theme input:focus-visible,.sonic-theme select:focus-visible,.sonic-theme textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sonic-neon);outline-offset:2px;border-radius:4px}
 #sonicMain:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.sonic-theme *,.sonic-theme *::before,.sonic-theme *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ===== A11Y / THEME TOOLBAR ===== */
 .sonic-a11y-bar{display:flex;align-items:center;gap:.3rem}
 .sonic-a11y-btn{background:rgba(44,131,160,.1);border:1px solid var(--glass-border);color:var(--sonic-text);border-radius:8px;min-width:32px;height:32px;padding:0 .5rem;cursor:pointer;font-weight:700;font-size:.75rem;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
 .sonic-a11y-btn:hover{background:var(--sonic-neon);color:#000;border-color:var(--sonic-neon)}
 html[data-theme="light"] .sonic-a11y-btn:hover{color:#fff}
+/* ===== BREADCRUMB ===== */
 .sonic-breadcrumb{margin-bottom:1rem}
 .sonic-breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;font-size:.8rem;color:var(--sonic-muted)}
 .sonic-breadcrumb li+li::before{content:'›';margin-right:.4rem;color:var(--sonic-muted)}
 .sonic-breadcrumb a{color:var(--sonic-neon);text-decoration:none}
 .sonic-breadcrumb a:hover{text-decoration:underline}
 .sonic-breadcrumb [aria-current="page"]{color:var(--sonic-text)}
+/* ===== STATS PAGE ===== */
 .sonic-stats-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin:1.5rem 0}
 .sonic-stat-card{background:var(--sonic-surface);border:1px solid var(--glass-border);border-radius:16px;padding:1.2rem;text-align:center;backdrop-filter:blur(10px)}
 .sonic-stat-card i{font-size:1.3rem;color:var(--sonic-neon);margin-bottom:.5rem}
@@ -2349,6 +2759,7 @@ html[data-theme="light"] .sonic-bar-row .track{background:rgba(0,0,0,.08)}
 .sonic-stats-list.visitors b{margin-left:auto;color:var(--sonic-neon)}
 @media (max-width:1000px){.sonic-stats-cards{grid-template-columns:repeat(3,1fr)}.sonic-stats-grid,.sonic-stats-grid.three{grid-template-columns:1fr}}
 @media (max-width:600px){.sonic-stats-cards{grid-template-columns:repeat(2,1fr)}}
+/* ===== BATCH 8 FIX v2: navbar lega & anti tumpang-tindih ===== */
 .sonic-navbar-inner{display:flex;align-items:center;gap:1.2rem;flex-wrap:nowrap}
 .sonic-brand{flex:0 0 auto;display:flex;align-items:center;gap:.6rem;min-width:0;max-width:none}
 .sonic-brand img{height:38px;width:auto;object-fit:contain;flex:0 0 auto}
@@ -2361,34 +2772,38 @@ html[data-theme="light"] .sonic-bar-row .track{background:rgba(0,0,0,.08)}
 @media (max-width:1200px){.sonic-brand{max-width:none}.sonic-brand-text h1{max-width:200px}.sonic-brand-text h2{max-width:190px;font-size:.66rem}}
 html[data-theme="dark"]{--sonic-bg:#0c1a20;--sonic-bg-2:#10242d;--sonic-surface:rgba(14,30,38,.72);--sonic-neon:#4db6d6;--sonic-neon-2:#2c83a0;--sonic-electric:#1f6f8b;--sonic-plasma:#ff9600;--sonic-text:#e9f3f6;--sonic-muted:#8fa3ad;--sonic-success:#2fbf71;--sonic-danger:#ff5470;--glass-blur:20px;--glass-border:rgba(77,182,214,.28)}
 
+
 /* --- sonic-print.css --- */
+/* SONIC PRINT — F4: stylesheet cetak bersih untuk detail & dashboard member */
 @media print {
-.sonic-navbar,.sonic-footer,.sonic-hero,.sonic-slider,#sonicBoot,#sonicParticles,
-.sonic-detail-actions,.sonic-detail-tabs,.sonic-a11y-bar,.sonic-skip-link,
-.sonic-modal,.sonic-adv-modal,.sonic-facet,.sonic-result-toolbar,.sonic-saved-panel,
-.sonic-export-btns,.sonic-loan-tools,.sonic-quest-set,.sonic-copy-call,
-.sonic-book-3d-container,.sonic-heart-burst,.sonic-copy-toast,.sonic-progress,
-.sonic-view-toggle,.sonic-result-tools,.sonic-facet-toggle,.sonic-review-form,
-.sonic-review-actions,.sonic-wish-reserve,.sonic-wish-reserved,.sonic-qr-modal,
-.sonic-slider-arrow,.sonic-slider-dots,.sonic-scroll-cue,.sonic-voice-btn,
-.sonic-detail-sidebar{display:none!important}
-body.sonic-theme{background:#fff!important;color:#000!important}
-body.sonic-theme::before,body.sonic-theme::after{display:none!important}
-.sonic-tab-panel{display:block!important;page-break-inside:avoid}
-.sonic-detail-revolution{display:block}
-a{color:#000!important;text-decoration:none}
-.sonic-info-block,.sonic-dash-card,.sonic-citation-card{border:1px solid #999!important;background:#fff!important;page-break-inside:avoid}
-.sonic-citation-card{margin:.4rem 0;padding:.5rem}
-*{text-shadow:none!important;box-shadow:none!important;animation:none!important;transition:none!important}
+  .sonic-navbar,.sonic-footer,.sonic-hero,.sonic-slider,#sonicBoot,#sonicParticles,
+  .sonic-detail-actions,.sonic-detail-tabs,.sonic-a11y-bar,.sonic-skip-link,
+  .sonic-modal,.sonic-adv-modal,.sonic-facet,.sonic-result-toolbar,.sonic-saved-panel,
+  .sonic-export-btns,.sonic-loan-tools,.sonic-quest-set,.sonic-copy-call,
+  .sonic-book-3d-container,.sonic-heart-burst,.sonic-copy-toast,.sonic-progress,
+  .sonic-view-toggle,.sonic-result-tools,.sonic-facet-toggle,.sonic-review-form,
+  .sonic-review-actions,.sonic-wish-reserve,.sonic-wish-reserved,.sonic-qr-modal,
+  .sonic-slider-arrow,.sonic-slider-dots,.sonic-scroll-cue,.sonic-voice-btn,
+  .sonic-detail-sidebar{display:none!important}
+  body.sonic-theme{background:#fff!important;color:#000!important}
+  body.sonic-theme::before,body.sonic-theme::after{display:none!important}
+  .sonic-tab-panel{display:block!important;page-break-inside:avoid}
+  .sonic-detail-revolution{display:block}
+  a{color:#000!important;text-decoration:none}
+  .sonic-info-block,.sonic-dash-card,.sonic-citation-card{border:1px solid #999!important;background:#fff!important;page-break-inside:avoid}
+  .sonic-citation-card{margin:.4rem 0;padding:.5rem}
+  *{text-shadow:none!important;box-shadow:none!important;animation:none!important;transition:none!important}
 }
 
 /* --- sonic-scholar.css --- */
+/* SONIC SCHOLAR PACK — BATCH 11 (additif; memakai token sonic-base.css) */
 .sonic-scholar-dock{position:fixed;left:16px;bottom:16px;z-index:9990;display:flex;gap:8px;padding:8px;border-radius:999px;background:var(--sonic-surface);border:1px solid var(--glass-border);backdrop-filter:blur(var(--glass-blur));box-shadow:0 8px 30px rgba(0,0,0,.45)}
 .sonic-scholar-dock-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);background:rgba(44,131,160,.08);color:var(--sonic-neon);font-size:1.05rem;cursor:pointer;transition:.18s}
 .sonic-scholar-dock-btn:hover{background:rgba(44,131,160,.2);box-shadow:0 0 16px rgba(44,131,160,.4);transform:translateY(-2px)}
 .sonic-schelf-badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--sonic-plasma);color:#fff;font-size:.68rem;font-weight:800;display:grid;place-items:center;font-family:'Roboto',sans-serif}
 .sonic-scan-inline{width:38px;height:38px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(44,131,160,.08);color:var(--sonic-neon);cursor:pointer;flex:none}
 .sonic-scan-inline:hover{background:rgba(44,131,160,.2)}
+/* rak */
 .sonic-schelf-tools{display:flex;gap:.6rem;margin-bottom:.8rem}
 .sonic-schelf-q{flex:1;background:rgba(44,131,160,.05);border:1px solid var(--glass-border);border-radius:10px;color:var(--sonic-text);padding:.55rem .8rem;font:inherit;outline:none}
 .sonic-schelf-q:focus{border-color:var(--sonic-neon)}
@@ -2408,6 +2823,7 @@ a{color:#000!important;text-decoration:none}
 .sonic-schelf-acts{display:flex;flex-direction:column;gap:4px}
 .sonic-schelf-empty{color:var(--sonic-muted);font-style:italic;padding:1.2rem;text-align:center}
 .sonic-schelf-foot{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--glass-border)}
+/* bandingkan */
 .sonic-cmp-add{position:relative;margin-bottom:.9rem}
 .sonic-cmp-q{width:100%;background:rgba(44,131,160,.05);border:1px solid var(--glass-border);border-radius:10px;color:var(--sonic-text);padding:.55rem .8rem;font:inherit;outline:none}
 .sonic-cmp-sug{display:flex;flex-direction:column;gap:4px;margin-top:6px}
@@ -2419,33 +2835,42 @@ a{color:#000!important;text-decoration:none}
 .sonic-cmp-table th,.sonic-cmp-table td{border:1px solid var(--glass-border);padding:.5rem .6rem;vertical-align:top;color:var(--sonic-text);min-width:150px}
 .sonic-cmp-lbl{color:var(--sonic-neon);font-weight:700;white-space:nowrap;min-width:110px!important}
 .sonic-cmp-cover{width:90px;height:124px;object-fit:cover;border-radius:8px}
+/* tts */
 .sonic-tts-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
 .sonic-tts-status{color:var(--sonic-muted);font-size:.78rem}
 .sonic-tts-rate{width:auto;padding:.3rem .5rem}
+/* scan */
 .sonic-scan-wrap{display:flex;flex-direction:column;gap:.8rem}
 .sonic-scan-reader{width:100%;max-width:420px;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid var(--glass-border);background:#000;min-height:60px}
 .sonic-scan-status{color:var(--sonic-muted);font-size:.82rem;text-align:center}
 .sonic-scan-manual{display:flex;gap:.6rem}
 .sonic-scan-manual input{flex:1}
+/* tema terang mengikuti platform */
 html[data-theme="light"] .sonic-scholar-dock{background:rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.15)}
 html[data-theme="light"] .sonic-schelf-row:hover,html[data-theme="light"] .sonic-cmp-sug-item{background:rgba(0,150,199,.07)}
 @media (max-width:720px){.sonic-scholar-dock{left:10px;bottom:10px}.sonic-schelf-row{grid-template-columns:18px 38px 1fr}.sonic-schelf-acts{flex-direction:row;grid-column:1/-1}}
 @media print{.sonic-scholar-dock{display:none!important}}
 @media (prefers-reduced-motion:reduce){.sonic-scholar-dock-btn{transition:none}}
+
+/* ===== BATCH 11 FIX-UI v2 — posisi dock DETERMINISTIK (CSS, tidak bergantung JS/bundle) ===== */
 .sonic-scholar-dock{
-bottom:86px !important;
-transition:bottom .2s ease, opacity .2s ease;
+  bottom:86px !important;
+  transition:bottom .2s ease, opacity .2s ease;
 }
+/* Widget Tanya Pustakawan mati / tidak ada di DOM → dock turun ke dasar */
 body:not(:has(#sonicAskFab)) .sonic-scholar-dock{ bottom:16px !important; }
+/* Panel pustakawan terbuka → dock mengalah (fade + nonaktif) */
 body:has(#sonicAskFab[aria-expanded="true"]) .sonic-scholar-dock{
-opacity:0 !important; pointer-events:none !important;
+  opacity:0 !important; pointer-events:none !important;
 }
 @media (max-width:720px){
-.sonic-scholar-dock{ bottom:80px !important; left:10px; }
-body:not(:has(#sonicAskFab)) .sonic-scholar-dock{ bottom:10px !important; }
+  .sonic-scholar-dock{ bottom:80px !important; left:10px; }
+  body:not(:has(#sonicAskFab)) .sonic-scholar-dock{ bottom:10px !important; }
 }
 
 /* --- sonic-plus.css --- */
+/* SONIC PLUS PACK — BATCH 13 (additif; token sonic-base.css) */
+/* switch */
 .sonic-switch{position:relative;width:38px;height:21px;flex:none;display:inline-block}
 .sonic-switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:1}
 .sonic-switch i{position:absolute;inset:0;border-radius:99px;background:var(--glass-border);transition:.18s}
@@ -2454,15 +2879,18 @@ body:not(:has(#sonicAskFab)) .sonic-scholar-dock{ bottom:10px !important; }
 .sonic-switch input:checked+i::after{transform:translateX(17px)}
 .sonic-acc-list{display:flex;flex-direction:column;gap:.6rem}
 .sonic-acc-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem .8rem;border:1px solid var(--glass-border);border-radius:10px;color:var(--sonic-text);cursor:pointer}
+/* reading ruler */
 .sonic-ruler-top,.sonic-ruler-bot{position:fixed;left:0;right:0;z-index:9998;pointer-events:none;background:rgba(0,0,0,.55)}
 .sonic-ruler-top{top:0;height:0}
 .sonic-ruler-bot{top:100%;bottom:0}
+/* access modes */
 body.sonic-acc-dys p,body.sonic-acc-dys li,body.sonic-acc-dys td,body.sonic-acc-dys a,body.sonic-acc-dys span{letter-spacing:.03em;word-spacing:.12em;line-height:1.9}
 body.sonic-acc-links a{text-decoration:underline}
 body.sonic-acc-hc{background:#000!important;color:#fff!important}
 body.sonic-acc-hc .sonic-footer,body.sonic-acc-hc .sonic-stat-card,body.sonic-acc-hc .sonic-search-box{background:#000!important;border-color:#fff!important}
 body.sonic-acc-hc a{color:#ff0!important;text-decoration:underline}
 body.sonic-acc-focus .sonic-footer-grid-bg,body.sonic-acc-focus .sonic-particles,body.sonic-acc-focus canvas,body.sonic-acc-focus .sonic-walk-track{display:none!important}
+/* print kit preview */
 .pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .pk-preview{border:1px dashed var(--glass-border);border-radius:10px;padding:.8rem;margin:.5rem 0;background:#fff;color:#111;overflow:auto}
 .pk-label{background:#fff;color:#000;border:1px solid #000;padding:3mm;font-family:Arial,sans-serif;max-width:76mm}
@@ -2473,6 +2901,7 @@ body.sonic-acc-focus .sonic-footer-grid-bg,body.sonic-acc-focus .sonic-particles
 .pk-lib{font-size:6pt}
 .pk-card{background:#fff;color:#000;border:1px solid #000;padding:3mm;font-family:Georgia,serif;font-size:9pt}
 .pk-card-call{font-weight:700;margin-bottom:2mm}
+/* quiz */
 .qz-head{display:flex;justify-content:space-between;color:var(--sonic-muted);font-size:.85rem;margin-bottom:.6rem}
 .qz-q{color:var(--sonic-text);font-weight:600;margin-bottom:.8rem}
 .qz-opts{display:flex;flex-direction:column;gap:.5rem}
@@ -2491,6 +2920,8 @@ body.sonic-acc-focus .sonic-footer-grid-bg,body.sonic-acc-focus .sonic-particles
 @media (prefers-reduced-motion:reduce){.sonic-switch i,.sonic-switch i::after{transition:none}}
 
 /* --- sonic-guide.css --- */
+/* SONIC GUIDE — BATCH 14: tur panduan spotlight (additif).
+   Layer: di atas navbar (1000) & dock scholar (9990), di bawah modal plus (9998). */
 .sonic-guide-ring{position:fixed;z-index:9994;border:2px solid var(--sonic-neon,#2c83a0);border-radius:12px;pointer-events:none;box-shadow:0 0 0 9999px rgba(4,20,26,.72),0 0 18px rgba(44,131,160,.55);transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease}
 html[data-theme="light"] .sonic-guide-ring{box-shadow:0 0 0 9999px rgba(16,42,52,.55),0 0 18px rgba(44,131,160,.45)}
 .sonic-guide-card{position:fixed;z-index:9996;max-width:340px;background:var(--sonic-bg-2,#0b1e26);color:var(--sonic-text,#eaf6f7);border:1px solid var(--glass-border,rgba(44,131,160,.35));border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;outline:none;font-size:.86rem}
@@ -2516,3 +2947,93 @@ html:not([data-theme="light"]) .sonic-guide-card .sg-body{color:#d9eef2}
 @media (max-width:639px){.sonic-guide-card{max-width:none}}
 @media (prefers-reduced-motion:reduce){.sonic-guide-ring{transition:none}.sonic-guide-card .sg-btn{transition:none}}
 @media print{.sonic-guide-ring,.sonic-guide-card{display:none!important}}
+
+/* --- sonic-luxe.css --- */
+/* SONIC LUXE — BATCH 15: lapisan mewah-premium (additif, scoped html.sl-on).
+   Tidak menimpa mesin lama: aurora pakai div khusus (bukan pseudo body),
+   sheen pakai elemen sisipan (bukan ::after kartu), reveal hanya seksi tanpa animasi bawaan. */
+html.sl-on{--sl-gold:#d9b45b;--sl-gold-2:#f4e3b2;--sl-ink:rgba(4,20,26,.72)}
+html.sl-on ::selection{background:var(--sonic-neon,#2c83a0);color:#fff}
+html.sl-on :focus-visible{outline:2px solid var(--sl-gold);outline-offset:2px;border-radius:4px}
+
+/* Scrollbar khas SONIC */
+html.sl-on ::-webkit-scrollbar{width:10px;height:10px}
+html.sl-on ::-webkit-scrollbar-track{background:var(--sonic-bg-2,#0b1e26)}
+html.sl-on ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sonic-neon,#2c83a0),var(--sonic-electric,#015b66));border-radius:8px;border:2px solid var(--sonic-bg-2,#0b1e26)}
+html.sl-on ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--sl-gold),var(--sonic-plasma,#ff9600))}
+html.sl-on *{scrollbar-color:var(--sonic-neon,#2c83a0) var(--sonic-bg-2,#0b1e26);scrollbar-width:thin}
+
+/* Aurora latar (di belakang konten, tidak menyentuh body::before bawaan) */
+.sl-aurora{position:fixed;inset:-18%;z-index:-1;pointer-events:none;filter:blur(64px);opacity:.5}
+html[data-theme="light"].sl-on .sl-aurora{opacity:.3}
+.sl-aurora i{position:absolute;display:block;width:44vmax;height:44vmax;border-radius:50%}
+.sl-aurora i:nth-child(1){left:-8%;top:-12%;background:radial-gradient(circle,rgba(44,131,160,.55),transparent 62%)}
+.sl-aurora i:nth-child(2){right:-10%;top:18%;background:radial-gradient(circle,rgba(1,91,102,.5),transparent 62%)}
+.sl-aurora i:nth-child(3){left:22%;bottom:-16%;background:radial-gradient(circle,rgba(255,150,0,.28),transparent 62%)}
+html.sl-on.sl-motion .sl-aurora i{animation:slDrift 26s ease-in-out infinite alternate}
+html.sl-on.sl-motion .sl-aurora i:nth-child(2){animation-duration:34s;animation-delay:-8s}
+html.sl-on.sl-motion .sl-aurora i:nth-child(3){animation-duration:42s;animation-delay:-16s}
+@keyframes slDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,-4vmax,0) scale(1.14)}}
+
+/* Kartu buku: tilt halus + kilau emas melintas */
+html.sl-on.sl-motion .sonic-book{transition:transform .22s ease,box-shadow .22s ease;will-change:transform}
+html.sl-on.sl-motion .sonic-book:hover{transform:translateY(-6px) rotateX(var(--sl-rx,0deg)) rotateY(var(--sl-ry,0deg));box-shadow:0 18px 44px rgba(1,91,102,.28)}
+html.sl-on .sonic-book-cover{position:relative}
+.sl-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(244,227,178,.34) 50%,transparent 62%);transform:translateX(-130%)}
+html.sl-on.sl-motion .sonic-book:hover .sl-sheen{transition:transform .7s ease;transform:translateX(130%)}
+
+/* Skeleton sampul sampai gambar siap */
+html.sl-on .sonic-book-cover.sl-loading{background:linear-gradient(100deg,rgba(127,163,173,.14) 30%,rgba(244,227,178,.22) 50%,rgba(127,163,173,.14) 70%);background-size:220% 100%}
+html.sl-on.sl-motion .sonic-book-cover.sl-loading{animation:slShimmer 1.3s linear infinite}
+html.sl-on .sonic-book-cover.sl-loading img{opacity:0}
+html.sl-on .sonic-book-cover img{transition:opacity .45s ease}
+@keyframes slShimmer{from{background-position:200% 0}to{background-position:-20% 0}}
+
+/* Reveal seksi (hanya yang belum punya animasi bawaan; no-JS aman) */
+html.sl-on.sl-motion.sl-js .sl-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.sl-on.sl-motion.sl-js .sl-reveal.sl-in{opacity:1;transform:none}
+
+/* Tombol: magnetik + riak */
+html.sl-on.sl-motion .sl-magnet{transition:transform .16s ease}
+.sl-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(244,227,178,.5),rgba(44,131,160,.25) 70%);transform:scale(0);animation:slRipple .55s ease-out forwards;z-index:3}
+@keyframes slRipple{to{transform:scale(3.2);opacity:0}}
+
+/* Navbar berbayang saat menggulung */
+html.sl-on #sonicNavbar.sl-scrolled{box-shadow:0 12px 34px rgba(1,20,26,.22)}
+html[data-theme="light"].sl-on #sonicNavbar.sl-scrolled{box-shadow:0 12px 30px rgba(10,60,70,.14)}
+
+/* Kaca premium untuk toast & terminal modal (hanya kulit, mesin tetap) */
+html.sl-on #toast-container>.toast{background:var(--sonic-surface,rgba(255,255,255,.92))!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border,rgba(44,131,160,.3));box-shadow:0 14px 40px rgba(1,20,26,.3);border-radius:12px}
+html.sl-on .sonic-terminal{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.sl-on .sonic-tag,html.sl-on .sonic-badge{border-color:var(--glass-border,rgba(44,131,160,.35))}
+html.sl-on .sonic-trend-badge{box-shadow:0 0 0 1px rgba(217,180,91,.5),0 6px 18px rgba(255,150,0,.3)}
+
+/* Gerak halus untuk tautan footer */
+html.sl-on .sonic-footer-links a{transition:color .18s ease,transform .18s ease}
+html.sl-on.sl-motion .sonic-footer-links a:hover{transform:translateX(3px)}
+
+@media (prefers-reduced-motion:reduce){
+  html.sl-on .sl-aurora i,html.sl-on .sonic-book-cover.sl-loading{animation:none!important}
+  html.sl-on .sonic-book,html.sl-on .sl-sheen,html.sl-on .sl-magnet{transition:none!important}
+  html.sl-on.sl-js .sl-reveal{opacity:1;transform:none}
+}
+@media print{.sl-aurora,.sl-sheen,.sl-ripple{display:none!important}}
+
+/* --- sonic-pocket.css --- */
+/* SONIC SAKU (POCKET OFFLINE) — BATCH 15. Tombol detail + rail luring di beranda. */
+.spk-btn{display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:800;letter-spacing:.04em;color:var(--sonic-neon,#2c83a0);background:var(--sonic-surface,rgba(255,255,255,.9));border:1px solid var(--glass-border,rgba(44,131,160,.4));border-radius:999px;padding:.45rem .95rem;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;vertical-align:middle}
+.spk-btn:hover{box-shadow:0 6px 18px rgba(1,91,102,.22)}
+.spk-btn[aria-pressed="true"]{background:linear-gradient(120deg,var(--sonic-electric,#015b66),var(--sonic-neon,#2c83a0));color:#fff;border-color:transparent}
+.spk-btn[disabled]{opacity:.6;cursor:wait}
+.spk-btn i{font-size:.9em}
+.spk-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+#sonicPocketSection .spk-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#sonicPocketSection .spk-count{font-size:.7rem;font-weight:800;color:var(--sl-gold,#d9b45b);border:1px solid rgba(217,180,91,.5);border-radius:999px;padding:.16rem .6rem}
+.spk-card{position:relative}
+.spk-remove{position:absolute;top:.45rem;right:.45rem;z-index:4;width:26px;height:26px;border-radius:50%;border:1px solid var(--glass-border,rgba(44,131,160,.4));background:var(--sonic-surface,rgba(255,255,255,.92));color:var(--sonic-danger,#c22a4a);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;opacity:0;transition:opacity .18s}
+.spk-card:hover .spk-remove,.spk-remove:focus-visible{opacity:1}
+.spk-off{position:absolute;left:.45rem;bottom:.45rem;z-index:4;font-size:.62rem;font-weight:800;letter-spacing:.08em;color:#fff;background:rgba(1,91,102,.85);border-radius:999px;padding:.14rem .55rem;display:none}
+html.spk-offline .spk-off{display:inline-flex}
+.spk-empty{font-size:.8rem;color:var(--sonic-muted,#7a7a7a)}
+@media (prefers-reduced-motion:reduce){.spk-btn,.spk-remove{transition:none}}
+@media print{.spk-btn,.spk-remove,.spk-off{display:none!important}}

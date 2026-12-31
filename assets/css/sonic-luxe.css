@@ -1,0 +1,69 @@
+/* SONIC LUXE — BATCH 15: lapisan mewah-premium (additif, scoped html.sl-on).
+   Tidak menimpa mesin lama: aurora pakai div khusus (bukan pseudo body),
+   sheen pakai elemen sisipan (bukan ::after kartu), reveal hanya seksi tanpa animasi bawaan. */
+html.sl-on{--sl-gold:#d9b45b;--sl-gold-2:#f4e3b2;--sl-ink:rgba(4,20,26,.72)}
+html.sl-on ::selection{background:var(--sonic-neon,#2c83a0);color:#fff}
+html.sl-on :focus-visible{outline:2px solid var(--sl-gold);outline-offset:2px;border-radius:4px}
+
+/* Scrollbar khas SONIC */
+html.sl-on ::-webkit-scrollbar{width:10px;height:10px}
+html.sl-on ::-webkit-scrollbar-track{background:var(--sonic-bg-2,#0b1e26)}
+html.sl-on ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sonic-neon,#2c83a0),var(--sonic-electric,#015b66));border-radius:8px;border:2px solid var(--sonic-bg-2,#0b1e26)}
+html.sl-on ::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--sl-gold),var(--sonic-plasma,#ff9600))}
+html.sl-on *{scrollbar-color:var(--sonic-neon,#2c83a0) var(--sonic-bg-2,#0b1e26);scrollbar-width:thin}
+
+/* Aurora latar (di belakang konten, tidak menyentuh body::before bawaan) */
+.sl-aurora{position:fixed;inset:-18%;z-index:-1;pointer-events:none;filter:blur(64px);opacity:.5}
+html[data-theme="light"].sl-on .sl-aurora{opacity:.3}
+.sl-aurora i{position:absolute;display:block;width:44vmax;height:44vmax;border-radius:50%}
+.sl-aurora i:nth-child(1){left:-8%;top:-12%;background:radial-gradient(circle,rgba(44,131,160,.55),transparent 62%)}
+.sl-aurora i:nth-child(2){right:-10%;top:18%;background:radial-gradient(circle,rgba(1,91,102,.5),transparent 62%)}
+.sl-aurora i:nth-child(3){left:22%;bottom:-16%;background:radial-gradient(circle,rgba(255,150,0,.28),transparent 62%)}
+html.sl-on.sl-motion .sl-aurora i{animation:slDrift 26s ease-in-out infinite alternate}
+html.sl-on.sl-motion .sl-aurora i:nth-child(2){animation-duration:34s;animation-delay:-8s}
+html.sl-on.sl-motion .sl-aurora i:nth-child(3){animation-duration:42s;animation-delay:-16s}
+@keyframes slDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,-4vmax,0) scale(1.14)}}
+
+/* Kartu buku: tilt halus + kilau emas melintas */
+html.sl-on.sl-motion .sonic-book{transition:transform .22s ease,box-shadow .22s ease;will-change:transform}
+html.sl-on.sl-motion .sonic-book:hover{transform:translateY(-6px) rotateX(var(--sl-rx,0deg)) rotateY(var(--sl-ry,0deg));box-shadow:0 18px 44px rgba(1,91,102,.28)}
+html.sl-on .sonic-book-cover{position:relative}
+.sl-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(244,227,178,.34) 50%,transparent 62%);transform:translateX(-130%)}
+html.sl-on.sl-motion .sonic-book:hover .sl-sheen{transition:transform .7s ease;transform:translateX(130%)}
+
+/* Skeleton sampul sampai gambar siap */
+html.sl-on .sonic-book-cover.sl-loading{background:linear-gradient(100deg,rgba(127,163,173,.14) 30%,rgba(244,227,178,.22) 50%,rgba(127,163,173,.14) 70%);background-size:220% 100%}
+html.sl-on.sl-motion .sonic-book-cover.sl-loading{animation:slShimmer 1.3s linear infinite}
+html.sl-on .sonic-book-cover.sl-loading img{opacity:0}
+html.sl-on .sonic-book-cover img{transition:opacity .45s ease}
+@keyframes slShimmer{from{background-position:200% 0}to{background-position:-20% 0}}
+
+/* Reveal seksi (hanya yang belum punya animasi bawaan; no-JS aman) */
+html.sl-on.sl-motion.sl-js .sl-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.sl-on.sl-motion.sl-js .sl-reveal.sl-in{opacity:1;transform:none}
+
+/* Tombol: magnetik + riak */
+html.sl-on.sl-motion .sl-magnet{transition:transform .16s ease}
+.sl-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(244,227,178,.5),rgba(44,131,160,.25) 70%);transform:scale(0);animation:slRipple .55s ease-out forwards;z-index:3}
+@keyframes slRipple{to{transform:scale(3.2);opacity:0}}
+
+/* Navbar berbayang saat menggulung */
+html.sl-on #sonicNavbar.sl-scrolled{box-shadow:0 12px 34px rgba(1,20,26,.22)}
+html[data-theme="light"].sl-on #sonicNavbar.sl-scrolled{box-shadow:0 12px 30px rgba(10,60,70,.14)}
+
+/* Kaca premium untuk toast & terminal modal (hanya kulit, mesin tetap) */
+html.sl-on #toast-container>.toast{background:var(--sonic-surface,rgba(255,255,255,.92))!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border,rgba(44,131,160,.3));box-shadow:0 14px 40px rgba(1,20,26,.3);border-radius:12px}
+html.sl-on .sonic-terminal{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.sl-on .sonic-tag,html.sl-on .sonic-badge{border-color:var(--glass-border,rgba(44,131,160,.35))}
+html.sl-on .sonic-trend-badge{box-shadow:0 0 0 1px rgba(217,180,91,.5),0 6px 18px rgba(255,150,0,.3)}
+
+/* Gerak halus untuk tautan footer */
+html.sl-on .sonic-footer-links a{transition:color .18s ease,transform .18s ease}
+html.sl-on.sl-motion .sonic-footer-links a:hover{transform:translateX(3px)}
+
+@media (prefers-reduced-motion:reduce){
+  html.sl-on .sl-aurora i,html.sl-on .sonic-book-cover.sl-loading{animation:none!important}
+  html.sl-on .sonic-book,html.sl-on .sl-sheen,html.sl-on .sl-magnet{transition:none!important}
+  html.sl-on.sl-js .sl-reveal{opacity:1;transform:none}
+}
+@media print{.sl-aurora,.sl-sheen,.sl-ripple{display:none!important}}

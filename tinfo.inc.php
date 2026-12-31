@@ -114,6 +114,11 @@ $sonic_defaults = [
     'sonic_hours_note' => '',
     'sonic_guide' => 1,
     'sonic_guide_auto' => 1,
+    'sonic_autobundle' => 1,
+    'sonic_luxe' => 1,
+    'sonic_luxe_motion' => 1,
+    'sonic_pocket' => 1,
+    'sonic_pocket_max' => 24,
 ];
 foreach ($sonic_defaults as $k => $v) {
     if (!isset($sysconf['template'][$k])) $sysconf['template'][$k] = $v;
@@ -220,6 +225,11 @@ $sysconf['template']['option'][basename(__DIR__)] = [
     'hoursnote' => ['dbfield'=>'sonic_hours_note','label'=>'Hours: catatan (mis. jam khusus Ramadan / pengumuman)','type'=>'text','default'=>'','width'=>80,'max'=>200],
     'guide'     => ['dbfield'=>'sonic_guide','label'=>'Guide: tur panduan fitur (spotlight interaktif)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
     'guideauto' => ['dbfield'=>'sonic_guide_auto','label'=>'Guide: mulai otomatis sekali di kunjungan pertama beranda','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'autobundle' => ['dbfield'=>'sonic_autobundle','label'=>'Platform: AutoBundle (bundle CSS/JS membangun sendiri saat file berubah — tanpa terminal)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'luxe'      => ['dbfield'=>'sonic_luxe','label'=>'Luxe: lapisan mewah-premium (aurora, kilau, kaca, scrollbar khas)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'luxemotion'=> ['dbfield'=>'sonic_luxe_motion','label'=>'Luxe: animasi gerak (tilt, magnetik, riak, reveal) — mati otomatis bila prefers-reduced-motion','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'pocket'    => ['dbfield'=>'sonic_pocket','label'=>'Saku: Simpan Luring halaman detail + rail beranda (PWA)','type'=>'choice','default'=>1,'data'=>[['1','Yes'],['0','No']]],
+    'pocketmax' => ['dbfield'=>'sonic_pocket_max','label'=>'Saku: maksimum buku tersimpan (4-60)','type'=>'numeric','default'=>24,'width'=>30,'max'=>2],
 ];
 
 /* ===== Visitor form (tetap) ===== */
